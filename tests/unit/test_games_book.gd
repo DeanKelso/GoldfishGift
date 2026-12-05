@@ -122,3 +122,18 @@ func test_solving_with_the_tray_pays_coins() -> void:
 	await wait_for_signal(book.coins_changed, 3.0)
 	assert_gt(g.coins, 0)
 	assert_eq(g.word.current.state, WordRound.State.WON)
+
+
+func test_book_waits_for_the_page_turn_before_rising() -> void:
+	_setup_word("drake")
+	book.open()
+	var rest: float = book.get_node("Book").offset_top
+	Engine.time_scale = 1.0  # real speed, so the turn is still going a few frames in
+	book._on_game_chosen("Wordle")
+	await wait_frames(6)
+	assert_eq(book.get_node("Book").offset_top, rest, "book stays put while the page turns")
+	assert_false(book.get_node("%KeyboardTray").visible, "no keyboard during the turn")
+	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
+	await wait_seconds(Tune.whole("book/raise_ms", 250) / 1000.0 + 0.1)
+	assert_lt(book.get_node("Book").offset_top, rest, "book rises after the turn")
+	assert_true(book.get_node("%KeyboardTray").visible)

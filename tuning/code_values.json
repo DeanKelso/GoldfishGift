@@ -2,8 +2,9 @@
 	"book/curl_angle": 18.55,
 	"book/curl_radius": 0.275999993830919,
 	"book/curl_shade": 0.0863636363636366,
-	"book/raise_ms": 105,
+	"book/raise_ms": 108,
 	"book/raise_px": 102.330508474576,
 	"book/shadow_width": 0.0279999993741512,
-	"book/turn_ms": 550
+	"book/tray_slide_ms": 308,
+	"book/turn_ms": 550.0
 }

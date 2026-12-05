@@ -77,9 +77,7 @@ func on_contents() -> bool:
 func _on_game_chosen(id: String) -> void:
 	if id == "Wordle":
 		_start_word()
-		_move_book(Tune.number("book/raise_px", 70.0, {min = 0.0, max = 400.0, unit = "px",
-			desc = "How far the book slides up to make room for the keyboard."}))
-		%PageTurner.turn_to(_word)
+		%PageTurner.turn_to(_word)  # rise + keyboard wait for the turn (_update_tray)
 
 
 func _start_word() -> void:
@@ -117,11 +115,13 @@ func today() -> String:
 		Tune.whole("word/rollover_hour", 4, {min = 0, max = 23, unit = "h", desc = "Local hour when the next daily word unlocks."}))
 
 
-## After a page turn: the keyboard and the back caret belong to game pages only.
+## After a page turn: the book rises and the keyboard slides in (game pages only).
 func _update_tray() -> void:
 	var on_game: bool = %PageTurner.current_page() == _word
 	%Back.visible = on_game
 	if on_game and not _tray_up:
+		_move_book(Tune.number("book/raise_px", 70.0, {min = 0.0, max = 400.0, unit = "px",
+			desc = "How far the book slides up to make room for the keyboard."}))
 		_slide_tray(true)
 
 

@@ -47,5 +47,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 
 ## 2026-12-05 — Book playtest fixes round 1
 - **Decision / change:** Back ribbon replaced by a page caret (bottom-right, game pages only); Close ribbon kept. Top tabs become wide rounded bookmark tabs like `docs/Ref/book.png`. Click off the book closes it. Debug reset of today's Wordle lives on F3 and keeps coins.
-- **Claude's call — review:** hold-repeat 350 ms delay / 45 ms rate; delete anim 120 ms; tray slides with the book raise timing (250 ms); clicking the keyboard tray does *not* close the book; tooltip theme applied project-wide (`gui/theme/custom`) so every tooltip gets it.
+- **Claude's call — review:** hold-repeat 350 ms delay / 45 ms rate; delete anim 120 ms; tray slides with the book raise timing (250 ms); clicking the keyboard tray does *not* close the book; tooltips get the dark theme from `main.tscn` (project-wide theme tried and reverted: it restyled the F3 tuning panel badly).
+- **Reversed?** no
+
+## 2026-12-05 — Wordle open order
+- **Decision / change:** the page turn finishes first, then the book rises and the keyboard slides in together (Dean). Going back is unchanged: keyboard down + book lower + turn all at once (Claude's call — review).
 - **Reversed?** no
