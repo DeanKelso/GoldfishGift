@@ -4,6 +4,12 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 
 ---
 
+## 2026-12-05 — GitHub repo + Pages hosting (Claude's call — review)
+- **Decision:** Public repo `DeanKelso/GoldfishGift`; Pages serves a `gh-pages` branch that `tools/deploy.sh` force-pushes with just the web build (master stays source-only, build stays gitignored).
+- **Why:** Free Pages needs a public repo; separate branch keeps 40 MB wasm out of master history.
+- **Alternatives considered:** private repo (needs paid plan); GitHub Actions build (needs Godot in CI — slower to set up).
+- **Reversed?** no
+
 ## 2026-12-05 — Layout moved from data file to editable scene (reversal)
 - **Context:** Screen was built in code from `design/ui/layout.json` (Dean's layout-editor save). Dean wants to move UI himself in the Godot editor.
 - **Decision / change:** Rebuilt as real nodes in `src/main.tscn` with anchor-based (%) positions + shared `src/ui/theme.tres` (PaperPanel, DarkPanel, LimeButton, LightLabel, CoinLabel). Room, dragon and tank are `@tool` so they draw in the editor. Removed layout.json/Layout/Hud.
