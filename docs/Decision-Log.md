@@ -4,6 +4,13 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 
 ---
 
+## 2026-12-05 — Page curl built as a shader on SubViewports (Claude's call — review)
+- **Decision:** Each book page is its own scene drawn into a SubViewport; a page-curl shader rolls it around a cylinder (fold sweeps from the outer edge to the spine, back of the paper shows, soft shadow on the next page). Going back plays it in reverse.
+- **Starting values (yours to tune):** turn 380 ms, shade 1.0 (Dean's), curl radius 0.16 page heights, fold tilt 14° (bottom corner lifts first), shadow 0.08.
+- **Small calls:** P opens the book on desktop; back ribbon shows "<" (the "≡" glyph is missing from the font); tank strip between book and nav stays undimmed for Gilligin's reactions.
+- **Why:** pages stay normal editable scenes; the curl is one reusable component (candidate for `_Studio/05-Library`).
+- **Reversed?** no
+
 ## 2026-12-05 — GitHub repo + Pages hosting (Claude's call — review)
 - **Decision:** Public repo `DeanKelso/GoldfishGift`; Pages serves a `gh-pages` branch that `tools/deploy.sh` force-pushes with just the web build (master stays source-only, build stays gitignored).
 - **Why:** Free Pages needs a public repo; separate branch keeps 40 MB wasm out of master history.

@@ -4,8 +4,8 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M1 — Test on Android + iPhone (Dean)
-**Next up:** M2 word game — plan written, starting with coins + page-curl spike
+**Now:** M2 — page turn on your phone + tune it; then word board + keyboard (Claude)
+**Next up:** iPhone test (Dean, tomorrow) · word board + keyboard tray
 
 ## Mockups
 | Mockup | What | Link |
@@ -53,11 +53,12 @@ Mockup: v2 layout (greybox only, no art)
 Mockup: [games book v2, layout C](mockups/word-book-mockup.html) · Design: Design-Doc §5 Word game · All UI as editable scenes (studio UI-UX rule)
 Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [x] (Claude) Games book mockups A/B/C → (Dean) picked C; v2 book look + page turn; tile contrast up
-- [ ] (Claude) Coins in save + coin counter on the info card (test-first) — done when: coins survive closing/reopening (also your Android save test)
-- [ ] (Claude) Word + book tuning knobs on F3: `word/win_base` 120, `word/bonus_per_spare` 40, `word/loss_payout` 10, `word/hint_cost` 40, `word/special_mult` 2, `book/turn_ms` 380, `book/curl_shade` 1.0, `book/curl_amount` — done when: change on F3 applies instantly
-- [ ] (Claude) **Page-curl spike** (risk): page rendered in a SubViewport, curl shader with curl/shade knobs — done when: smooth turn both ways at 60 FPS on your Android
+- [x] (Claude) Coins in save + coin counter on the info card (test-first) — `Wallet` earn/spend done; coins start flowing once the board is hooked up
+- [ ] (Dean) Save test on your phone: earn coins, close the app, reopen, coins still there
+- [x] (Claude) Word + book tuning knobs on F3 (word/* show up once the board uses them): `word/win_base` 120, `word/bonus_per_spare` 40, `word/loss_payout` 10, `word/hint_cost` 40, `word/special_mult` 2, `book/turn_ms` 380, `book/curl_shade` 1.0, `book/curl_amount` — done when: change on F3 applies instantly
+- [~] (Claude) **Page-curl spike** (risk) — built: `src/book/page_curl.gdshader` + `page_turner.tscn`, stills look right (`godot -s tools/snap_book.gd`); waiting on your Android check: page rendered in a SubViewport, curl shader with curl/shade knobs — done when: smooth turn both ways at 60 FPS on your Android
 - [ ] (Dean) Tune the curl on F3 until it feels like the GIF
-- [ ] (Claude) Games book scene `src/book/games_book.tscn` (cover, tabs, ribbons, bookmark, page) + `contents_page.tscn` with `game_row.tscn` rows; opens from PLAY, closes with X / Esc — done when: you can drag/rename everything in the editor
+- [~] (Claude) Games book scene `src/book/games_book.tscn` (first version in: PLAY / P opens it, ribbons, tabs, contents page; book polish still to do) (cover, tabs, ribbons, bookmark, page) + `contents_page.tscn` with `game_row.tscn` rows; opens from PLAY, closes with X / Esc — done when: you can drag/rename everything in the editor
 - [ ] (Claude) Word page `src/word/ui/word_page.tscn` + `tile.tscn`: tiles sized to word length (3–8), flip reveal, shake on bad word, colours from `theme.tres`
 - [ ] (Claude) Keyboard tray `keyboard_tray.tscn` + `key.tscn`: keys coloured by result, physical keyboard (letters, Enter, Backspace, Esc)
 - [ ] (Claude) Page header: "?" left, **Wordle** title centred, Hint button top right: costs coins, once per day, greyed when used/can't afford

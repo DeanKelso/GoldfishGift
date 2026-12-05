@@ -51,4 +51,15 @@ func _wipe() -> void:
 
 
 func _on_nav(id: String) -> void:
-	print("nav: ", id)  # screens come in M2/M3
+	match id:
+		"Play", "ReadyBadge":
+			%GamesBook.open()
+		_:
+			print("nav: ", id)  # other screens come in M3
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode == KEY_P and not %GamesBook.visible:
+		%GamesBook.open()  # P = PLAY
+		get_viewport().set_input_as_handled()

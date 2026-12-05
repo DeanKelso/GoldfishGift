@@ -26,3 +26,8 @@ static func payout(won: bool, guesses_used: int, max_guesses: int, base: int,
 	if not won:
 		return fail_coins
 	return base + bonus_per_spare * maxi(0, max_guesses - guesses_used)
+
+
+## Special words pay more (rounded to whole coins).
+static func with_special(coins: int, is_special: bool, mult: float) -> int:
+	return roundi(coins * mult) if is_special else coins

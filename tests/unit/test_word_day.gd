@@ -53,3 +53,12 @@ func test_payout_more_for_fewer_guesses() -> void:
 
 func test_fail_payout_is_small() -> void:
 	assert_eq(WordDay.payout(false, 6, 6, 100, 40, 5), 5)
+
+
+func test_special_word_multiplies_payout() -> void:
+	assert_eq(WordDay.with_special(320, true, 2.0), 640)
+	assert_eq(WordDay.with_special(320, false, 2.0), 320)
+
+
+func test_special_multiplier_rounds_to_whole_coins() -> void:
+	assert_eq(WordDay.with_special(25, true, 1.5), 38)

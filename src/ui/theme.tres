@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=9 format=3]
+[gd_resource type="Theme" load_steps=21 format=3]
 
 [sub_resource type="StyleBoxFlat" id="paper"]
 content_margin_left = 8.0
@@ -83,6 +83,176 @@ bg_color = Color(0.498, 1, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="none"]
 
+[sub_resource type="StyleBoxFlat" id="book_cover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.42, 0.24, 0.133, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.227, 0.129, 0.075, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.227, 0.129, 0.075, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="book_page"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.945, 0.89, 0.769, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.812, 0.702, 0.522, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="book_stack"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.851, 0.765, 0.608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.722, 0.6, 0.42, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="plaque"]
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 2.0
+bg_color = Color(0.894, 0.812, 0.651, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.812, 0.702, 0.522, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="book_row"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.894, 0.812, 0.651, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="book_row_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.86, 0.77, 0.6, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="book_row_disabled"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.92, 0.86, 0.73, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ribbon_red"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.769, 0.271, 0.184, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="ribbon_purple"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.604, 0.247, 0.659, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="book_tab"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.549, 0.353, 0.208, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.227, 0.129, 0.075, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="icon_btn"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.894, 0.812, 0.651, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.812, 0.702, 0.522, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="hint_btn"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.949, 0.718, 0.02, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.722, 0.541, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [resource]
 default_font_size = 14
 Button/colors/font_color = Color(0.227, 0.18, 0.133, 1)
@@ -112,3 +282,60 @@ DarkPanel/base_type = &"PanelContainer"
 DarkPanel/styles/panel = SubResource("dark")
 ProgressBar/styles/background = SubResource("bar_bg")
 ProgressBar/styles/fill = SubResource("bar_fill")
+BookCover/base_type = &"Panel"
+BookCover/styles/panel = SubResource("book_cover")
+BookStack/base_type = &"Panel"
+BookStack/styles/panel = SubResource("book_stack")
+BookPage/base_type = &"PanelContainer"
+BookPage/styles/panel = SubResource("book_page")
+BookLabel/base_type = &"Label"
+BookLabel/colors/font_color = Color(0.478, 0.322, 0.212, 1)
+Plaque/base_type = &"Label"
+Plaque/colors/font_color = Color(0.478, 0.322, 0.212, 1)
+Plaque/font_sizes/font_size = 20
+Plaque/styles/normal = SubResource("plaque")
+BookTab/base_type = &"Label"
+BookTab/colors/font_color = Color(0.945, 0.89, 0.769, 1)
+BookTab/font_sizes/font_size = 11
+BookTab/styles/normal = SubResource("book_tab")
+BookRow/base_type = &"Button"
+BookRow/colors/font_color = Color(0.478, 0.322, 0.212, 1)
+BookRow/colors/font_hover_color = Color(0.31, 0.659, 0.196, 1)
+BookRow/colors/font_pressed_color = Color(0.31, 0.659, 0.196, 1)
+BookRow/colors/font_focus_color = Color(0.31, 0.659, 0.196, 1)
+BookRow/colors/font_disabled_color = Color(0.478, 0.322, 0.212, 0.45)
+BookRow/font_sizes/font_size = 19
+BookRow/styles/normal = SubResource("book_row")
+BookRow/styles/hover = SubResource("book_row_hover")
+BookRow/styles/pressed = SubResource("book_row_hover")
+BookRow/styles/disabled = SubResource("book_row_disabled")
+RibbonRed/base_type = &"Button"
+RibbonRed/colors/font_color = Color(1, 1, 1, 1)
+RibbonRed/colors/font_hover_color = Color(1, 1, 1, 1)
+RibbonRed/colors/font_pressed_color = Color(1, 1, 1, 1)
+RibbonRed/styles/normal = SubResource("ribbon_red")
+RibbonRed/styles/hover = SubResource("ribbon_red")
+RibbonRed/styles/pressed = SubResource("ribbon_red")
+RibbonPurple/base_type = &"Button"
+RibbonPurple/colors/font_color = Color(1, 1, 1, 1)
+RibbonPurple/colors/font_hover_color = Color(1, 1, 1, 1)
+RibbonPurple/colors/font_pressed_color = Color(1, 1, 1, 1)
+RibbonPurple/styles/normal = SubResource("ribbon_purple")
+RibbonPurple/styles/hover = SubResource("ribbon_purple")
+RibbonPurple/styles/pressed = SubResource("ribbon_purple")
+IconButton/base_type = &"Button"
+IconButton/colors/font_color = Color(0.478, 0.322, 0.212, 1)
+IconButton/colors/font_hover_color = Color(0.478, 0.322, 0.212, 1)
+IconButton/colors/font_pressed_color = Color(0.478, 0.322, 0.212, 1)
+IconButton/styles/normal = SubResource("icon_btn")
+IconButton/styles/hover = SubResource("icon_btn")
+IconButton/styles/pressed = SubResource("icon_btn")
+HintButton/base_type = &"Button"
+HintButton/colors/font_color = Color(1, 1, 1, 1)
+HintButton/colors/font_hover_color = Color(1, 1, 1, 1)
+HintButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+HintButton/colors/font_disabled_color = Color(1, 1, 1, 0.6)
+HintButton/styles/normal = SubResource("hint_btn")
+HintButton/styles/hover = SubResource("hint_btn")
+HintButton/styles/pressed = SubResource("hint_btn")
+HintButton/styles/disabled = SubResource("icon_btn")
