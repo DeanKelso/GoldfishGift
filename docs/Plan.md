@@ -72,17 +72,17 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [ ] (Dean) Open the book/word scenes, move + rename things, F5 to check
 - [ ] (Dean) Write special words list (sayings, dragon/fish/book/dog words)
 - [ ] (Dean) Play 3 daily puzzles → eval scorecard
-- [ ] (Claude) **Playtest fixes round 1** (Dean's notes 2026-12-05):
-  - [ ] Back ribbon → small caret bottom-right of the page (hidden on games list); Close ribbon stays
-  - [ ] Top tabs → bigger, wider bookmark tabs with rounded tops, tucked behind the page (ref `docs/Ref/book.png`)
-  - [ ] Click anywhere off the book (and off the keyboard) closes it
-  - [ ] Hold Backspace to keep deleting (physical + on-screen; `word/repeat_delay_ms`, `word/repeat_rate_ms`)
-  - [ ] Delete animation: little shake on that tile, letter shrinks + fades (`word/delete_ms`)
-  - [ ] Keyboard slides up from the bottom (and back down) (`book/tray_slide_ms`)
-  - [ ] Bug: spamming Enter walked the tiles out of frame (shakes stacked)
-  - [ ] Tooltips dark grey with white text
-  - [ ] F3 → Debug → "Reset today's Wordle" (keeps coins)
-  - [ ] (Dean) Playtest the fixes in Godot
+- [x] (Claude) **Playtest fixes round 1** (Dean's notes 2026-12-05):
+  - [x] Back ribbon → small caret bottom-right of the page (hidden on games list); Close ribbon stays
+  - [x] Top tabs → bigger, wider bookmark tabs with rounded tops, tucked behind the page (ref `docs/Ref/book.png`)
+  - [x] Click anywhere off the book (and off the keyboard) closes it
+  - [x] Hold Backspace to keep deleting (physical + on-screen; `word/repeat_delay_ms`, `word/repeat_rate_ms`)
+  - [x] Delete animation: little shake on that tile, letter shrinks + fades (`word/delete_ms`)
+  - [x] Keyboard slides up from the bottom (and back down) (`book/tray_slide_ms`)
+  - [x] Bug: spamming Enter walked the tiles out of frame (shakes stacked)
+  - [x] Tooltips dark grey with white text
+  - [x] F3 → Debug → "Reset today's Wordle" (keeps coins)
+  - [x] (Dean) Playtest the fixes in Godot
 
 ## M3 — Care loop + economy · target Dec 15
 - [ ] (Claude) Hunger + dirt meters decaying in real time (tunable), offline catch-up
