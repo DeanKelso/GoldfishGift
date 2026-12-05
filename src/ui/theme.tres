@@ -85,20 +85,18 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="book_tab"]
-content_margin_left = 8.0
-content_margin_top = 3.0
-content_margin_right = 8.0
-content_margin_bottom = 3.0
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
 bg_color = Color(0.549, 0.353, 0.208, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.227, 0.129, 0.075, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
 
 [sub_resource type="StyleBoxEmpty" id="none"]
 
@@ -391,6 +389,19 @@ shadow_color = Color(0.227, 0.129, 0.075, 1)
 shadow_size = 1
 shadow_offset = Vector2(0, 5)
 
+[sub_resource type="StyleBoxFlat" id="tooltip_panel"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2, 0.2, 0.22, 0.96)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="caret_empty"]
+
 [resource]
 default_font_size = 14
 BookCover/base_type = &"Panel"
@@ -414,7 +425,7 @@ BookStack/base_type = &"Panel"
 BookStack/styles/panel = SubResource("book_stack")
 BookTab/base_type = &"Label"
 BookTab/colors/font_color = Color(0.945, 0.89, 0.769, 1)
-BookTab/font_sizes/font_size = 11
+BookTab/font_sizes/font_size = 15
 BookTab/styles/normal = SubResource("book_tab")
 Button/colors/font_color = Color(0.227, 0.18, 0.133, 1)
 Button/colors/font_focus_color = Color(0.227, 0.18, 0.133, 1)
@@ -540,3 +551,15 @@ TrayInner/base_type = &"PanelContainer"
 TrayInner/styles/panel = SubResource("tray_inner")
 TrayCover/base_type = &"PanelContainer"
 TrayCover/styles/panel = SubResource("tray_cover")
+PageCaret/base_type = &"Button"
+PageCaret/colors/font_color = Color(0.549, 0.353, 0.208, 1)
+PageCaret/colors/font_hover_color = Color(0.29, 0.169, 0.098, 1)
+PageCaret/colors/font_pressed_color = Color(0.227, 0.129, 0.075, 1)
+PageCaret/font_sizes/font_size = 24
+PageCaret/styles/focus = SubResource("caret_empty")
+PageCaret/styles/hover = SubResource("caret_empty")
+PageCaret/styles/normal = SubResource("caret_empty")
+PageCaret/styles/pressed = SubResource("caret_empty")
+TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+TooltipPanel/styles/panel = SubResource("tooltip_panel")

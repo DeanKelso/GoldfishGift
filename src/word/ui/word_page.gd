@@ -38,8 +38,10 @@ func press(code: String) -> void:
 		"enter":
 			_submit()
 		"backspace":
+			var n := session.typed.length()
 			session.backspace()
-			_show_typed()
+			if session.typed.length() < n:
+				_tiles[session.round.guesses.size()][n - 1].remove_letter()
 		_:
 			var before := session.typed.length()
 			session.type_letter(code)
@@ -139,10 +141,7 @@ func _shake(row: int) -> void:
 	if row >= _tiles.size():
 		return
 	for t: WordTile in _tiles[row]:
-		var x: float = t.position.x
-		var tw := t.create_tween()
-		for dx in [-6.0, 6.0, -4.0, 4.0, 0.0]:
-			tw.tween_property(t, "position:x", x + dx, 0.04)
+		t.shake()
 
 
 func _say(text: String) -> void:

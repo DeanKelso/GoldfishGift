@@ -28,6 +28,13 @@ func claim(today: String) -> bool:
 	return true
 
 
+## Debug: forget today's round so the next open starts it fresh (coins already earned stay).
+func reset_today() -> void:
+	day = ""
+	current = null
+	claimed = false
+
+
 func to_dict() -> Dictionary:
 	return {day = day, claimed = claimed, current = current.to_dict() if current else {}}
 

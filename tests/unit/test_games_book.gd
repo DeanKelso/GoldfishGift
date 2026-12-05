@@ -96,8 +96,20 @@ func test_keyboard_shows_only_on_the_word_page() -> void:
 	book._on_game_chosen("Wordle")
 	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
 	assert_true(book.get_node("%KeyboardTray").visible)
+	assert_true(book.get_node("%Back").visible, "back caret shows on a game page")
 	book.back()
-	assert_false(book.get_node("%KeyboardTray").visible)
+	assert_false(book.get_node("%Back").visible, "caret hides on the games list")
+	await wait_seconds(Tune.whole("book/tray_slide_ms", 250) / 1000.0 + 0.1)
+	assert_false(book.get_node("%KeyboardTray").visible, "keyboard hides after sliding down")
+
+
+func test_click_off_the_book_closes_it() -> void:
+	book.open()
+	var m := InputEventMouseButton.new()
+	m.button_index = MOUSE_BUTTON_LEFT
+	m.pressed = true
+	book._gui_input(m)
+	assert_false(book.visible)
 
 
 func test_solving_with_the_tray_pays_coins() -> void:

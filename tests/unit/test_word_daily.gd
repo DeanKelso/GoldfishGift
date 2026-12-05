@@ -44,3 +44,15 @@ func test_save_round_trip() -> void:
 	d.round_for("2026-12-25", _sched(), [], 1).submit("shift", func(_w: String) -> bool: return true)
 	var d2 := WordDaily.from_dict(d.to_dict())
 	assert_eq(d2.round_for("2026-12-25", _sched(), [], 1).guesses, ["shift"])
+
+
+func test_reset_today_gives_fresh_round_and_unclaims() -> void:
+	var d := WordDaily.new()
+	var ok := func(_w: String) -> bool: return true
+	d.round_for("2026-12-25", _sched(), [], 1).submit("fishy", ok)
+	d.claim("2026-12-25")
+	d.reset_today()
+	var r := d.round_for("2026-12-25", _sched(), [], 1)
+	assert_eq(r.guesses, [])
+	assert_false(d.claimed)
+	assert_false(d.is_done("2026-12-25"))

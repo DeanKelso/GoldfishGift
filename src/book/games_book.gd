@@ -1,6 +1,6 @@
 ## The games book that PLAY opens. Layout lives in games_book.tscn (drag things in the editor);
 ## the pages are their own scenes. This script only opens/closes and turns pages.
-## Keys: Esc = back to the games list, or close the book from there.
+## Keys: Esc = back to the games list, or close the book from there. Click off the book = close.
 class_name GamesBook
 extends Control
 
@@ -15,6 +15,9 @@ var _word: Control
 var _rest_top := 0.0     # where you placed the Book in the editor
 var _rest_bottom := 0.0
 var _raise: Tween
+var _tray_tw: Tween
+var _tray_up := false
+var _backspace := KeyRepeat.new()
 var _state: GameState
 var _lists: WordLists
 
@@ -31,6 +34,7 @@ func _ready() -> void:
 	%Back.pressed.connect(back)
 	%Close.pressed.connect(close)
 	%PageTurner.show_page(_contents)
+	%Back.hide()
 	_rest_top = $Book.offset_top
 	_rest_bottom = $Book.offset_bottom
 
@@ -44,17 +48,24 @@ func setup(state: GameState, lists: WordLists) -> void:
 func open() -> void:
 	%PageTurner.show_page(_contents)
 	_move_book(0.0, false)
+	if _tray_tw:
+		_tray_tw.kill()
+	_tray_up = false
 	%KeyboardTray.hide()
+	%Back.hide()
 	show()
 
 
 func close() -> void:
+	_backspace.release()
 	hide()
 	closed.emit()
 
 
 func back() -> void:
-	%KeyboardTray.hide()
+	_backspace.release()
+	%Back.hide()
+	_slide_tray(false)
 	_move_book(0.0)
 	%PageTurner.turn_to(_contents, true)
 
@@ -65,12 +76,22 @@ func on_contents() -> bool:
 
 func _on_game_chosen(id: String) -> void:
 	if id == "Wordle":
-		if _state and _lists:
-			_word.setup(WordSession.new(_state, _lists, today(), Tune.whole("word/extra_guesses", 1,
-				{min = 0, max = 5, desc = "Guesses = word length + this."})))
+		_start_word()
 		_move_book(Tune.number("book/raise_px", 70.0, {min = 0.0, max = 400.0, unit = "px",
 			desc = "How far the book slides up to make room for the keyboard."}))
 		%PageTurner.turn_to(_word)
+
+
+func _start_word() -> void:
+	if _state and _lists:
+		_word.setup(WordSession.new(_state, _lists, today(), Tune.whole("word/extra_guesses", 1,
+			{min = 0, max = 5, desc = "Guesses = word length + this."})))
+
+
+## Debug: rebuild the Wordle page from the (just reset) save if it's showing.
+func restart_word() -> void:
+	if %PageTurner.current_page() == _word:
+		_start_word()
 
 
 ## Slides the book up by `up` px from where it sits in the editor (0 = resting spot).
@@ -96,16 +117,59 @@ func today() -> String:
 		Tune.whole("word/rollover_hour", 4, {min = 0, max = 23, unit = "h", desc = "Local hour when the next daily word unlocks."}))
 
 
+## After a page turn: the keyboard and the back caret belong to game pages only.
 func _update_tray() -> void:
-	%KeyboardTray.visible = %PageTurner.current_page() == _word
+	var on_game: bool = %PageTurner.current_page() == _word
+	%Back.visible = on_game
+	if on_game and not _tray_up:
+		_slide_tray(true)
+
+
+## Keyboard slides up from below the screen (or back down and hides).
+func _slide_tray(up: bool) -> void:
+	if _tray_tw:
+		_tray_tw.kill()
+	_tray_up = up
+	var tray: Control = %KeyboardTray
+	var below := get_viewport_rect().size.y - tray.position.y + tray.offset_top
+	var secs := Tune.whole("book/tray_slide_ms", 250, {min = 0, max = 2000, unit = "ms", desc = "How long the keyboard takes to slide up/down."}) / 1000.0
+	if up:
+		tray.offset_top = below
+		tray.offset_bottom = below
+		tray.show()
+	_tray_tw = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT if up else Tween.EASE_IN)
+	_tray_tw.tween_property(tray, "offset_top", 0.0 if up else below, secs)
+	_tray_tw.tween_property(tray, "offset_bottom", 0.0 if up else below, secs)
+	if not up:
+		_tray_tw.chain().tween_callback(tray.hide)
+
+
+func _process(delta: float) -> void:
+	if _backspace.held:
+		for i in _backspace.tick(delta, WordKey.repeat_delay(), WordKey.repeat_rate()):
+			_word.press("backspace")
+
+
+## Clicks that reach the book's root missed the book and the keyboard: close.
+func _gui_input(event: InputEvent) -> void:
+	var m := event as InputEventMouseButton
+	if m and m.pressed and m.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		close()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
+	if k and k.keycode == KEY_BACKSPACE and not k.pressed:
+		_backspace.release()
+	if visible and k and k.pressed and k.echo and k.keycode == KEY_BACKSPACE:
+		get_viewport().set_input_as_handled()  # our own repeat handles holding
+		return
 	if visible and k and k.pressed and not k.echo and %KeyboardTray.visible:
 		if k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER:
 			_word.press("enter")
 		elif k.keycode == KEY_BACKSPACE:
+			_backspace.press()
 			_word.press("backspace")
 		elif k.unicode >= 97 and k.unicode <= 122 or k.unicode >= 65 and k.unicode <= 90:
 			_word.press(char(k.unicode).to_lower())

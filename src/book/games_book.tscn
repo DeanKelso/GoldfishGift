@@ -18,6 +18,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.8
+mouse_filter = 2
 color = Color(0, 0, 0, 0.55)
 
 [node name="DimBottom" type="ColorRect" parent="." unique_id=1133442710]
@@ -26,6 +27,7 @@ anchors_preset = -1
 anchor_top = 0.91
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.55)
 
 [node name="Book" type="Control" parent="." unique_id=757761583]
@@ -42,26 +44,36 @@ offset_bottom = 96.79999
 
 [node name="Tabs" type="HBoxContainer" parent="Book" unique_id=1807186361]
 layout_mode = 0
-offset_left = 18.0
-offset_top = -24.0
-offset_right = 200.0
-offset_bottom = 2.0
-theme_override_constants/separation = 4
+offset_left = 22.0
+offset_top = -34.0
+offset_right = 322.0
+offset_bottom = 8.0
+mouse_filter = 0
+theme_override_constants/separation = 6
 
 [node name="Play" type="Label" parent="Book/Tabs" unique_id=1595404927]
 layout_mode = 2
+custom_minimum_size = Vector2(92, 0)
+mouse_filter = 0
 theme_type_variation = &"BookTab"
 text = "Play"
+horizontal_alignment = 1
 
 [node name="Fish" type="Label" parent="Book/Tabs" unique_id=951026536]
 layout_mode = 2
+custom_minimum_size = Vector2(92, 0)
+mouse_filter = 0
 theme_type_variation = &"BookTab"
 text = "Fish"
+horizontal_alignment = 1
 
 [node name="Shop" type="Label" parent="Book/Tabs" unique_id=188152105]
 layout_mode = 2
+custom_minimum_size = Vector2(92, 0)
+mouse_filter = 0
 theme_type_variation = &"BookTab"
 text = "Shop"
+horizontal_alignment = 1
 
 [node name="Bookmark" type="ColorRect" parent="Book" unique_id=270219673]
 layout_mode = 1
@@ -83,7 +95,7 @@ anchor_right = 1.0
 offset_left = -25.940002
 offset_top = 23.495
 offset_right = 34.059998
-offset_bottom = 103.495
+offset_bottom = 63.495
 grow_horizontal = 0
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 6
@@ -95,15 +107,6 @@ layout_mode = 2
 tooltip_text = "Close the book (Esc on the games list)"
 theme_type_variation = &"RibbonPurple"
 text = "X"
-alignment = 2
-
-[node name="Back" type="Button" parent="Book/Ribbons" unique_id=1268291672]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(60, 34)
-layout_mode = 2
-tooltip_text = "Back to the games list (Esc)"
-theme_type_variation = &"RibbonRed"
-text = "<"
 alignment = 2
 
 [node name="Cover" type="Panel" parent="Book" unique_id=1389022244]
@@ -147,6 +150,25 @@ offset_bottom = -14.0
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.29, 0.169, 0.098, 1)
+
+[node name="Back" type="Button" parent="Book"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -46.0
+offset_top = -50.0
+offset_right = -18.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Back to the games list (Esc)"
+focus_mode = 0
+theme_type_variation = &"PageCaret"
+text = "<"
 
 [node name="KeyboardTray" parent="." instance=ExtResource("3")]
 unique_name_in_owner = true

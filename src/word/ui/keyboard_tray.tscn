@@ -317,3 +317,4 @@ theme_type_variation = &"KeyPlain"
 text = "⌫"
 script = ExtResource("1")
 code = "backspace"
+repeats = true

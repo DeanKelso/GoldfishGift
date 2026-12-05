@@ -19,6 +19,7 @@ func _ready() -> void:
 		save_game())
 	Tune.command("Save/Save now", save_game, KEY_NONE, "Writes the save file immediately.")
 	Tune.command("Save/Wipe save", _wipe, KEY_NONE, "Deletes the save and starts fresh (testing only).")
+	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
 
 func show_state() -> void:
@@ -52,6 +53,12 @@ func _wipe() -> void:
 	state = GameState.new()
 	save_game()
 	show_state()
+
+
+func _reset_word() -> void:
+	state.word.reset_today()
+	save_game()
+	%GamesBook.restart_word()
 
 
 func _on_nav(id: String) -> void:

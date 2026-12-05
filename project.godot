@@ -30,6 +30,10 @@ window/handheld/orientation=1
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/tuning_panel/plugin.cfg")
 
+[gui]
+
+theme/custom="res://src/ui/theme.tres"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
