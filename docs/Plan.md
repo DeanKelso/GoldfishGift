@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M1 — word lists, then minimal tank scene
+**Now:** M1 — minimal tank scene (Gilligin greybox in v2 layout)
 **Next up:** save/load → web export → GitHub Pages → iPhone test
 
 ## Mockups
@@ -32,12 +32,13 @@ Mockup: v2 layout (greybox only, no art)
 - [x] (Claude) Word logic test-first: guess scoring (green/yellow/gray, repeated letters) — done when: tests pass
 - [x] (Claude) Word logic: any length, guesses = length + 1, win/lose state
 - [x] (Claude) Day logic: 4 AM rollover, one puzzle per day, schedule (date → word) + random fallback
-- [ ] (Claude) Load schedule from `design/words/schedule.json`
+- [x] (Claude) Load schedule from `design/words/schedule.json`
 - [x] (Claude) Hint logic: reveal one letter, once per day; payout by guesses + tiny fail payout (tunable)
-- [ ] (Claude) Word lists: hand-picked answers + public-domain valid-guess list + special words
+- [x] (Claude) Word lists: 166 hand-picked answers + ENABLE valid guesses (80k, 3–8 letters) + special words — rebuild with `python tools/build_words.py <enable1.txt>`
+- [ ] (Dean) Review `design/words/answers.txt` (cut any you dislike) and add sayings to `special.json`
 - [ ] (Claude) Minimal tank scene: Gilligin greybox swimming in v2 layout (room top third, tank bottom)
 - [ ] (Claude) Save/load to `user://` + survives reload
-- [ ] (Claude) Web export preset (Compatibility renderer, single-threaded, PWA) — done when: runs in desktop browser
+- [ ] (Claude) Web export preset (Compatibility renderer, single-threaded, PWA; include `*.txt, *.json` in export filter) — done when: runs in desktop browser
 - [ ] (Dean) Approve creating GitHub repo + GitHub Pages
 - [ ] (Claude) Deploy to GitHub Pages (`tools/deploy.sh`)
 - [ ] (Dean) Test on your Android: load time, FPS, touch, reload keeps save

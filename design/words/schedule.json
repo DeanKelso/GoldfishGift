@@ -1,0 +1,6 @@
+{
+  "_about": "Dean's scheduled daily words: \"YYYY-MM-DD\": \"word\". Days not listed get a random word from answers.txt. Set with tools/set-word.ps1.",
+  "days": {
+    "2026-12-25": "goldfish"
+  }
+}

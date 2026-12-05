@@ -1,0 +1,14 @@
+{
+  "_about": "Special words: any length, always valid guesses. Solving one pays bonus coins, celebrates, and pings Dean. Dean: add your sayings + themed words here. 'theme' is just for you.",
+  "words": [
+    {"word": "drugas", "theme": "inside joke"},
+    {"word": "dragon", "theme": "dragon"},
+    {"word": "fury", "theme": "dragon"},
+    {"word": "night", "theme": "dragon"},
+    {"word": "scales", "theme": "dragon"},
+    {"word": "goldfish", "theme": "fish"},
+    {"word": "bubble", "theme": "fish"},
+    {"word": "puppy", "theme": "dog"},
+    {"word": "library", "theme": "books"}
+  ]
+}
