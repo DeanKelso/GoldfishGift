@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the web version and publishes it to GitHub Pages (gh-pages branch).
 # Usage: sh tools/deploy.sh [--no-build]
-# Live at: https://sphoon1.github.io/GoldfishGift/
+# Live at: https://deankelso.github.io/GoldfishGift/
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -24,4 +24,4 @@ git commit -q -m "deploy: $(date -u +%Y-%m-%dT%H:%MZ)"
 git push -q -f "$remote" gh-pages
 cd - > /dev/null
 rm -rf "$stage"
-echo "Deployed -> https://sphoon1.github.io/GoldfishGift/ (live in ~1 min)"
+echo "Deployed -> https://deankelso.github.io/GoldfishGift/ (live in ~1 min)"
