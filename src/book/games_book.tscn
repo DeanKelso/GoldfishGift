@@ -34,10 +34,10 @@ anchor_left = 0.03
 anchor_top = 0.05
 anchor_right = 0.9
 anchor_bottom = 0.585
-offset_left = 12.3
-offset_right = 12.3
-offset_top = 57.8
-offset_bottom = 57.8
+offset_left = 13.3
+offset_top = 96.8
+offset_right = 13.299988
+offset_bottom = 96.79999
 
 [node name="Tabs" type="HBoxContainer" parent="Book" unique_id=1807186361]
 layout_mode = 0
@@ -79,23 +79,37 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -24.0
-offset_top = 24.0
-offset_right = 36.0
-offset_bottom = 104.0
+offset_left = -25.940002
+offset_top = 23.495
+offset_right = 34.059998
+offset_bottom = 103.495
 grow_horizontal = 0
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 6
+
+[node name="Close" type="Button" parent="Book/Ribbons" unique_id=1974629742]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 34)
+layout_mode = 2
+tooltip_text = "Close the book (Esc on the games list)"
+theme_type_variation = &"RibbonPurple"
+text = "X"
+alignment = 2
+
+[node name="Back" type="Button" parent="Book/Ribbons" unique_id=1268291672]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 34)
+layout_mode = 2
+tooltip_text = "Back to the games list (Esc)"
+theme_type_variation = &"RibbonRed"
+text = "<"
+alignment = 2
 
 [node name="Cover" type="Panel" parent="Book" unique_id=1389022244]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 0.0
-offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"BookCover"
@@ -132,21 +146,3 @@ offset_bottom = -14.0
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.29, 0.169, 0.098, 1)
-
-[node name="Close" type="Button" parent="Book/Ribbons" unique_id=1974629742]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(60, 34)
-layout_mode = 2
-tooltip_text = "Close the book (Esc on the games list)"
-theme_type_variation = &"RibbonPurple"
-text = "X"
-alignment = 2
-
-[node name="Back" type="Button" parent="Book/Ribbons" unique_id=1268291672]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(60, 34)
-layout_mode = 2
-tooltip_text = "Back to the games list (Esc)"
-theme_type_variation = &"RibbonRed"
-text = "<"
-alignment = 2
