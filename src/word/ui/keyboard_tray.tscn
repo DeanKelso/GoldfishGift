@@ -1,0 +1,319 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/word/ui/key.gd" id="1"]
+[ext_resource type="Script" path="res://src/word/ui/keyboard_tray.gd" id="2"]
+
+[node name="KeyboardTray" type="PanelContainer"]
+anchors_preset = -1
+offset_right = 360.0
+offset_bottom = 170.0
+theme_type_variation = &"TrayCover"
+script = ExtResource("2")
+
+[node name="Inner" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"TrayInner"
+
+[node name="Rows" type="VBoxContainer" parent="Inner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Row1" type="HBoxContainer" parent="Inner/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Q" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "Q"
+script = ExtResource("1")
+code = "q"
+
+[node name="W" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "W"
+script = ExtResource("1")
+code = "w"
+
+[node name="E" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "E"
+script = ExtResource("1")
+code = "e"
+
+[node name="R" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "R"
+script = ExtResource("1")
+code = "r"
+
+[node name="T" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "T"
+script = ExtResource("1")
+code = "t"
+
+[node name="Y" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "Y"
+script = ExtResource("1")
+code = "y"
+
+[node name="U" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "U"
+script = ExtResource("1")
+code = "u"
+
+[node name="I" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "I"
+script = ExtResource("1")
+code = "i"
+
+[node name="O" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "O"
+script = ExtResource("1")
+code = "o"
+
+[node name="P" type="Button" parent="Inner/Rows/Row1"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "P"
+script = ExtResource("1")
+code = "p"
+
+[node name="Row2" type="HBoxContainer" parent="Inner/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="A" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "A"
+script = ExtResource("1")
+code = "a"
+
+[node name="S" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "S"
+script = ExtResource("1")
+code = "s"
+
+[node name="D" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "D"
+script = ExtResource("1")
+code = "d"
+
+[node name="F" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "F"
+script = ExtResource("1")
+code = "f"
+
+[node name="G" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "G"
+script = ExtResource("1")
+code = "g"
+
+[node name="H" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "H"
+script = ExtResource("1")
+code = "h"
+
+[node name="J" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "J"
+script = ExtResource("1")
+code = "j"
+
+[node name="K" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "K"
+script = ExtResource("1")
+code = "k"
+
+[node name="L" type="Button" parent="Inner/Rows/Row2"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "L"
+script = ExtResource("1")
+code = "l"
+
+[node name="Row3" type="HBoxContainer" parent="Inner/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Enter" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
+theme_type_variation = &"KeyPlain"
+text = "ENTER"
+script = ExtResource("1")
+code = "enter"
+
+[node name="Z" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "Z"
+script = ExtResource("1")
+code = "z"
+
+[node name="X" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "X"
+script = ExtResource("1")
+code = "x"
+
+[node name="C" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "C"
+script = ExtResource("1")
+code = "c"
+
+[node name="V" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "V"
+script = ExtResource("1")
+code = "v"
+
+[node name="B" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "B"
+script = ExtResource("1")
+code = "b"
+
+[node name="N" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "N"
+script = ExtResource("1")
+code = "n"
+
+[node name="M" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_type_variation = &"KeyPlain"
+text = "M"
+script = ExtResource("1")
+code = "m"
+
+[node name="Backspace" type="Button" parent="Inner/Rows/Row3"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
+theme_type_variation = &"KeyPlain"
+text = "⌫"
+script = ExtResource("1")
+code = "backspace"

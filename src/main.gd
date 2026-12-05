@@ -13,6 +13,10 @@ func _ready() -> void:
 	for b: Button in [%Photo, %Menu, %ReadyBadge, %Shop, %Play, %Coupons]:
 		b.pressed.connect(_on_nav.bind(b.name))
 	show_state()
+	%GamesBook.setup(state, WordLists.load_from("res://design/words"))
+	%GamesBook.coins_changed.connect(func() -> void:
+		show_state()
+		save_game())
 	Tune.command("Save/Save now", save_game, KEY_NONE, "Writes the save file immediately.")
 	Tune.command("Save/Wipe save", _wipe, KEY_NONE, "Deletes the save and starts fresh (testing only).")
 

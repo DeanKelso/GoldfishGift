@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b84qkcpmtxe2d" path="res://src/book/games_book.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/book/page_turner.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://src/word/ui/keyboard_tray.tscn" id="3"]
 
 [node name="GamesBook" type="Control" unique_id=1088918614]
 layout_mode = 3
@@ -146,3 +147,15 @@ offset_bottom = -14.0
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.29, 0.169, 0.098, 1)
+
+[node name="KeyboardTray" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.6
+anchor_right = 0.97
+anchor_bottom = 0.79
+offset_right = 0.0
+offset_bottom = 0.0

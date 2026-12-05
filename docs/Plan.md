@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M2 — page turn on your phone + tune it; then word board + keyboard (Claude)
+**Now:** M2 — Dean playtests board + keyboard in Godot; then hint, win/lose reactions, countdown
 **Next up:** iPhone test (Dean, tomorrow) · word board + keyboard tray
 
 ## Mockups
@@ -59,10 +59,10 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [~] (Claude) **Page-curl spike** (risk) — built: `src/book/page_curl.gdshader` + `page_turner.tscn`, stills look right (`godot -s tools/snap_book.gd`); waiting on your Android check: page rendered in a SubViewport, curl shader with curl/shade knobs — done when: smooth turn both ways at 60 FPS on your Android
 - [ ] (Dean) Tune the curl on F3 until it feels like the GIF
 - [~] (Claude) Games book scene `src/book/games_book.tscn` (first version in: PLAY / P opens it, ribbons, tabs, contents page; book polish still to do) (cover, tabs, ribbons, bookmark, page) + `contents_page.tscn` with `game_row.tscn` rows; opens from PLAY, closes with X / Esc — done when: you can drag/rename everything in the editor
-- [ ] (Claude) Word page `src/word/ui/word_page.tscn` + `tile.tscn`: tiles sized to word length (3–8), flip reveal, shake on bad word, colours from `theme.tres`
-- [ ] (Claude) Keyboard tray `keyboard_tray.tscn` + `key.tscn`: keys coloured by result, physical keyboard (letters, Enter, Backspace, Esc)
+- [x] (Claude) Word page `src/word/ui/word_page.tscn` + `tile.tscn`: tiles sized to word length (3–8), flip reveal, shake on bad word, colours from `theme.tres`
+- [x] (Claude) Keyboard tray `keyboard_tray.tscn` + `key.tscn`: keys coloured by result, physical keyboard (letters, Enter, Backspace, Esc)
 - [ ] (Claude) Page header: "?" left, **Wordle** title centred, Hint button top right: costs coins, once per day, greyed when used/can't afford
-- [ ] (Claude) Hook up to today's puzzle: resume mid-game after reload, finished state, 4 AM new day
+- [x] (Claude) Hook up to today's puzzle: resume mid-game after reload, finished state, 4 AM new day (+ coins paid once, saved)
 - [ ] (Claude) Win/lose: coins pop, Gilligin happy hop / sad tilt in the tank strip; special word = bigger celebration
 - [ ] (Claude) Solved state: finished board + "Next word in …" countdown until 4 AM
 - [ ] (Claude) Compliments system: `design/compliments.json` + picker (no repeats until all shown) + a `ComplimentLabel` node you can drop into any scene

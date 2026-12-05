@@ -79,3 +79,34 @@ func test_reopening_starts_at_the_resting_spot() -> void:
 	book.close()
 	book.open()
 	assert_almost_eq(b.offset_top, base, 0.5)
+
+
+func _setup_word(answer: String) -> GameState:
+	var g := GameState.new()
+	var l := WordLists.new()
+	l.set_valid(["bread"])
+	l.schedule = {book.today(): answer}
+	book.setup(g, l)
+	return g
+
+
+func test_keyboard_shows_only_on_the_word_page() -> void:
+	_setup_word("drake")
+	assert_false(book.get_node("%KeyboardTray").visible)
+	book._on_game_chosen("Wordle")
+	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
+	assert_true(book.get_node("%KeyboardTray").visible)
+	book.back()
+	assert_false(book.get_node("%KeyboardTray").visible)
+
+
+func test_solving_with_the_tray_pays_coins() -> void:
+	var g := _setup_word("drake")
+	book._on_game_chosen("Wordle")
+	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
+	var tray := book.get_node("%KeyboardTray")
+	for code in ["d", "r", "a", "k", "e", "enter"]:
+		tray.key_pressed.emit(code)
+	await wait_for_signal(book.coins_changed, 3.0)
+	assert_gt(g.coins, 0)
+	assert_eq(g.word.current.state, WordRound.State.WON)
