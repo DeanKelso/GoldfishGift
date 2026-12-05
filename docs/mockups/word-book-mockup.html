@@ -14,7 +14,7 @@
    LAYOUT: title, then phone beside the turn knobs; stacks on a phone. */
 :root{color-scheme:light dark;--bg:light-dark(#e7ecdf,#121812);--ink:light-dark(#1d2a1b,#e4ecdc);--panel:light-dark(#fff,#1c241b);
 --paper:#f1e3c4;--paper2:#e4cfa6;--line:#cfb385;--brown:#7a5236;--cover:#6b3d22;--cover2:#3a2113;--edge:#8c5a35;
---g:#6aa84f;--y:#d4a72c;--x:#a3907c;--lime:#7fff00;--red:#c4452f;--blue:#3f7fc4;--green:#4f9a3a;--purple:#9a3fa8}
+--g:#4fa832;--y:#f2b705;--x:#8a7764;--lime:#7fff00;--red:#c4452f;--blue:#3f7fc4;--green:#4f9a3a;--purple:#9a3fa8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .brow{display:grid;gap:5px;grid-template-columns:repeat(5,1fr)}
 .t{aspect-ratio:1;border-radius:3px;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-weight:700;font-size:22px;text-transform:uppercase;background:#f6ead0}
 .t.f{box-shadow:inset 0 0 0 2px var(--brown)}
-.t.G,.t.Y,.t.X{color:#fff;box-shadow:inset 0 -3px 0 #0002}.t.G{background:var(--g)}.t.Y{background:var(--y)}.t.X{background:var(--x)}
+.t.G,.t.Y,.t.X{color:#fff;text-shadow:0 2px 0 #0005;box-shadow:inset 0 -4px 0 #0003,0 0 0 2px #0002}.t.G{background:var(--g)}.t.Y{background:var(--y)}.t.X{background:var(--x)}
 .t.pop{animation:pop .3s both}@keyframes pop{50%{transform:scaleY(0)}}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .small{font-size:13px;text-align:center;opacity:.8;margin:0}
@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .kr{display:flex;gap:4px;justify-content:center}
 .k{flex:1;font:inherit;font-weight:700;font-size:14px;height:40px;border:0;border-radius:3px;background:#f6ecd6;color:var(--brown);box-shadow:0 2px 0 var(--line);cursor:pointer;text-transform:uppercase;padding:0}
 .k.w{flex:1.6;font-size:11px}
-.k.G,.k.Y,.k.X{color:#fff}.k.G{background:var(--g)}.k.Y{background:var(--y)}.k.X{background:var(--x);opacity:.7}
+.k.G,.k.Y,.k.X{color:#fff;text-shadow:0 1px 0 #0005}.k.G{background:var(--g)}.k.Y{background:var(--y)}.k.X{background:var(--x);opacity:.55}
 .msg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--cover2);color:var(--paper);padding:4px 12px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:9}
 .msg.on{opacity:1}
 .fish{position:absolute;width:74px;height:54px;bottom:20px;left:130px;z-index:6;transition:left 2s ease-in-out}
@@ -122,9 +122,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
   <div class="knobs">
     <h2>Page turn knobs</h2>
     <label><span>Style</span><div class="seg" id="style"><button data-v="smooth" class="on">Smooth</button><button data-v="pixel">Pixel frames</button></div></label>
-    <label><span>Turn time: <b id="durV">650</b> ms</span><input type="range" id="dur" min="250" max="1400" step="50" value="650"></label>
+    <label><span>Turn time: <b id="durV">380</b> ms</span><input type="range" id="dur" min="250" max="1400" step="10" value="380"></label>
     <label><span>Pixel frames: <b id="frV">8</b></span><input type="range" id="fr" min="3" max="16" value="8"></label>
-    <label><span>Curl shading: <b id="shV">60</b>%</span><input type="range" id="shd" min="0" max="100" value="60"></label>
+    <label><span>Curl shading: <b id="shV">100</b>%</span><input type="range" id="shd" min="0" max="100" value="100"></label>
     <button class="r" id="reset">Reset puzzle</button>
     <button class="r" id="lose">Show a loss</button>
     <p>In the real game these become <code>tuning/ui.json</code> knobs on the F3 panel. Placeholder art; final pixel art comes in M5.</p>
@@ -135,7 +135,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 const ANSWER='drake',KEYS=['qwertyuiop','asdfghjkl','<zxcvbnm>'];
 const $=id=>document.getElementById(id);
 const ph=$('ph'),sheet=$('sheet'),pg=$('pg'),tray=$('tray'),fish=$('fish'),book=$('book');
-const K={style:'smooth',dur:650,frames:8,shade:.6};
+const K={style:'smooth',dur:380,frames:8,shade:1};
 const s={page:'contents',rows:[],cur:'',keys:{},done:false,mood:'',busy:false};
 const fishSVG=m=>`<svg viewBox="0 0 74 54" width="74" height="54"><path d="M12 27 L2 12 L2 42Z" fill="#e8742a"/><ellipse cx="40" cy="27" rx="28" ry="19" fill="#f59a3a"/><ellipse cx="44" cy="32" rx="16" ry="9" fill="#ffc36b"/><path d="M34 9 q8 -8 16 0" fill="#e8742a"/><circle cx="55" cy="22" r="5" fill="#fff"/><circle cx="56" cy="22" r="2.6" fill="#222"/>${m==='sad'?'<path d="M56 36 q-4 -4 -8 0" stroke="#7a3a10" stroke-width="2" fill="none"/><path d="M58 28 q2 5 0 7" stroke="#6cc3ff" stroke-width="2.5" fill="none"/>':'<path d="M48 33 q4 4 8 0" stroke="#7a3a10" stroke-width="2" fill="none"/>'}</svg>`;
 const contents=()=>`<div class="plaque">Games</div><div class="orn"></div>
@@ -166,7 +166,7 @@ function turn(to,back){
  if(back){tray.classList.add('hide');book.classList.add('tall')}
 }
 function toast(t){const m=$('msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),1200)}
-function finish(won){s.done=true;s.mood=won?'happy':'sad';draw();const c=$('coins');c.textContent=won?`+${60+20*(6-s.rows.length)} coins`:'+5 coins';c.classList.remove('go');void c.offsetWidth;c.classList.add('go');setTimeout(()=>toast(won?'Gilligin is proud of you':'The word was DRAKE'),900)}
+function finish(won){s.done=true;s.mood=won?'happy':'sad';draw();const c=$('coins');c.textContent=won?`+${120+40*(6-s.rows.length)} coins`:'+10 coins';c.classList.remove('go');void c.offsetWidth;c.classList.add('go');setTimeout(()=>toast(won?'Gilligin is proud of you':'The word was DRAKE'),900)}
 function score(w){const res=Array(5).fill('X'),left={};for(let i=0;i<5;i++){if(w[i]===ANSWER[i])res[i]='G';else left[ANSWER[i]]=(left[ANSWER[i]]||0)+1}for(let i=0;i<5;i++)if(res[i]!=='G'&&left[w[i]]){res[i]='Y';left[w[i]]--}return res}
 function key(k){
  if(s.page!=='word'||s.done||s.busy)return;

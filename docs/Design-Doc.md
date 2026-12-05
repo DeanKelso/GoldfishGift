@@ -1,6 +1,6 @@
 # Design Doc (GDD) — My Favorite Fish in the Sea
 
-_Type:_ Game (GDD)  _Size:_ Small  _Last updated:_ 2026-12-04
+_Type:_ Game (GDD)  _Size:_ Small  _Last updated:_ 2026-12-05
 _Fish:_ **Gilligin** (goldfish).  _Deadline:_ Christmas — ship by **Dec 23** (Dec 24 buffer). Surprise gift for one player on iPhone.
 
 ## 1. Pitch & Fantasy
@@ -40,6 +40,8 @@ Optional grind: physics-ball play, word mini-game rounds.
 - **Alerts to Dean (Discord):** any purchase; coins nearing a big purchase (so he can prepare); level-ups / big upgrades (tank tier, food tier); fish died / revived; daily save backup.
 - **Dragons (recurring theme):** she loves dragons — add *How to Train Your Dragon*-style nods **often**: dragon plush on the shelf, dragon tank ornament, dragon-fin fish skin, dragon-themed coupon art, "you can't ride a dragon" joke. Use our own original art (fan nods, not copied HTTYD assets).
 - **Word game (Wordle-style, built first):** one free daily puzzle, big payout scaled by fewer guesses. Hint button at top reveals one letter — one purchase per day (coins). Fail → Gilligin looks sad + a very small consolation payout. Answers: hand-picked common-word list + **special words** (inside jokes like "drugas", dragon/fish/book/dog words) — any length, bonus coins + celebration + ping Dean. Valid guesses: large public-domain word list (e.g. ENABLE); special words always valid. Exactly **one puzzle per day** (no extra rounds). Guesses = word length + 1 (5→6, 6→7; tunable). New day unlocks at **4:00 AM** her local time (tunable). **Dean can schedule the next days' words manually** (schedule file date → word, plus a `tools/` script to set & publish).
+  - **Games book (decided 2026-12-05):** PLAY opens a pixel book (layout C): book on top, keyboard on a wooden tray below, live tank strip at the bottom where Gilligin reacts. Contents page lists games (Daily Word, Peg Pop later); tapping one turns the page (smooth 3D turn from the spine, 380 ms, 100% curl shading, more curl than the mockup). Ribbons: red = back to contents, purple X = close. Tiles: high-contrast green/yellow/grey on paper. Mockup: `docs/mockups/word-book-mockup.html`.
+  - **Coins (starting values, tunable):** win = 120 + 40 per unused guess; loss = 10; hint costs 40; special word ×2.
 - **Peg mini-game (Peggle-style):** aim & shoot a ball through a peg board for coins. Original version (our own art/board), fits the physics-ball theme. Added 2026-12-04 — with Christmas deadline, word game vs. peg game priority TBD.
 
 ## 6. Controls & Hotkeys

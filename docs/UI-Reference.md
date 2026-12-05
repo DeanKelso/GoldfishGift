@@ -67,4 +67,6 @@ Mockup: `docs/mockups/word-book-mockup.html` — https://claude.ai/artifact/EYez
 - **Chosen: C.** Book on top, keyboard on a wooden tray below it, a strip of the live tank at the bottom so Gilligin reacts in his water.
 - Dean: "make it look more like a book" → v2 adds a thick cover with page-block strip, folder tabs on top (Play/Fish/Shop), ribbons sticking out the right edge, a hanging bookmark, a gutter shadow, stacked page edges, and paper speckle.
 - **Page turn like the GIF:** the page lifts at the spine and turns over in 3D with curl shading (going back reverses it). Knobs: style smooth vs pixel frames (steps), turn time, frame count, curl shading → `tuning/ui.json` on F3.
-- Tiles are warmed to the paper colours for now (dark vs paper: Dean to confirm).
+- **Turn feel picked:** Smooth, 380 ms, 100% curl shading; needs more curl than the mockup (do it in Godot).
+- **Tiles:** paper page, but more contrast: green #4fa832, yellow #f2b705, grey #8a7764, white letters with a drop shadow.
+- **UI must be editable scenes** Dean can drag and rename (see studio UI-UX rule).
