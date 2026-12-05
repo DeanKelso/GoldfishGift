@@ -12,7 +12,7 @@ Deadline: **ship Dec 23** (Dec 24 buffer).
 |---|---|---|
 | v1 tank screen (3 layouts) | First layout options A/B/C | [file](mockups/tank-screen-mockup.html) · [live](https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba) |
 | **v2 layout editor (current)** | Magikarp split + cottage room; Dean's saved layout | [file](mockups/tank-screen-v2.html) · [live](https://claude.ai/artifact/8iHhz6mjDYDWJtSkwcoiRQ) |
-| Word game screen | — | to do (M2) |
+| **Games book + word game (C chosen)** | Book menu, page turn, word page + keyboard tray | [file](mockups/word-book-mockup.html) · [live](https://claude.ai/artifact/EYezPMCShiHLPcfTyX7fnH) |
 | Shop / coupons (save-slot cards) | — | to do (M3) |
 
 ---

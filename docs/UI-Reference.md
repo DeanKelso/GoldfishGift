@@ -47,7 +47,7 @@ Tip: search each on **gameuidatabase.com** or **interfaceingame.com** (UI screen
 | Tank upgrades | Upgrade | | | | |
 | Coupons | Buy coupon | | | | |
 | Skins | Equip skin | | | | |
-| Games book → Word game | Guess | letters, Enter, Backspace, Esc close | see word-book mockup | | |
+| Games book → Word game | Guess | letters, Enter, Backspace, Esc back | A single page / B sideways spread / C book + keyboard tray | **C** (2026-12-05) | |
 
 ## Mockup notes
 Mockup: `docs/mockups/tank-screen-mockup.html` — https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba
@@ -61,3 +61,10 @@ Editor: `docs/mockups/tank-screen-v2.html` — https://claude.ai/artifact/8iHhz6
 - Positions (% of screen x,y,w,h): info card 9.5,2.5,82.5,8 · meters 10,11.5,40.5,4.5 · photo 64,12,9.5,4 · menu 76,12,15,3.5 · room -7,0.5,110,32.5 (≈ top third) · tank -6,31.5,105,62 (big, ≈ bottom two thirds) · dragon plush in room left 7.5,22 · ready badge 2.5,84,33,4 · bottom bar 2.5,91.5,95,7.5 (slimmer).
 - **Removed:** care buttons, next-coupon pill, ball button.
 - **Diegetic care (Dean's notes):** small fish-food box sits in the cottage room — pick it up and shake to feed. Junk spawns in the tank — tap junk to clean. Ball likewise becomes an object in the scene, not a button.
+
+### Games book + word game (2026-12-05)
+Mockup: `docs/mockups/word-book-mockup.html` — https://claude.ai/artifact/EYezPMCShiHLPcfTyX7fnH (v1 with A/B/C is in git history)
+- **Chosen: C.** Book on top, keyboard on a wooden tray below it, a strip of the live tank at the bottom so Gilligin reacts in his water.
+- Dean: "make it look more like a book" → v2 adds a thick cover with page-block strip, folder tabs on top (Play/Fish/Shop), ribbons sticking out the right edge, a hanging bookmark, a gutter shadow, stacked page edges, and paper speckle.
+- **Page turn like the GIF:** the page lifts at the spine and turns over in 3D with curl shading (going back reverses it). Knobs: style smooth vs pixel frames (steps), turn time, frame count, curl shading → `tuning/ui.json` on F3.
+- Tiles are warmed to the paper colours for now (dark vs paper: Dean to confirm).
