@@ -25,6 +25,8 @@ Tip: search each on **gameuidatabase.com** or **interfaceingame.com** (UI screen
 | **Pokémon Magikarp Jump** (screenshot) | Top info card (name, level bar, big currency); land scene on top / water with fish below; floating icon buttons; bottom bar with big center button + left/right round buttons; "Ready" badge |
 | **Cadence of Hyrule** (gameuidatabase id=561) | Pixel-bordered panels, save-slot style cards (→ coupon cards), compact corner HUD |
 | Keep | Cozy cottage vibe, leaning layout B (cottage room) |
+| **Pixel settings book** (screenshot, 2026-12-05) + itch GIF https://img.itch.zone/aW1nLzE4NjAwOTIyLmdpZg==/original/70ax%2BG.gif | Games menu = open pixel book: parchment pages, brown cover, page-title plaques, list rows with green selected arrows, coloured ribbon tabs on the right edge (home / close), bookmark ribbon, page-flip to open a game |
+| **Wordle (dark, screenshot)** | Word game page layout: header row (? · title · stats · settings), square tile grid, green/yellow/grey tiles, keyboard panel below with ENTER + backspace, keys coloured by result |
 
 ## References you DON'T like (and why)
 
@@ -45,7 +47,7 @@ Tip: search each on **gameuidatabase.com** or **interfaceingame.com** (UI screen
 | Tank upgrades | Upgrade | | | | |
 | Coupons | Buy coupon | | | | |
 | Skins | Equip skin | | | | |
-| Word game | Guess | | | | |
+| Games book → Word game | Guess | letters, Enter, Backspace, Esc close | see word-book mockup | | |
 
 ## Mockup notes
 Mockup: `docs/mockups/tank-screen-mockup.html` — https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba

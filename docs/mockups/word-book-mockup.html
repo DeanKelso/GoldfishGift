@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games Book Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cozy gift; a quick throwaway mockup for Dean to pick a layout from.
+   IDEA: the pixel games book from Dean's ref: parchment pages, brown cover, ribbon tabs, page flip.
+   PICTURE: three live phones; tap Daily Word to flip, then play (answer is a 5-letter dragon word).
+   COLOUR and TYPE: parchment/bark/moss with Wordle green/yellow/grey warmed to the paper; Pixelify Sans.
+   LAYOUT: title + notes, then three phones in a wrapping row; stacks on a phone. */
+:root{color-scheme:light dark;--bg:light-dark(#e7ecdf,#121812);--ink:light-dark(#1d2a1b,#e4ecdc);
+--paper:#f2e6cc;--paper2:#e6d3ae;--line:#cdb48a;--brown:#7a5236;--cover:#6b3f22;--cover2:#3d2414;
+--g:#6aa84f;--y:#d4a72c;--x:#a3907c;--lime:#7fff00;--red:#c4452f;--blue:#3f7fc4;--purple:#9a3fa8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+.top{max-width:1180px;margin:0 auto;padding:20px 16px 4px}
+h1{font-size:32px;line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0 0 6px;max-width:70ch;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:16px 16px 40px;max-width:1240px;margin:0 auto}
+.col{width:340px;display:grid;gap:10px;align-content:start}
+.col h2{font-size:22px;margin:0;line-height:1.1}
+.col p{margin:0;font-size:14px;opacity:.85}
+.col .act{display:flex;gap:6px}
+.col button.r{font:inherit;font-size:14px;min-height:44px;padding:0 12px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:10px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+/* phone + dimmed tank behind */
+.ph{position:relative;width:340px;height:720px;border-radius:30px;overflow:hidden;background:linear-gradient(#8a6440 0 32%,#3f8f8a 32% 100%);box-shadow:0 18px 40px #0005;user-select:none;-webkit-user-select:none}
+.ph::before{content:"";position:absolute;inset:0;background:#0007}
+.ph.sel{outline:3px solid var(--lime);outline-offset:4px}
+/* book */
+.book{position:absolute;background:var(--cover);border-radius:10px;box-shadow:0 0 0 3px var(--cover2),0 6px 0 3px var(--cover2);padding:8px}
+.page{position:relative;height:100%;background:var(--paper);border-radius:6px;box-shadow:inset 0 0 0 2px var(--line),inset 0 0 0 6px var(--paper),inset 0 0 0 8px #e9d9b6;padding:14px 12px;display:flex;flex-direction:column;gap:8px;color:var(--brown)}
+.flip{animation:flip .42s ease-in-out}
+@keyframes flip{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(-90deg)}100%{transform:perspective(900px) rotateY(0)}}
+@media (prefers-reduced-motion:reduce){.flip{animation:none}}
+.plaque{text-align:center;font-weight:700;font-size:20px;background:var(--paper2);border-radius:4px;box-shadow:0 0 0 2px var(--line);padding:2px 8px;line-height:1.3}
+.hdr{display:grid;grid-template-columns:30px 1fr 30px 30px;align-items:center;gap:4px}
+.ib{width:30px;height:30px;border-radius:6px;background:var(--paper2);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--brown)}
+.orn{height:6px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);opacity:.8}
+/* contents list (ref: list rows with green arrows) */
+.li{position:relative;font:inherit;font-size:19px;font-weight:600;color:var(--brown);background:var(--paper2);border:0;border-radius:4px;min-height:44px;padding:0 14px;text-align:start;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.li.on{color:var(--g);box-shadow:-6px 0 0 0 var(--g),6px 0 0 0 var(--g)}
+.li.off{opacity:.45;cursor:default}
+.bad{font-size:12px;background:var(--lime);color:#173;padding:0 6px;border-radius:4px}
+/* board */
+.board{display:grid;gap:5px;margin:0 auto;width:100%}
+.brow{display:grid;gap:5px;grid-template-columns:repeat(5,1fr)}
+.t{aspect-ratio:1;border-radius:4px;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-weight:700;font-size:22px;text-transform:uppercase;color:var(--brown);background:#efe1c3}
+.t.f{box-shadow:inset 0 0 0 2px var(--brown)}
+.t.G,.t.Y,.t.X{color:#fff;box-shadow:none}.t.G{background:var(--g)}.t.Y{background:var(--y)}.t.X{background:var(--x)}
+.t.pop{animation:pop .3s}@keyframes pop{50%{transform:scaleY(0)}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* keyboard */
+.kb{display:grid;gap:5px;padding:6px;border-radius:6px;background:var(--paper2);box-shadow:0 0 0 2px var(--line)}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;font:inherit;font-weight:700;font-size:14px;height:40px;border:0;border-radius:4px;background:#f6ecd6;color:var(--brown);box-shadow:0 2px 0 var(--line);cursor:pointer;text-transform:uppercase;padding:0}
+.k.w{flex:1.6;font-size:11px}
+.k.G,.k.Y,.k.X{color:#fff}.k.G{background:var(--g)}.k.Y{background:var(--y)}.k.X{background:var(--x);opacity:.7}
+/* ribbons on the cover edge (ref) */
+.rib{position:absolute;right:-22px;width:34px;height:30px;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:700;font-size:14px;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);padding-right:6px;z-index:3}
+.msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--cover2);color:var(--paper);padding:4px 12px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:5}
+.msg.on{opacity:1}
+/* Gilligin */
+.fish{position:absolute;width:74px;height:54px;z-index:4;transition:transform .3s}
+.fish.happy{animation:hop .5s 3}@keyframes hop{50%{transform:translateY(-12px)}}
+.fish.sad{transform:rotate(12deg) translateY(4px)}
+.bub{position:absolute;background:#fff;color:#3a2e22;font-size:12px;padding:2px 8px;border-radius:8px;white-space:nowrap;z-index:4}
+.coins{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:28px;font-weight:700;color:var(--lime);text-shadow:0 2px 0 #173,0 0 8px #000;opacity:0;pointer-events:none;z-index:6}
+.coins.go{animation:cn 1.4s ease-out}@keyframes cn{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px)}}
+.tray{position:absolute;left:8px;right:8px;background:var(--cover);border-radius:10px;padding:6px;box-shadow:0 0 0 3px var(--cover2),0 5px 0 3px var(--cover2)}
+.tray .kb{background:var(--paper2)}
+.spine{position:absolute;left:8px;right:8px;height:10px;background:var(--cover2);border-radius:3px;z-index:2}
+.small{font-size:13px;text-align:center;opacity:.8;margin:0}
+.notes{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+.notes li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Games book: three ways to fit it on a phone</h1>
+  <p>Your book ref is a wide two-page spread, but her phone is tall. Each phone shows one way to make it fit. Tap <b>Daily Word</b> to flip to the puzzle, then play. The answer is a 5-letter dragon word, and any 5 letters count as a guess here. Your computer keyboard types into the last phone you clicked. The tank behind is dimmed.</p>
+  <p class="small" style="text-align:left">Throwaway mockup: placeholder art, tiles warmed to the paper colours.</p>
+</div>
+<div class="row" id="row"></div>
+<div class="notes">
+  <p><b>Same in all three:</b> header row from the Wordle ref (? · title · stats), green/yellow/grey tiles, keys coloured by result, ribbons on the right edge (red = back to contents, purple X = close book). Gilligin reacts: happy hop and coins on a win, sad tilt and a tiny payout on a loss.</p>
+</div>
+<script>
+{
+const ANSWER='drake';
+const KEYS=['qwertyuiop','asdfghjkl','<zxcvbnm>'];
+const V=[
+ {id:'A',name:'A · Single tall page',desc:'The book opens to one tall page that holds the board and keyboard. Biggest tiles. Gilligin peeks over the bottom edge of the book.'},
+ {id:'B',name:'B · Spread turned sideways',desc:'Keeps the two-page feel: the spine runs across the middle, with the board on the top page and the keyboard on the bottom page. Closest to your ref.'},
+ {id:'C',name:'C · Book + keyboard tray, tank visible',desc:'Board on the book page, keyboard on a wooden tray, and a strip of the tank stays live underneath so Gilligin reacts in his own water.'}
+];
+const fishSVG=m=>`<svg viewBox="0 0 74 54" width="74" height="54"><path d="M8 27 L-2 12 L-2 42Z" fill="#e8742a" transform="translate(4 0)"/><ellipse cx="40" cy="27" rx="28" ry="19" fill="#f59a3a"/><ellipse cx="44" cy="32" rx="16" ry="9" fill="#ffc36b"/><path d="M34 9 q8 -8 16 0" fill="#e8742a"/><circle cx="55" cy="22" r="5" fill="#fff"/><circle cx="56" cy="22" r="2.6" fill="#222"/>${m==='sad'?'<path d="M56 36 q-4 -4 -8 0" stroke="#7a3a10" stroke-width="2" fill="none"/><path d="M58 28 q2 5 0 7" stroke="#6cc3ff" stroke-width="2.5" fill="none"/>':'<path d="M48 33 q4 4 8 0" stroke="#7a3a10" stroke-width="2" fill="none"/>'}</svg>`;
+let active=null;
+function contents(){return `<div class="plaque">Games</div><div class="orn"></div>
+ <button class="li on" data-go="word">Daily Word <span class="bad">Ready!</span></button>
+ <button class="li off" disabled>Peg Pop <span style="font-size:12px">soon</span></button>
+ <button class="li off" disabled>???</button>
+ <div style="flex:1"></div><p class="small">New word every day at 4 AM</p>`}
+function header(){return `<div class="hdr"><span class="ib">?</span><div class="plaque" style="font-size:17px">Daily Word</div><span class="ib">▮▮</span><span class="ib">💡</span></div>`.replace('💡','H')}
+function boardHTML(s){let h='<div class="board">';for(let r=0;r<6;r++){h+=`<div class="brow" data-r="${r}">`;for(let c=0;c<5;c++){const g=s.rows[r],ch=g?g.w[c]:(r===s.rows.length?s.cur[c]||'':'');const cl=g?g.res[c]:(ch?'f':'');h+=`<div class="t ${cl}">${ch||''}</div>`}h+='</div>'}return h+'</div>'}
+function kbHTML(s){return '<div class="kb">'+KEYS.map(r=>'<div class="kr">'+[...r].map(k=>k==='<'?'<button class="k w" data-k="Enter">ENTER</button>':k==='>'?'<button class="k w" data-k="Backspace">⌫</button>':`<button class="k ${s.keys[k]||''}" data-k="${k}">${k}</button>`).join('')+'</div>').join('')+'</div>'}
+function score(w){const res=Array(5).fill('X'),left={};for(let i=0;i<5;i++){if(w[i]===ANSWER[i])res[i]='G';else left[ANSWER[i]]=(left[ANSWER[i]]||0)+1}for(let i=0;i<5;i++)if(res[i]!=='G'&&left[w[i]]){res[i]='Y';left[w[i]]--}return res}
+function make(v){
+ const col=document.createElement('div');col.className='col';
+ col.innerHTML=`<h2>${v.name}</h2><p>${v.desc}</p><div class="ph" tabindex="0"></div><div class="act"><button class="r" data-a="reset">Reset</button><button class="r" data-a="lose">Show a loss</button></div>`;
+ const ph=col.querySelector('.ph');
+ const s={page:'contents',rows:[],cur:'',keys:{},done:false,mood:''};
+ function render(flip){
+  let h='';
+  const ribs=`<button class="rib" style="top:${v.id==='B'?20:24}px;background:var(--red)" data-go="contents" aria-label="Contents">≡</button><button class="rib" style="top:${v.id==='B'?56:60}px;background:var(--purple)" data-go="close" aria-label="Close">X</button>`;
+  const word=s.page==='word';
+  if(v.id==='A'){
+   h+=`<div class="book" style="left:14px;right:30px;top:26px;bottom:70px">${ribs}<div class="page ${flip?'flip':''}">${word?header()+boardHTML(s)+'<div style="flex:1"></div>'+kbHTML(s):contents()}</div></div>
+   <div class="fish ${s.mood}" style="left:20px;bottom:18px">${fishSVG(s.mood)}</div>`;
+  }else if(v.id==='B'){
+   h+=`<div class="book" style="left:12px;right:30px;top:22px;bottom:22px">${ribs}
+    <div class="page ${flip?'flip':''}" style="height:calc(50% - 4px);border-radius:6px 6px 2px 2px">${word?header()+boardHTML(s):contents()}</div>
+    <div class="spine" style="top:calc(50% - 5px)"></div>
+    <div class="page ${flip?'flip':''}" style="height:calc(50% - 4px);margin-top:8px;border-radius:2px 2px 6px 6px;justify-content:flex-end">${word?kbHTML(s):'<p class="small" style="margin:auto 0">Pick a game on the page above</p>'}
+     <div class="fish ${s.mood}" style="left:10px;top:8px;transform:scale(.8)">${fishSVG(s.mood)}</div></div></div>`;
+  }else{
+   h+=`<div class="book" style="left:12px;right:30px;top:22px;height:${word?440:560}px">${ribs}<div class="page ${flip?'flip':''}">${word?header()+boardHTML(s):contents()}</div></div>
+   ${word?`<div class="tray" style="top:478px">${kbHTML(s)}</div>`:''}
+   <div class="fish ${s.mood}" style="left:${word?150:130}px;bottom:${word?22:60}px">${fishSVG(s.mood)}</div>`;
+  }
+  h+=`<div class="msg"></div><div class="coins"></div>`;
+  if(s.mood)h+=`<div class="bub" style="left:${v.id==='C'?218:96}px;${v.id==='B'?'top:calc(50% + 40px)':'bottom:'+(v.id==='C'?60:46)+'px'}">${s.mood==='happy'?'You did it!':'Next time…'}</div>`;
+  ph.innerHTML=h;
+ }
+ function toast(t){const m=ph.querySelector('.msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),1100)}
+ function finish(won){s.done=true;s.mood=won?'happy':'sad';render();const c=ph.querySelector('.coins');c.textContent=won?'+'+(60+20*(6-s.rows.length))+' coins':'+5 coins';c.classList.add('go');setTimeout(()=>toast(won?'Gilligin is proud of you':'The word was DRAKE'),900)}
+ function key(k){
+  if(s.page!=='word'||s.done)return;
+  if(k==='Enter'){
+   if(s.cur.length<5){const r=ph.querySelector(`.brow[data-r="${s.rows.length}"]`);r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),300);toast('Not enough letters');return}
+   const w=s.cur,res=score(w);s.rows.push({w,res});s.cur='';
+   [...w].forEach((ch,i)=>{const o=s.keys[ch],n=res[i];if(o!=='G'&&!(o==='Y'&&n==='X'))s.keys[ch]=n});
+   render();ph.querySelectorAll(`.brow[data-r="${s.rows.length-1}"] .t`).forEach((t,i)=>{t.style.animationDelay=i*80+'ms';t.classList.add('pop')});
+   if(w===ANSWER)setTimeout(()=>finish(true),500);else if(s.rows.length>=6)setTimeout(()=>finish(false),500);
+  }else if(k==='Backspace'){s.cur=s.cur.slice(0,-1);render()}
+  else if(/^[a-z]$/.test(k)&&s.cur.length<5){s.cur+=k;render()}
+ }
+ ph.addEventListener('click',e=>{
+  active=ph;document.querySelectorAll('.ph').forEach(p=>p.classList.toggle('sel',p===ph));
+  const go=e.target.closest('[data-go]'),k=e.target.closest('[data-k]');
+  if(go){const g=go.dataset.go;if(g==='close'){s.page='contents';render();toast('Book closed → back to tank');return}s.page=g;render(true)}
+  else if(k)key(k.dataset.k);
+ });
+ ph._key=key;
+ col.querySelector('[data-a=reset]').onclick=()=>{Object.assign(s,{page:'contents',rows:[],cur:'',keys:{},done:false,mood:''});render()};
+ col.querySelector('[data-a=lose]').onclick=()=>{Object.assign(s,{page:'word',rows:[],cur:'',keys:{},done:false,mood:''});['fishy','bowls','tanks','gills','scale','water'].forEach(w=>{s.rows.push({w,res:score(w)})});finish(false)};
+ render();return col;
+}
+const row=document.getElementById('row');V.forEach(v=>row.appendChild(make(v)));
+document.addEventListener('keydown',e=>{if(!active||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='Enter'||k==='Backspace'||/^[a-z]$/.test(k)){e.preventDefault();active._key(k)}});
+}
+</script>
+</body>
+</html>

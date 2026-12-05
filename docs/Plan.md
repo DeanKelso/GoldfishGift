@@ -45,7 +45,7 @@ Mockup: v2 layout (greybox only, no art)
 - [x] (Claude) Web export preset (Compatibility, no threads, PWA, word files included) — `sh tools/export_web.sh`; runs in browser, no errors
 - [x] (Dean) Approve creating GitHub repo + GitHub Pages — repo: https://github.com/DeanKelso/GoldfishGift (public)
 - [x] (Claude) Deploy to GitHub Pages (`sh tools/deploy.sh`) — live: https://deankelso.github.io/GoldfishGift/
-- [ ] (Dean) Test on your Android: load time, FPS, touch, reload keeps save
+- [x] (Dean) Test on your Android: load time, FPS, touch, reload keeps save — works (2026-12-05); save looks OK but not really testable yet (recheck once coins exist in M2)
 - [ ] (Dean) Test on an iPhone: Safari + Add to Home Screen, FPS, touch, audio, save after closing
 - [ ] (Both) Gate: iPhone OK → continue · not OK → rethink platform
 
