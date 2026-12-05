@@ -1,0 +1,12 @@
+{
+  "_about": "Screen layout in % of screen: [x, y, w, h]. From Dean's v2 layout editor save (2026-12-04). Edit numbers to move things.",
+  "room":   [-7, 0.5, 110, 32.5],
+  "tank":   [-6, 31.5, 105, 62],
+  "dragon": [7.5, 22, 16, 9],
+  "info":   [9.5, 2.5, 82.5, 8],
+  "meters": [10, 11.5, 40.5, 4.5],
+  "photo":  [64, 12, 9.5, 4],
+  "menu":   [76, 12, 15, 3.5],
+  "ready":  [2.5, 84, 33, 4],
+  "nav":    [2.5, 91.5, 95, 7.5]
+}
