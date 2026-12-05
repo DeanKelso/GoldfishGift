@@ -1,33 +1,28 @@
-## Entry: builds the screen from design/ui/layout.json, loads the save, autosaves.
-extends Node2D
+## Entry scene. The screen is laid out in main.tscn — move things in the editor.
+## This script only loads/saves and fills in the labels and meters.
+extends Control
 
 const SAVE_PATH := "user://save.json"
 
 var state: GameState
-var hud: Hud
 var _autosave_left := 0.0
 
 
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(Palette.BARK_DARK)
 	state = GameState.from_dict(SaveStore.read(SAVE_PATH))
-	var screen := get_viewport_rect().size
-	var layout := Layout.load_from("res://design/ui/layout.json")
-	var room := RoomView.new()
-	add_child(room)
-	room.setup(layout.rect("room", screen), layout.rect("dragon", screen))
-	var tank := TankView.new()
-	add_child(tank)
-	tank.setup(layout.rect("tank", screen))
-	var ui := CanvasLayer.new()
-	add_child(ui)
-	hud = Hud.new()
-	ui.add_child(hud)
-	hud.build(layout, screen)
-	hud.nav_pressed.connect(_on_nav)
-	hud.show_state(state)
+	for b: Button in [%Photo, %Menu, %ReadyBadge, %Shop, %Play, %Coupons]:
+		b.pressed.connect(_on_nav.bind(b.name))
+	show_state()
 	Tune.command("Save/Save now", save_game, KEY_NONE, "Writes the save file immediately.")
 	Tune.command("Save/Wipe save", _wipe, KEY_NONE, "Deletes the save and starts fresh (testing only).")
+
+
+func show_state() -> void:
+	%Coins.text = str(state.coins)
+	%Hunger.value = state.hunger
+	%Clean.value = state.clean
+	var h := (state.hunger + state.clean) / 2.0
+	%Mood.text = "%s · %s" % [state.fish_name, "happy" if h > 70 else ("okay" if h > 35 else "sad")]
 
 
 func _process(dt: float) -> void:
@@ -43,6 +38,8 @@ func _notification(what: int) -> void:
 
 
 func save_game() -> void:
+	if state == null:
+		return
 	state.last_seen_unix = int(Time.get_unix_time_from_system())
 	SaveStore.write(SAVE_PATH, state.to_dict())
 
@@ -50,7 +47,7 @@ func save_game() -> void:
 func _wipe() -> void:
 	state = GameState.new()
 	save_game()
-	hud.show_state(state)
+	show_state()
 
 
 func _on_nav(id: String) -> void:

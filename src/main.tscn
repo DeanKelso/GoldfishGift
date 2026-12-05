@@ -1,6 +1,190 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/main.gd" id="1"]
+[ext_resource type="Theme" path="res://src/ui/theme.tres" id="2"]
+[ext_resource type="Script" path="res://src/room/room_view.gd" id="3"]
+[ext_resource type="Script" path="res://src/room/dragon_plush.gd" id="4"]
+[ext_resource type="Script" path="res://src/tank/tank_view.gd" id="5"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
 script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.227, 0.149, 0.094, 1)
+
+[node name="Room" type="Control" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.33
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="DragonPlush" type="Control" parent="Room"]
+layout_mode = 1
+anchor_left = 0.075
+anchor_top = 0.66
+anchor_right = 0.235
+anchor_bottom = 0.94
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Tank" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchor_top = 0.315
+anchor_right = 1.0
+anchor_bottom = 0.935
+script = ExtResource("5")
+
+[node name="InfoCard" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.095
+anchor_top = 0.025
+anchor_right = 0.92
+anchor_bottom = 0.105
+theme_type_variation = &"PaperPanel"
+
+[node name="VBox" type="VBoxContainer" parent="InfoCard"]
+layout_mode = 2
+alignment = 1
+
+[node name="Top" type="HBoxContainer" parent="InfoCard/VBox"]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="InfoCard/VBox/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Day 1 · Plastic bag"
+
+[node name="CoinsWord" type="Label" parent="InfoCard/VBox/Top"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "coins"
+
+[node name="Coins" type="Label" parent="InfoCard/VBox/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CoinLabel"
+text = "0"
+
+[node name="Mood" type="Label" parent="InfoCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Gilligin · happy"
+
+[node name="Meters" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.115
+anchor_right = 0.505
+anchor_bottom = 0.16
+theme_type_variation = &"DarkPanel"
+
+[node name="Grid" type="GridContainer" parent="Meters"]
+layout_mode = 2
+columns = 2
+
+[node name="HungerLabel" type="Label" parent="Meters/Grid"]
+layout_mode = 2
+theme_type_variation = &"LightLabel"
+theme_override_font_sizes/font_size = 11
+text = "Hunger"
+
+[node name="Hunger" type="ProgressBar" parent="Meters/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="CleanLabel" type="Label" parent="Meters/Grid"]
+layout_mode = 2
+theme_type_variation = &"LightLabel"
+theme_override_font_sizes/font_size = 11
+text = "Clean"
+
+[node name="Clean" type="ProgressBar" parent="Meters/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="Photo" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.56
+anchor_top = 0.115
+anchor_right = 0.73
+anchor_bottom = 0.157
+theme_override_font_sizes/font_size = 12
+text = "Photo"
+
+[node name="Menu" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.75
+anchor_top = 0.115
+anchor_right = 0.91
+anchor_bottom = 0.157
+theme_override_font_sizes/font_size = 13
+text = "MENU"
+
+[node name="ReadyBadge" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.025
+anchor_top = 0.84
+anchor_right = 0.355
+anchor_bottom = 0.88
+theme_type_variation = &"LimeButton"
+theme_override_font_sizes/font_size = 13
+text = "Daily word ready!"
+
+[node name="Nav" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.025
+anchor_top = 0.915
+anchor_right = 0.975
+anchor_bottom = 0.99
+theme_override_constants/separation = 8
+
+[node name="Shop" type="Button" parent="Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SHOP"
+
+[node name="Play" type="Button" parent="Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+theme_type_variation = &"LimeButton"
+theme_override_font_sizes/font_size = 17
+text = "PLAY"
+
+[node name="Coupons" type="Button" parent="Nav"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "COUPONS"

@@ -1,0 +1,114 @@
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.965, 0.933, 0.847, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.227, 0.149, 0.094, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="paper_pressed"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.88, 0.84, 0.74, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.227, 0.149, 0.094, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="lime"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.498, 1, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.118, 0.075, 0.043, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="lime_pressed"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4, 0.85, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.118, 0.075, 0.043, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="dark"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.227, 0.149, 0.094, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(1, 1, 1, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.498, 1, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="none"]
+
+[resource]
+default_font_size = 14
+Button/colors/font_color = Color(0.227, 0.18, 0.133, 1)
+Button/colors/font_hover_color = Color(0.227, 0.18, 0.133, 1)
+Button/colors/font_pressed_color = Color(0.227, 0.18, 0.133, 1)
+Button/colors/font_focus_color = Color(0.227, 0.18, 0.133, 1)
+Button/styles/normal = SubResource("paper")
+Button/styles/hover = SubResource("paper")
+Button/styles/pressed = SubResource("paper_pressed")
+Button/styles/focus = SubResource("none")
+Label/colors/font_color = Color(0.227, 0.18, 0.133, 1)
+LightLabel/base_type = &"Label"
+LightLabel/colors/font_color = Color(0.965, 0.933, 0.847, 1)
+CoinLabel/base_type = &"Label"
+CoinLabel/colors/font_color = Color(0.31, 0.639, 0, 1)
+CoinLabel/font_sizes/font_size = 20
+LimeButton/base_type = &"Button"
+LimeButton/colors/font_color = Color(0.078, 0.188, 0.039, 1)
+LimeButton/colors/font_hover_color = Color(0.078, 0.188, 0.039, 1)
+LimeButton/colors/font_pressed_color = Color(0.078, 0.188, 0.039, 1)
+LimeButton/styles/normal = SubResource("lime")
+LimeButton/styles/hover = SubResource("lime")
+LimeButton/styles/pressed = SubResource("lime_pressed")
+PaperPanel/base_type = &"PanelContainer"
+PaperPanel/styles/panel = SubResource("paper")
+DarkPanel/base_type = &"PanelContainer"
+DarkPanel/styles/panel = SubResource("dark")
+ProgressBar/styles/background = SubResource("bar_bg")
+ProgressBar/styles/fill = SubResource("bar_fill")

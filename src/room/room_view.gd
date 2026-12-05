@@ -1,21 +1,18 @@
-## Cottage room greybox (top of screen): striped wall, window, shelf with books, plant, dog figurine,
-## dragon plush placeholder. All placeholder shapes — swap for pixel art packs in M5.
+@tool
+## Cottage room greybox: striped wall, window, shelf with books, plant, dog figurine.
+## Draws inside this Control's rect (resize/move it in the editor). Placeholder — swap for art in M5.
 class_name RoomView
-extends Node2D
-
-var area: Rect2
-var dragon_rect: Rect2
+extends Control
 
 
-func setup(p_area: Rect2, p_dragon: Rect2) -> void:
-	area = p_area
-	dragon_rect = p_dragon
-	queue_redraw()
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	resized.connect(queue_redraw)
 
 
 func _r(x: float, y: float, w: float, h: float, c: Color) -> void:
-	# x, y, w, h in 0..1 of the room area
-	draw_rect(Rect2(area.position + area.size * Vector2(x, y), area.size * Vector2(w, h)), c)
+	# x, y, w, h in 0..1 of this control
+	draw_rect(Rect2(size * Vector2(x, y), size * Vector2(w, h)), c)
 
 
 func _draw() -> void:
@@ -37,11 +34,4 @@ func _draw() -> void:
 	_r(0.36, 0.34, 0.015, 0.16, Palette.LEAF)
 	_r(0.41, 0.53, 0.06, 0.07, Color("#c8a27a"))          # dog figurine
 	_r(0.45, 0.49, 0.03, 0.05, Color("#c8a27a"))
-	_r(0, 0.88, 1, 0.12, Color("#7a5236"))                # floor/desk edge
-	# dragon plush placeholder (own rect from layout)
-	var d := dragon_rect
-	draw_rect(Rect2(d.position + d.size * Vector2(0.2, 0.4), d.size * Vector2(0.5, 0.4)), Color("#1d1d26"))
-	draw_rect(Rect2(d.position + d.size * Vector2(0.6, 0.2), d.size * Vector2(0.3, 0.35)), Color("#1d1d26"))
-	draw_rect(Rect2(d.position + d.size * Vector2(0.3, 0.1), d.size * Vector2(0.15, 0.3)), Color("#1d1d26"))
-	draw_rect(Rect2(d.position + d.size * Vector2(0.68, 0.3), d.size * Vector2(0.08, 0.1)), Palette.LIME)
-	draw_rect(Rect2(d.position + d.size * Vector2(0.8, 0.3), d.size * Vector2(0.06, 0.1)), Palette.LIME)
+	_r(0, 0.88, 1, 0.12, Color("#7a5236"))                # desk edge

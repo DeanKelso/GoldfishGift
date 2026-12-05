@@ -22,10 +22,15 @@ var _wander_left := 0.0
 var _t := 0.0
 
 
-func setup(p_water: Rect2) -> void:
+## Where Gilligin may swim, in the tank's local coordinates. Safe to call again on resize.
+func set_water(p_water: Rect2) -> void:
 	water = p_water
-	motion = FishMotion.new(water.get_center())
-	target = motion.pos
+	if motion == null:
+		motion = FishMotion.new(water.get_center())
+		target = motion.pos
+	else:
+		motion.pos = motion.pos.clamp(water.position, water.end)
+		target = target.clamp(water.position, water.end)
 
 
 func call_to(p: Vector2) -> void:
