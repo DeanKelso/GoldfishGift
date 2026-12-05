@@ -53,3 +53,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 ## 2026-12-05 — Wordle open order
 - **Decision / change:** the page turn finishes first, then the book rises and the keyboard slides in together (Dean). Going back is unchanged: keyboard down + book lower + turn all at once (Claude's call — review).
 - **Reversed?** no
+
+## 2026-12-05 — Studio test kit installed
+- **Decision / change:** replaced the simple `tools/test.sh` + pre-commit with the studio Test Kit (`_Studio/05-Library/godot/test_kit`). Pre-commit = quick checks + tests that use what changed; pre-push = planner-picked tests. `tools/test.sh <name>` still runs single files.
+- **Claude's call — review:** `USE_GDTOOLKIT=false` (turning it on means reformatting every script once); no rules guard yet (logic and nodes share `src/` folders).
+- **Result:** 98/98 pass. Full run 6.4 s vs 1.9 s before: ~4 s is fixed startup cost (planner + results launches), so it only pays off as the suite grows.
+- **Reversed?** no

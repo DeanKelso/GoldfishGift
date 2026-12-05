@@ -1,7 +1,7 @@
 extends GutTest
 ## Saving to disk: round trip, missing/corrupt file gives defaults, backup file kept.
 
-const DIR := "user://test_saves"
+var DIR := TestPaths.of("test_saves")  # own folder per parallel test process
 
 
 func before_each() -> void:

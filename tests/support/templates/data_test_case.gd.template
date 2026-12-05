@@ -1,0 +1,29 @@
+## TEMPLATE: copy to tests/support/data_test_case.gd; rename GameData to your data class.
+## Pair it with a *Samples class (e.g. DataSamples.valid()): a tiny, complete, valid data
+## set built in code. A data test takes a fresh copy, breaks one thing, checks the error.
+## Shared helpers for data tests: load sample data and assert on its errors.
+class_name DataTestCase
+extends GutTest
+
+
+## Loads [param files] and returns the result, errors and all.
+func load_data(files: Dictionary) -> GameData:
+	return GameData.from_dicts(files)
+
+
+## Passes when exactly no errors were found, and lists them otherwise.
+func assert_no_errors(data: GameData) -> void:
+	assert_eq(data.errors.messages, PackedStringArray(), "expected no data errors")
+
+
+## Passes when some error contains every one of [param parts], so tests check
+## the message says where the problem is and what it is, not exact wording.
+func assert_error(data: GameData, parts: Array[String]) -> void:
+	for message: String in data.errors.messages:
+		var all_found: bool = true
+		for part: String in parts:
+			all_found = all_found and message.contains(part)
+		if all_found:
+			assert_true(true)
+			return
+	fail_test("no error mentions %s. Errors: %s" % [parts, data.errors.messages])

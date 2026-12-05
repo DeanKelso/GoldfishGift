@@ -1,0 +1,37 @@
+## TEMPLATE: copy to tests/support/sim_test_case.gd and rename the TODO classes to
+## your project's own (Blood Farmer has the full working version).
+##
+## Shared helpers for rules tests: a fresh game from sample data, a hand-driven
+## clock, and asserts on results and events. See _Studio/02-Standards/Testing.md §3–5.
+## Describe your sample board/data here so test writers can picture it.
+class_name SimTestCase
+extends GutTest
+
+## Fixed seed: every test is exact and repeatable.
+const SEED: int = 12345
+
+
+## A new game from [param files] (the valid sample data unless given).
+func new_game(files: Dictionary = {}) -> GameState:  # TODO: your state class
+	var data: GameData = GameData.from_dicts(files if not files.is_empty() else DataSamples.valid())  # TODO
+	assert_eq(data.errors.messages, PackedStringArray(), "test data should be valid")
+	return GameState.new_game(data, SEED)  # TODO
+
+
+## Runs the game for [param seconds] of play, tick by tick. Never wait on real time.
+func play(state: GameState, seconds: float) -> void:
+	Simulation.advance(state, seconds)  # TODO: your clock/advance function
+
+
+## Passes when [param result] failed for [param reason].
+func assert_refused(result: SimResult, reason: StringName) -> void:  # TODO: your result class
+	assert_false(result.ok, "expected the action to be refused")
+	assert_eq(result.reason, reason)
+
+
+## The kinds of events the state reported, in order, then clears them.
+func take_event_kinds(state: GameState) -> Array[StringName]:
+	var kinds: Array[StringName] = []
+	for event: SimEvent in state.take_events():  # TODO: your event class
+		kinds.append(event.kind)
+	return kinds
