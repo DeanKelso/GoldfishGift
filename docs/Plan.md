@@ -1,0 +1,96 @@
+# Plan — My Favorite Fish in the Sea
+
+Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done & checked by Dean · `[~]` in progress · (Claude) / (Dean) / (Both).
+Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
+Deadline: **ship Dec 23** (Dec 24 buffer).
+
+**Now:** M1 — word lists, then minimal tank scene
+**Next up:** save/load → web export → GitHub Pages → iPhone test
+
+## Mockups
+| Mockup | What | Link |
+|---|---|---|
+| v1 tank screen (3 layouts) | First layout options A/B/C | [file](mockups/tank-screen-mockup.html) · [live](https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba) |
+| **v2 layout editor (current)** | Magikarp split + cottage room; Dean's saved layout | [file](mockups/tank-screen-v2.html) · [live](https://claude.ai/artifact/8iHhz6mjDYDWJtSkwcoiRQ) |
+| Word game screen | — | to do (M2) |
+| Shop / coupons (save-slot cards) | — | to do (M3) |
+
+---
+
+## M0 — Design (done)
+- [x] (Both) Interview + 1-page design doc + risk register
+- [x] (Claude) v1 + v2 mockups; (Dean) saved layout v2
+- [x] (Both) Word game rules decided
+
+## M1 — Prove it runs on iPhone (risk 1) · target Dec 8
+Mockup: v2 layout (greybox only, no art)
+- [x] (Claude) Godot 4.7 project skeleton, feature folders, `.gitignore` — done when: opens in editor, runs empty scene
+- [x] (Claude) `git init` + first commit + pre-commit hook running quick tests — done when: commit blocked on a failing test
+- [x] (Claude) GUT tests + `tools/test.sh` copied from studio library — done when: suite runs < 10 s
+- [~] (Claude) Install tuning panel from library (enabled in project.godot) — done when: F3 opens it
+- [ ] (Dean) Open project in Godot, press F3 — confirm panel opens
+- [x] (Claude) Word logic test-first: guess scoring (green/yellow/gray, repeated letters) — done when: tests pass
+- [x] (Claude) Word logic: any length, guesses = length + 1, win/lose state
+- [x] (Claude) Day logic: 4 AM rollover, one puzzle per day, schedule (date → word) + random fallback
+- [ ] (Claude) Load schedule from `design/words/schedule.json`
+- [x] (Claude) Hint logic: reveal one letter, once per day; payout by guesses + tiny fail payout (tunable)
+- [ ] (Claude) Word lists: hand-picked answers + public-domain valid-guess list + special words
+- [ ] (Claude) Minimal tank scene: Gilligin greybox swimming in v2 layout (room top third, tank bottom)
+- [ ] (Claude) Save/load to `user://` + survives reload
+- [ ] (Claude) Web export preset (Compatibility renderer, single-threaded, PWA) — done when: runs in desktop browser
+- [ ] (Dean) Approve creating GitHub repo + GitHub Pages
+- [ ] (Claude) Deploy to GitHub Pages (`tools/deploy.sh`)
+- [ ] (Dean) Test on your Android: load time, FPS, touch, reload keeps save
+- [ ] (Dean) Test on an iPhone: Safari + Add to Home Screen, FPS, touch, audio, save after closing
+- [ ] (Both) Gate: iPhone OK → continue · not OK → rethink platform
+
+## M2 — Word game playable · target Dec 11
+- [ ] (Claude) Word game screen mockup (book-page look) — (Dean) pick/adjust
+- [ ] (Claude) Board UI: tiles sized to word length, flip reveal
+- [ ] (Claude) On-screen keyboard with letter colors + physical keyboard support
+- [ ] (Claude) Hint button at top (once/day, coin cost)
+- [ ] (Claude) Win/lose: coins pop, Gilligin happy/sad reaction
+- [ ] (Claude) "Daily word ready!" badge + PLAY button opens it
+- [ ] (Claude) `tools/set-word.ps1 <date> <word>` — schedule a word and publish
+- [ ] (Dean) Write special words list (sayings, dragon/fish/book/dog words)
+- [ ] (Dean) Play 3 daily puzzles → eval scorecard
+
+## M3 — Care loop + economy · target Dec 15
+- [ ] (Claude) Hunger + dirt meters decaying in real time (tunable), offline catch-up
+- [ ] (Claude) Food box on shelf: pick up, drag over water, shake to sprinkle
+- [ ] (Claude) Junk spawns in tank; tap to clean
+- [ ] (Claude) Ball as scene object (grab, drop in, physics)
+- [ ] (Claude) Idle coins (happiness × food × tank multipliers), offline earnings
+- [ ] (Claude) Food shop tiers (top = "the best food")
+- [ ] (Claude) Tank upgrades: bag → small bowl → big bowl → small tank → big tank → cottagecore tank
+- [ ] (Claude) Coupon shop (save-slot cards), first = 1000 coins, escalating prices — mockup first
+- [ ] (Claude) Death + revive (coin cost, coupons never lost)
+- [ ] (Both) Coin pacing sheet: days to each coupon (risk 2)
+
+## M4 — Alerts + safety (risks 3 & 5) · target Dec 17
+- [ ] (Both) Decide webhook safety: Cloudflare Worker proxy vs. hidden injection
+- [ ] (Dean) Make private Discord server + webhook
+- [ ] (Claude) Alerts: purchase, near big purchase, level-up/big upgrade, died/revived, special word solved
+- [ ] (Claude) Daily save backup to Discord + hidden restore import
+- [ ] (Dean) Test alerts arrive on your phone
+
+## M5 — Art + polish · target Dec 21
+- [ ] (Both) Find free itch.io packs (cottagecore, aquarium, pixel UI)
+- [ ] (Claude) Asset manifest + swap placeholders for packs
+- [ ] (Claude) Gilligin gold skin + skins system (1 skin for launch)
+- [ ] (Claude) Dragon nods: shelf plush, tank ornament
+- [ ] (Claude) Juice: splashes, coin pops, sounds
+- [ ] (Claude) Home-screen icon + splash "Your goldfish is waiting"
+
+## M6 — Ship · Dec 22–23
+- [ ] (Dean) Full playtest on iPhone, 2 days of real play
+- [ ] (Claude) Fix list from playtest
+- [ ] (Dean) Schedule first 7 days of words
+- [ ] (Dean) Make the QR code gift card
+- [ ] (Both) Final deploy Dec 23 🎁
+
+## Parking lot
+- Peg mini-game (Peggle-style, original) — after Christmas, or if ahead of schedule
+- Dean's custom pixel art update
+- More skins (dragon-fin skin!), tank decorations
+- Fish name/skin choices for her

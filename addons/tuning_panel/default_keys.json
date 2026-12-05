@@ -1,0 +1,9 @@
+{
+	"panel/toggle": "F3",
+	"panel/mode": "Shift+F3",
+	"panel/save": "Ctrl+S",
+	"panel/search": "Ctrl+F",
+	"panel/mouse_to_game": "Alt",
+	"ab/flip": "Semicolon",
+	"debug/fps": "F9"
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilligin Tank Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, cozy, a little alt — a gift, not a product pitch.
+   IDEA: a pocket aquarium living in a cottage nook; three layout options for the same screen.
+   PICTURE: the pixel tank itself (live canvas), Gilligin swimming, ball physics, food, dirt.
+   COLOUR and TYPE: moss + bark + paper, chartreuse #7FFF00 accent for coins/progress; Pixelify Sans.
+   LAYOUT: variant switcher above a phone-sized screen; on a phone the screen fills the width. */
+:root{color-scheme:light dark;--bg:light-dark(#e7ecdf,#141a13);--ink:light-dark(#1d2a1b,#e4ecdc);
+--moss:#2c4227;--leaf:#5d8a3c;--bark:#5b3b26;--bark2:#7a5236;--paper:#f2ead3;--paperInk:#3a2e22;--lime:#7fff00;--rose:#e58a8a;--water:#3f8f9c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+.top{max-width:460px;margin:0 auto;padding:16px 16px 8px}
+h1{font-size:28px;line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.note{font-size:14px;opacity:.75;margin:0 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{flex:1 1 0;font:inherit;font-size:15px;min-height:44px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:10px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--moss);color:var(--lime);border-color:var(--moss)}
+.tabs button:focus-visible,.screen button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.desc{font-size:14px;margin:10px 0 0;min-height:42px}
+.wrap{display:flex;justify-content:center;padding:8px 16px 32px}
+.screen{width:min(390px,100%);aspect-ratio:9/18;max-height:820px;border-radius:28px;overflow:hidden;position:relative;display:grid;box-shadow:0 18px 40px #0005;user-select:none;-webkit-user-select:none}
+.screen button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
+.hud{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:8px}
+.coins{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px;white-space:nowrap}
+.coin{width:16px;height:16px;background:var(--lime);box-shadow:inset -3px -3px 0 #4fa300;image-rendering:pixelated}
+.name{font-size:14px;opacity:.85}
+.tankBox{position:relative;overflow:hidden}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
+.meters{display:grid;gap:6px;padding:10px 14px}
+.m{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:8px;font-size:13px}
+.bar{height:10px;background:#0003;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);transition:width .3s}
+.bar.low i{background:var(--rose)}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 14px}
+.act{min-height:56px;border-radius:12px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.act b{font-size:20px;line-height:1}
+.act kbd{font:inherit;font-size:11px;opacity:.6}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 14px 16px}
+.nav button{min-height:44px;font-size:13px;border-radius:8px}
+.goal{padding:0 14px 6px;font-size:13px}
+.goal .bar{height:8px;margin-top:4px}
+.toast{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+
+/* A — Cozy: big tank, overlay HUD, round buttons */
+.vA{background:var(--moss);color:var(--paper);grid-template-rows:auto 1fr auto auto auto auto}
+.vA .tankBox{margin:0 10px;border-radius:18px;border:4px solid #1b2a18}
+.vA .act{background:var(--leaf);color:#fff;border-radius:50% / 40%;box-shadow:0 4px 0 #2b4a1b}
+.vA .nav button{background:#1b2a18;color:var(--paper)}
+
+/* B — Cottage room: wood wall, tank on a stand, book-spine nav */
+.vB{background:repeating-linear-gradient(90deg,var(--bark) 0 38px,var(--bark2) 38px 40px);color:var(--paper);grid-template-rows:auto 1fr auto auto auto auto}
+.vB .tankBox{margin:6px 22px 0;border:6px solid #2e1e13;border-bottom-width:18px;border-radius:6px;box-shadow:0 10px 0 #2e1e13}
+.vB .meters{background:#2e1e13cc;margin:14px 22px 0;border-radius:6px}
+.vB .act{background:var(--paper);color:var(--paperInk);border-radius:4px 4px 12px 12px;box-shadow:0 4px 0 #a99a76}
+.vB .nav{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;background:#2e1e13;padding-top:10px}
+.vB .nav button{min-height:60px;border-radius:3px 3px 0 0;color:#fff;writing-mode:vertical-rl;justify-self:center;width:42px;font-size:12px}
+.vB .nav button:nth-child(1){background:#4f7a35}.vB .nav button:nth-child(2){background:#7b4a8a;min-height:68px}
+.vB .nav button:nth-child(3){background:#b55d4c;min-height:56px}.vB .nav button:nth-child(4){background:#2f6e7a;min-height:64px}
+
+/* C — Journal: tank on top, open book page with everything else */
+.vC{background:#22331f;color:var(--paper);grid-template-rows:auto 46% 1fr}
+.vC .tankBox{margin:0 10px;border-radius:12px 12px 0 0}
+.vC .page{background:linear-gradient(90deg,#e4d9bc,var(--paper) 6%);color:var(--paperInk);margin:0 10px 10px;border-radius:0 0 12px 12px;display:grid;align-content:start;overflow:auto;
+  background-image:linear-gradient(90deg,#e4d9bc,var(--paper) 6%),repeating-linear-gradient(transparent 0 23px,#c9b98f55 23px 24px)}
+.vC .bar{background:#3a2e2222}.vC .bar i{background:#4fa300}
+.vC .act{background:transparent;color:var(--paperInk);border:2px dashed #8a7550}
+.vC .nav button{background:var(--moss);color:var(--paper)}
+.page{display:contents}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>My Favorite Fish in the Sea — tank screen</h1>
+  <p class="note">Layout mockup, placeholder pixel art. Tap the buttons, tap the tank to kick the ball. Timers run fast for the demo.</p>
+  <div class="tabs" role="group" aria-label="Layout variant">
+    <button data-v="A" aria-pressed="true">A · Cozy</button>
+    <button data-v="B" aria-pressed="false">B · Cottage room</button>
+    <button data-v="C" aria-pressed="false">C · Journal</button>
+  </div>
+  <p class="desc" id="desc"></p>
+</div>
+<div class="wrap">
+  <div class="screen vA" id="scr">
+    <div class="hud"><div class="coins"><span class="coin"></span><span id="coins">0</span></div><div class="name">Gilligin · <span id="mood">happy</span></div></div>
+    <div class="tankBox" id="tankBox"><canvas id="cv" width="160" height="200" aria-label="Fish tank"></canvas></div>
+    <div class="page">
+      <div class="meters">
+        <div class="m"><span>Hunger</span><div class="bar" id="bH"><i></i></div><span id="tH">100</span></div>
+        <div class="m"><span>Clean</span><div class="bar" id="bC"><i></i></div><span id="tC">100</span></div>
+      </div>
+      <div class="goal">Next: <b>attention</b> coupon — <span id="gT">0 / 1000</span><div class="bar"><i id="gB" style="width:0"></i></div></div>
+      <div class="acts">
+        <button class="act" data-a="feed"><b>●</b>Feed<kbd>F</kbd></button>
+        <button class="act" data-a="clean"><b>✦</b>Clean<kbd>C</kbd></button>
+        <button class="act" data-a="ball"><b>◯</b>Ball<kbd>B</kbd></button>
+        <button class="act" data-a="word"><b>Aa</b>Word<kbd>W</kbd></button>
+      </div>
+      <div class="nav">
+        <button data-n="Food shop">Food</button>
+        <button data-n="tank">Tank</button>
+        <button data-n="Coupons">Coupons</button>
+        <button data-n="Skins">Skins</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script>
+{
+const D={A:"Cozy: the tank is the hero and fills the screen; chunky round buttons sit under it. Simplest, most 'app-like'.",
+B:"Cottage room: the tank sits on a wooden stand in a cozy nook; shops are book spines on a shelf. Most personality, a bit busier.",
+C:"Journal: tank on top, everything else written in an open notebook below. Bookish and calm; tank is smaller."};
+const scr=document.getElementById('scr'),desc=document.getElementById('desc'),page=scr.querySelector('.page');
+function setV(v){scr.className='screen v'+v;page.style.display=v==='C'?'grid':'contents';if(v==='C')page.className='page';
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));desc.textContent=D[v];
+  try{localStorage.setItem('gv',v)}catch(e){};requestAnimationFrame(fit)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setV(b.dataset.v));
+
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),box=document.getElementById('tankBox');
+let W=160,H=200;
+function fit(){const r=box.getBoundingClientRect();if(!r.width||!r.height)return;const s=Math.max(2,Math.round(r.width/96));
+  W=Math.round(r.width/s);H=Math.round(r.height/s);cv.width=W;cv.height=H;x.imageSmoothingEnabled=false}
+const ro=new ResizeObserver(fit);ro.observe(box);
+
+const FISH=["......oo........",".....oOOo.....o.","...oOOOOOOo..oO.","..oOOOOwkOOooOO.",".oOOOOOkkOOOOOO.","..oOOOOOOOOooOO.","...oOOOOOOo..oO.",".....oOOo.....o.","......oo........"];
+const SK={O:'#f59e1b',o:'#c96a08',w:'#fff',k:'#1a1a1a'};
+const st={coins:0,hunger:100,clean:100,tier:2,ball:false};
+const fish={x:60,y:60,vx:.4,vy:0,face:1,tx:80,ty:70};
+let food=[],dirt=[],bubbles=[],ball={x:40,y:30,vx:0,vy:0,r:6};
+const tiers=['plastic bag','small bowl','tank'];
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function bounds(){const t=st.tier;if(t===0)return{l:W*.28,r:W*.72,t:H*.22,b:H*.86};if(t===1)return{l:W*.14,r:W*.86,t:H*.28,b:H*.88};return{l:6,r:W-6,t:16,b:H-18}}
+
+function act(a){
+  const B=bounds();
+  if(a==='feed'){for(let i=0;i<5;i++)food.push({x:B.l+10+Math.random()*(B.r-B.l-20),y:B.t+2-i*3});toast('Fed Gilligin +5')}
+  if(a==='clean'){if(dirt.length){dirt=[];st.clean=100;st.coins+=10;toast('Sparkly clean +10')}else toast('Already clean')}
+  if(a==='ball'){st.ball=!st.ball;ball={x:(B.l+B.r)/2,y:B.t+10,vx:1,vy:0,r:6};toast(st.ball?'Ball in! Tap the tank to kick':'Ball away')}
+  if(a==='word')toast('Word game opens here (not in mockup)');
+}
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{if(b.dataset.n==='tank'){st.tier=(st.tier+1)%3;toast('Tank: '+tiers[st.tier]+' (tap to cycle)')}else toast(b.dataset.n+' screen comes next')});
+addEventListener('keydown',e=>{const k={f:'feed',c:'clean',b:'ball',w:'word'}[e.key.toLowerCase()];if(k)act(k)});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,py=(e.clientY-r.top)/r.height*H;
+  if(st.ball){const dx=ball.x-px,dy=ball.y-py,d=Math.hypot(dx,dy)||1;if(d<30){ball.vx+=dx/d*3;ball.vy+=dy/d*3-1;st.coins+=2}}
+  fish.tx=px;fish.ty=py});
+
+function drawFish(){const s=FISH,f=fish.face;for(let r=0;r<s.length;r++)for(let c=0;c<s[r].length;c++){const ch=s[r][c];if(ch==='.')continue;
+  x.fillStyle=SK[ch];const cx=f>0?s[r].length-1-c:c;x.fillRect(Math.round(fish.x)+cx-8,Math.round(fish.y)+r-4,1,1)}}
+function drawTank(){
+  x.fillStyle='#16301f';x.fillRect(0,0,W,H);
+  const B=bounds();x.save();x.beginPath();
+  if(st.tier===0){x.moveTo(B.l,B.t);x.quadraticCurveTo(B.l-6,B.b,(B.l+B.r)/2,B.b+4);x.quadraticCurveTo(B.r+6,B.b,B.r,B.t);x.closePath()}
+  else if(st.tier===1){x.ellipse((B.l+B.r)/2,(B.t+B.b)/2+4,(B.r-B.l)/2+4,(B.b-B.t)/2+6,0,0,7)}
+  else x.rect(0,0,W,H);
+  x.clip();
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5fb6b8');g.addColorStop(1,'#245c6b');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#d8c08a';x.fillRect(0,B.b-4,W,H);x.fillStyle='#bfa36c';for(let i=0;i<W;i+=7)x.fillRect(i,B.b-4+(i%3),3,1);
+  x.fillStyle='#3e7d32';for(let i=0;i<4;i++){const px=B.l+8+i*((B.r-B.l-16)/3);for(let h=0;h<22;h++)x.fillRect(px+Math.round(Math.sin(h/3+t/40)*2),B.b-4-h,2,1)}
+  x.fillStyle='#b8443c';x.fillRect(B.r-22,B.b-9,7,3);x.fillStyle='#fff';x.fillRect(B.r-21,B.b-9,1,1);x.fillRect(B.r-17,B.b-8,1,1);x.fillStyle='#e8dcc0';x.fillRect(B.r-20,B.b-6,3,2);
+  x.fillStyle='#ffffff88';bubbles.forEach(b=>x.fillRect(Math.round(b.x),Math.round(b.y),1,1));
+  x.fillStyle='#8a5a2b';food.forEach(p=>x.fillRect(Math.round(p.x),Math.round(p.y),2,2));
+  if(st.ball){x.fillStyle='#e85d75';x.beginPath();x.arc(ball.x,ball.y,ball.r,0,7);x.fill();x.fillStyle='#fff';x.fillRect(ball.x-2,ball.y-4,2,2)}
+  drawFish();
+  x.fillStyle='#4a5a2a66';dirt.forEach(d=>x.fillRect(d.x,d.y,d.s,d.s));
+  x.restore();
+  if(st.tier===2){x.fillStyle='#ffffff22';x.fillRect(4,4,2,H-30)}
+}
+let t=0,last=performance.now(),acc=0,fps=60,fc=0,ft=0;
+function step(){
+  t++;const B=bounds();
+  st.hunger=Math.max(0,st.hunger-.012);st.clean=Math.max(0,st.clean-.008);
+  if(Math.random()<(100-st.clean)/4000&&dirt.length<40)dirt.push({x:Math.random()*W,y:B.t+Math.random()*(B.b-B.t),s:1+(Math.random()*2|0)});
+  const happy=(st.hunger+st.clean)/200;st.coins+=happy*.05;
+  if(Math.random()<.04)bubbles.push({x:B.l+Math.random()*(B.r-B.l),y:B.b-6});bubbles.forEach(b=>{b.y-=.4;b.x+=Math.sin(b.y/5)*.2});bubbles=bubbles.filter(b=>b.y>B.t);
+  food.forEach(p=>{p.y=Math.min(p.y+.25,B.b-6)});
+  if(food.length){let n=food[0];fish.tx=n.x;fish.ty=n.y}else if(Math.random()<.008){fish.tx=B.l+12+Math.random()*(B.r-B.l-24);fish.ty=B.t+10+Math.random()*(B.b-B.t-24)}
+  if(st.ball&&!food.length&&t%240<120){fish.tx=ball.x;fish.ty=ball.y}
+  const dx=fish.tx-fish.x,dy=fish.ty-fish.y,d=Math.hypot(dx,dy);
+  if(d>2){fish.vx+=dx/d*.04;fish.vy+=dy/d*.03}fish.vx*=.96;fish.vy*=.94;fish.x+=fish.vx;fish.y+=fish.vy+Math.sin(t/20)*.05;
+  fish.x=Math.min(B.r-8,Math.max(B.l+8,fish.x));fish.y=Math.min(B.b-10,Math.max(B.t+5,fish.y));if(Math.abs(fish.vx)>.05)fish.face=fish.vx>0?1:-1;
+  food=food.filter(p=>{if(Math.hypot(p.x-fish.x,p.y-fish.y)<6){st.hunger=Math.min(100,st.hunger+5);st.coins+=1;return false}return true});
+  if(st.ball){ball.vy+=.04;ball.vx*=.995;ball.vy*=.995;ball.x+=ball.vx;ball.y+=ball.vy;
+    if(ball.x<B.l+ball.r){ball.x=B.l+ball.r;ball.vx=Math.abs(ball.vx)*.8}if(ball.x>B.r-ball.r){ball.x=B.r-ball.r;ball.vx=-Math.abs(ball.vx)*.8}
+    if(ball.y>B.b-4-ball.r){ball.y=B.b-4-ball.r;ball.vy=-Math.abs(ball.vy)*.6}if(ball.y<B.t+ball.r){ball.y=B.t+ball.r;ball.vy=Math.abs(ball.vy)}
+    const bx=ball.x-fish.x,by=ball.y-fish.y,bd=Math.hypot(bx,by);if(bd<ball.r+5&&bd>0){ball.vx+=bx/bd*.6;ball.vy+=by/bd*.6-.3;if(t%30===0)st.coins+=1}}
+}
+const $=id=>document.getElementById(id);
+function ui(){
+  const c=Math.floor(st.coins);$('coins').textContent=c;
+  [['H',st.hunger],['C',st.clean]].forEach(([k,v])=>{const b=$('b'+k);b.firstChild.style.width=v+'%';b.classList.toggle('low',v<30);$('t'+k).textContent=Math.round(v)});
+  $('gT').textContent=Math.min(c,1000)+' / 1000';$('gB').style.width=Math.min(100,c/10)+'%';
+  const h=(st.hunger+st.clean)/2;$('mood').textContent=h>70?'happy':h>35?'okay':'sad';
+}
+function loop(now){acc+=Math.min(100,now-last);fc++;ft+=now-last;last=now;
+  while(acc>=16.67){step();acc-=16.67}
+  drawTank();
+  if(ft>500){fps=Math.round(fc*1000/ft);fc=0;ft=0}x.fillStyle='#0008';x.fillRect(W-24,2,22,8);x.fillStyle='#7fff00';x.font='7px monospace';x.fillText(fps+'fps',W-23,8);
+  if(t%10===0)ui();requestAnimationFrame(loop)}
+let v='A';try{v=localStorage.getItem('gv')||'A'}catch(e){}
+setV(['A','B','C'].includes(v)?v:'A');fit();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

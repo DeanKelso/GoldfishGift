@@ -1,0 +1,61 @@
+# UI Reference — My Favorite Fish in the Sea
+
+## Games to look at (fill in "What I like")
+Tip: search each on **gameuidatabase.com** or **interfaceingame.com** (UI screenshots by screen), or YouTube "<game> gameplay".
+
+| Game | Why look | What I like | What to avoid |
+|---|---|---|---|
+| **Stardew Valley** | Gold standard wood + paper pixel UI; inventory, shop, menus | | |
+| **Rusty's Retirement** | Idle pixel farm that lives in a small strip of screen; tiny, readable UI | | |
+| **Chillquarium** | Idle aquarium/fish collecting; shop + tank upgrades | | |
+| **AbyssRium (Tap Tap Fish)** | Mobile idle aquarium; tap-for-currency, upgrade buttons on a phone | | |
+| **Neko Atsume** | Phone pet game; cozy yard view, minimal buttons, daily check-in | | |
+| **Finch** | Self-care pet app; daily care, streaks, rewards, soft colors | | |
+| **Tamagotchi (Uni / Pix)** | The original care loop; meters, care icons | | |
+| **Littlewood** | Cozy pixel, wooden panels, clean shop screens | | |
+| **Strange Horticulture** | Bookish, slightly witchy/alt plant shop; shelves, journal, labels | | |
+| **Wytchwood** | Alt-cottagecore storybook UI, crafting pages | | |
+| **Cozy Grove** | Mobile/Apple Arcade cozy daily game, journal + decorating | | |
+| **Coffee Talk** | Moody pixel, phone/app menus inside the game | | |
+| **Potion Craft** | Old book / parchment UI, tactile ingredients | | |
+
+### Dean's picks (2026-12-04)
+| Ref | What we take |
+|---|---|
+| **Pokémon Magikarp Jump** (screenshot) | Top info card (name, level bar, big currency); land scene on top / water with fish below; floating icon buttons; bottom bar with big center button + left/right round buttons; "Ready" badge |
+| **Cadence of Hyrule** (gameuidatabase id=561) | Pixel-bordered panels, save-slot style cards (→ coupon cards), compact corner HUD |
+| Keep | Cozy cottage vibe, leaning layout B (cottage room) |
+
+## References you DON'T like (and why)
+
+## Extracted style
+- Mood (3 words): cozy, cottagecore, slightly alt (draft)
+- Layout pattern: **leaning B — Cottage room** (tank on wooden stand, book-spine shop nav)
+- Typography: Pixelify Sans (placeholder)
+- Color tokens: moss #2c4227 / leaf #5d8a3c / bark #5b3b26 / paper #f2ead3 / accent lime #7FFF00 (her favorite)
+- Spacing scale: 4 / 8 / 12 / 16 / 24 / 32
+- Corner radius:
+- Motion:
+
+## Screens
+| Screen | Primary action | Hotkeys | Mockup variations | Chosen | Eval avg |
+|---|---|---|---|---|---|
+| Tank (main) | Feed / Clean | F C B W | A Cozy / B Cottage room / C Journal | leaning B | |
+| Food shop | Buy food | | | | |
+| Tank upgrades | Upgrade | | | | |
+| Coupons | Buy coupon | | | | |
+| Skins | Equip skin | | | | |
+| Word game | Guess | | | | |
+
+## Mockup notes
+Mockup: `docs/mockups/tank-screen-mockup.html` — https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba
+Variation A — Cozy: tank fills screen, round buttons.
+Variation B — Cottage room: wood wall, tank on stand, book-spine nav.
+Variation C — Journal: tank top, notebook page below.
+Decision & why — leaning B (2026-12-04), pending UI references.
+
+### Mockup v2 — Dean's saved layout (2026-12-04)
+Editor: `docs/mockups/tank-screen-v2.html` — https://claude.ai/artifact/8iHhz6mjDYDWJtSkwcoiRQ (layout saved in its db, `layouts/current`)
+- Positions (% of screen x,y,w,h): info card 9.5,2.5,82.5,8 · meters 10,11.5,40.5,4.5 · photo 64,12,9.5,4 · menu 76,12,15,3.5 · room -7,0.5,110,32.5 (≈ top third) · tank -6,31.5,105,62 (big, ≈ bottom two thirds) · dragon plush in room left 7.5,22 · ready badge 2.5,84,33,4 · bottom bar 2.5,91.5,95,7.5 (slimmer).
+- **Removed:** care buttons, next-coupon pill, ball button.
+- **Diegetic care (Dean's notes):** small fish-food box sits in the cottage room — pick it up and shake to feed. Junk spawns in the tank — tap junk to clean. Ball likewise becomes an object in the scene, not a button.

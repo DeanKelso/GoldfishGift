@@ -1,0 +1,24 @@
+# Decision Log — GoldfishGift
+
+Newest at top. Especially log reversals ("we changed our mind") — these are the best devlog/blog stories and interview answers.
+
+---
+
+## 2026-12-04 — Kickoff decisions
+- **Context:** Christmas surprise Tamagotchi-style goldfish game for girlfriend (iPhone).
+- **Decision / change:** Godot 4 web export as home-screen PWA on GitHub Pages; rewards are coupons Dean fulfills manually (no in-app payments); Discord for alerts + save backups; fish can die, revive costs coins, coupons never lost; tank upgrades replace fish growth; one mini-game (word game) + physics ball; art = placeholder → free packs → Dean's own.
+- **Alternatives considered:** native iOS/TestFlight (needs Mac + $99/yr), plain web stack (loses Godot library), ntfy alerts, itch.io hosting, gentle no-death neglect.
+- **Result:** pending risk 1 (iPhone test).
+- **Reversed?** no
+- **Claude's call — review:** project folder name `GoldfishGift` (working title).
+
+---
+
+## YYYY-MM-DD — <Short title>
+- **Context:** what we were trying to do
+- **Decision / change:** what we did
+- **Alternatives considered:**
+- **Result:** worked / didn't — evidence (scores, FPS numbers, playtest quotes)
+- **Reversed?** yes/no — if yes, why and what replaced it
+- **Media:** screenshots/clips paths
+- **Content idea:** blog/video angle (optional)

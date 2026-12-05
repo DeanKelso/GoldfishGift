@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilligin Layout Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cozy gift, playful; a tool Dean uses to tell Claude what he means.
+   IDEA: a cottage nook above, Gilligin's water below (Magikarp-style split), pixel-bordered cards (Cadence-style).
+   PICTURE: the live phone screen itself; every block can be dragged, resized, hidden, saved.
+   COLOUR and TYPE: moss/bark/paper with chartreuse #7FFF00 accent; Pixelify Sans throughout.
+   LAYOUT: title + edit bar, then the phone, then layer list + note; stacks naturally on a phone. */
+:root{color-scheme:light dark;--bg:light-dark(#e7ecdf,#121812);--ink:light-dark(#1d2a1b,#e4ecdc);--panel:light-dark(#fff,#1c241b);--line:light-dark(#c9d2bf,#34422f);
+--moss:#2c4227;--leaf:#5d8a3c;--bark:#5b3b26;--bark2:#3a2618;--paper:#f6eed8;--pink:#e58a8a;--lime:#7fff00;--limeD:#4fa300}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+.top{max-width:440px;margin:0 auto;padding:16px 16px 6px}
+h1{font-size:28px;line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.note{font-size:14px;opacity:.8;margin:0 0 10px}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.bar button,.side button{font:inherit;font-size:14px;min-height:44px;padding:0 12px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:10px;cursor:pointer;flex:1 1 auto}
+.bar button.on{background:var(--moss);color:var(--lime);border-color:var(--moss)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.status{font-size:13px;min-height:20px;margin-top:6px;opacity:.85}
+.wrap{display:flex;justify-content:center;padding:6px 16px 10px}
+#ph{position:relative;width:min(390px,100%);aspect-ratio:9/19.5;border-radius:30px;overflow:hidden;background:var(--bark2);box-shadow:0 18px 40px #0005;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.el{position:absolute;z-index:10}
+.el[data-id=room]{z-index:1}.el[data-id=tank]{z-index:2}.el[data-id=dragon]{z-index:3}
+.el.hid{display:none}
+.edit .el{outline:2px dashed #7fff00cc;cursor:move;touch-action:none}
+.edit .el *{pointer-events:none}
+.edit .el .h{pointer-events:auto}
+.edit .el.sel{outline:3px solid var(--lime)}
+.tag{display:none;position:absolute;left:0;top:-1px;background:var(--lime);color:#122;font-size:10px;padding:0 4px;line-height:14px;z-index:5;white-space:nowrap}
+.edit .tag{display:block}
+.h{display:none;position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;background:var(--lime);border:2px solid #122;border-radius:4px;cursor:nwse-resize;touch-action:none;z-index:6}
+.edit .h{display:block}
+.room svg,.dragon svg{width:100%;height:100%;display:block}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+/* pixel card: paper with chunky bark border (Cadence) on a Magikarp-style top card */
+.card{background:var(--paper);color:#3a2e22;border-radius:8px;box-shadow:0 0 0 3px var(--bark2),0 4px 0 3px var(--bark2);height:100%;padding:6px 10px;display:grid;align-content:center;gap:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap}
+.nm{font-weight:700;font-size:17px}.lv{font-size:12px;opacity:.8}
+.cn{display:flex;align-items:center;gap:5px;font-weight:700;font-size:20px;background:#3a2e22;color:var(--lime);padding:0 8px;border-radius:6px}
+.coin{width:12px;height:12px;background:var(--lime);box-shadow:inset -3px -3px 0 var(--limeD)}
+.xp{height:8px;background:#0002;border-radius:2px;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--limeD),var(--lime));width:42%}
+.pill{height:100%;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;background:var(--paper);color:#3a2e22;border-radius:999px;box-shadow:0 0 0 3px var(--bark2),0 3px 0 3px var(--bark2);white-space:nowrap}
+.ico{height:100%;width:100%;font:inherit;font-size:12px;border:0;border-radius:10px;background:var(--paper);color:#3a2e22;box-shadow:0 0 0 3px var(--bark2),0 3px 0 3px var(--bark2);cursor:pointer}
+.meters{height:100%;background:#2e1e13d9;color:var(--paper);border-radius:8px;padding:4px 8px;display:grid;align-content:center;gap:3px;font-size:11px}
+.m{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px}
+.mb{height:7px;background:#fff3;border-radius:2px;overflow:hidden}.mb i{display:block;height:100%;background:var(--lime);transition:width .3s}.mb.low i{background:var(--pink)}
+.care{height:100%;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.care button,.nav button{font:inherit;cursor:pointer;border:0}
+.care button{flex:1;border-radius:50%;background:var(--paper);color:#3a2e22;font-size:11px;box-shadow:0 0 0 3px var(--bark2),0 3px 0 3px var(--bark2);line-height:1.1;display:grid;place-items:center}
+.care b{display:block;font-size:16px}
+.nav{height:100%;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;gap:8px;padding:0 8px 10px;background:linear-gradient(transparent 30%,var(--bark2) 30%)}
+.nav button{border-radius:14px;background:var(--paper);color:#3a2e22;font-size:13px;min-height:52px;box-shadow:0 0 0 3px #1e130b,0 4px 0 3px #1e130b;display:grid;place-items:center;line-height:1.1}
+.nav button.big{min-height:72px;font-size:17px;font-weight:700;background:var(--lime);color:#14300a}
+.nav small{font-size:10px;font-weight:400;opacity:.75}
+.toast{position:absolute;left:50%;top:44%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:50}
+.toast.on{opacity:1}
+.side{max-width:440px;margin:0 auto;padding:4px 16px 40px;display:grid;gap:12px}
+.layers{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.layers h2,.side label{font-size:16px;margin:0 0 6px;display:block}
+.ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+.ls label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px;margin:0}
+.ls input{width:20px;height:20px;accent-color:var(--leaf)}
+textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.small{font-size:13px;opacity:.75;margin:0}
+@media (prefers-reduced-motion:reduce){.mb i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Gilligin's tank — arrange it your way</h1>
+  <p class="note">Mockup v2: Magikarp-style split + cottage nook + pixel cards. Turn on <b>Edit</b>, drag blocks, use the green corner to resize, untick to hide, then <b>Save for Claude</b>.</p>
+  <div class="bar">
+    <button id="bE" aria-pressed="false">Edit layout <small>(E)</small></button>
+    <button id="bS">Save for Claude <small>(S)</small></button>
+    <button id="bR">Reset</button>
+  </div>
+  <div class="status" id="st" role="status">Play mode: tap Feed / Clean / Ball, tap the water to call Gilligin.</div>
+</div>
+<div class="wrap">
+  <div id="ph">
+    <div class="el room" data-id="room" data-n="Cottage room"><svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+      <rect width="200" height="110" fill="#4e6b3a"/><g fill="#5a7a43"><rect x="0" width="6" height="110"/><rect x="24" width="6" height="110"/><rect x="48" width="6" height="110"/><rect x="72" width="6" height="110"/><rect x="96" width="6" height="110"/><rect x="120" width="6" height="110"/><rect x="144" width="6" height="110"/><rect x="168" width="6" height="110"/><rect x="192" width="6" height="110"/></g>
+      <rect x="128" y="10" width="54" height="44" fill="#3a2618"/><rect x="132" y="14" width="46" height="36" fill="#9fd3e0"/><rect x="132" y="38" width="46" height="12" fill="#7fbf5a"/><rect x="154" y="14" width="2" height="36" fill="#3a2618"/><rect x="132" y="31" width="46" height="2" fill="#3a2618"/>
+      <rect x="140" y="20" width="10" height="4" fill="#fff"/><rect x="137" y="22" width="16" height="3" fill="#fff"/>
+      <rect x="124" y="54" width="62" height="5" fill="#5b3b26"/><rect x="128" y="50" width="6" height="4" fill="#b55d4c"/><rect x="134" y="44" width="5" height="10" fill="#d9a441"/>
+      <rect x="10" y="62" width="80" height="5" fill="#5b3b26"/>
+      <rect x="14" y="44" width="6" height="18" fill="#7b4a8a"/><rect x="20" y="47" width="5" height="15" fill="#2f6e7a"/><rect x="25" y="42" width="7" height="20" fill="#b55d4c"/><rect x="32" y="48" width="5" height="14" fill="#4f7a35"/><rect x="37" y="45" width="4" height="17" fill="#d9a441"/>
+      <rect x="62" y="54" width="10" height="8" fill="#a0603a"/><rect x="60" y="44" width="4" height="10" fill="#3e7d32"/><rect x="66" y="40" width="4" height="14" fill="#5d8a3c"/><rect x="70" y="46" width="4" height="8" fill="#3e7d32"/>
+      <g fill="#c8a27a"><rect x="76" y="54" width="10" height="6"/><rect x="84" y="50" width="5" height="5"/><rect x="77" y="60" width="2" height="2"/><rect x="83" y="60" width="2" height="2"/><rect x="74" y="55" width="3" height="2"/></g><rect x="86" y="51" width="1" height="1" fill="#222"/><rect x="85" y="49" width="2" height="2" fill="#8a6a4a"/>
+      <rect x="0" y="96" width="200" height="14" fill="#7a5236"/><rect x="0" y="96" width="200" height="2" fill="#9a6e4a"/>
+    </svg><span class="tag">Cottage room</span><span class="h"></span></div>
+
+    <div class="el dragon" data-id="dragon" data-n="Dragon plush"><svg viewBox="0 0 24 18" shape-rendering="crispEdges">
+      <g fill="#1d1d26"><rect x="6" y="8" width="11" height="6"/><rect x="15" y="5" width="6" height="6"/><rect x="2" y="11" width="5" height="2"/><rect x="0" y="9" width="3" height="2"/><rect x="8" y="3" width="3" height="5"/><rect x="5" y="2" width="4" height="3"/><rect x="7" y="14" width="2" height="3"/><rect x="13" y="14" width="2" height="3"/><rect x="16" y="3" width="1" height="2"/><rect x="19" y="3" width="1" height="2"/></g>
+      <rect x="16" y="7" width="2" height="2" fill="#7fff00"/><rect x="19" y="7" width="1" height="2" fill="#7fff00"/><rect x="0" y="9" width="1" height="1" fill="#b55d4c"/>
+    </svg><span class="tag">Dragon plush</span><span class="h"></span></div>
+
+    <div class="el" data-id="info" data-n="Info card"><div class="card">
+      <div class="row"><span class="lv">Day 1 · Plastic bag</span><span class="cn"><span class="coin"></span><span id="coins">0</span></span></div>
+      <div class="row"><span class="nm">Gilligin</span><span class="lv">Lv. 3 · <span id="mood">happy</span></span></div>
+      <div class="xp"><i></i></div></div><span class="tag">Info card</span><span class="h"></span></div>
+
+    <div class="el" data-id="goal" data-n="Next coupon"><div class="pill">Next: attention <b id="gT">0/1000</b></div><span class="tag">Next coupon</span><span class="h"></span></div>
+    <div class="el" data-id="meters" data-n="Needs meters"><div class="meters">
+      <div class="m"><span>Hunger</span><div class="mb" id="bH"><i></i></div></div>
+      <div class="m"><span>Clean</span><div class="mb" id="bC"><i></i></div></div></div><span class="tag">Needs meters</span><span class="h"></span></div>
+    <div class="el" data-id="photo" data-n="Photo button"><button class="ico" data-t="Photo of Gilligin">Photo</button><span class="tag">Photo</span><span class="h"></span></div>
+    <div class="el" data-id="menu" data-n="Menu button"><button class="ico" data-t="Menu: skins, settings, collection">MENU</button><span class="tag">Menu</span><span class="h"></span></div>
+
+    <div class="el" data-id="tank" data-n="Tank water"><canvas id="cv" width="96" height="80" aria-label="Gilligin's water"></canvas><span class="tag">Tank water</span><span class="h"></span></div>
+
+    <div class="el" data-id="care" data-n="Care buttons"><div class="care">
+      <button data-a="feed"><span><b>●</b>Feed</span></button><button data-a="clean"><span><b>✦</b>Clean</span></button><button data-a="ball"><span><b>◯</b>Ball</span></button></div><span class="tag">Care buttons</span><span class="h"></span></div>
+    <div class="el" data-id="ready" data-n="Ready badge"><div class="pill" style="background:var(--lime);color:#14300a">Daily word ready!</div><span class="tag">Ready badge</span><span class="h"></span></div>
+
+    <div class="el" data-id="nav" data-n="Bottom bar"><div class="nav">
+      <button data-t="Shop: food + tank upgrades">SHOP<small>food · tank</small></button>
+      <button class="big" data-t="Games: Word · Peg">PLAY<small>word · peg</small></button>
+      <button data-t="Coupons (save-slot cards)">COUPONS<small>rewards</small></button></div><span class="tag">Bottom bar</span><span class="h"></span></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<div class="side">
+  <div class="layers"><h2>Blocks (untick to hide)</h2><div class="ls" id="ls"></div></div>
+  <div><label for="nt">Notes for Claude (what you like / want changed)</label><textarea id="nt" placeholder="e.g. Bigger tank, dragon on the window sill, coupons button should glow when she can afford one…"></textarea></div>
+  <p class="small" id="where">Saves go to this page's storage so Claude can read your layout and notes.</p>
+</div>
+<script>
+{
+const D={room:[0,0,100,46],dragon:[60,32,16,9],info:[3,2,94,12],goal:[3,15.5,52,4.5],meters:[3,21,46,7],photo:[62,15.5,15,4.5],menu:[80,15.5,17,4.5],
+tank:[0,44,100,42],care:[83,50,14,24],ready:[56,80,41,4],nav:[0,84,100,16]};
+const ph=document.getElementById('ph'),els=[...ph.querySelectorAll('.el')],$=id=>document.getElementById(id);
+let L=JSON.parse(JSON.stringify(D)),hid={},edit=false,sel=null,db=null;
+function apply(){els.forEach(e=>{const r=L[e.dataset.id]||D[e.dataset.id];e.style.left=r[0]+'%';e.style.top=r[1]+'%';e.style.width=r[2]+'%';e.style.height=r[3]+'%';e.classList.toggle('hid',!!hid[e.dataset.id])});
+  $('ls').querySelectorAll('input').forEach(i=>i.checked=!hid[i.dataset.id])}
+$('ls').innerHTML=els.map(e=>`<label><input type="checkbox" data-id="${e.dataset.id}" checked>${e.dataset.n}</label>`).join('');
+$('ls').addEventListener('change',e=>{hid[e.target.dataset.id]=!e.target.checked;apply()});
+function say(t){$('st').textContent=t}
+function setEdit(v){edit=v;ph.classList.toggle('edit',v);$('bE').classList.toggle('on',v);$('bE').setAttribute('aria-pressed',v);
+  say(v?'Edit mode: drag blocks, green corner resizes. Press Save when happy.':'Play mode: tap Feed / Clean / Ball, tap the water to call Gilligin.')}
+$('bE').onclick=()=>setEdit(!edit);
+$('bR').onclick=()=>{L=JSON.parse(JSON.stringify(D));hid={};apply();say('Reset to default layout (not saved yet).')};
+let drag=null;
+ph.addEventListener('pointerdown',e=>{if(!edit)return;const el=e.target.closest('.el');if(!el)return;e.preventDefault();
+  els.forEach(x=>x.classList.remove('sel'));el.classList.add('sel');sel=el;
+  const r=L[el.dataset.id].slice();drag={el,id:el.dataset.id,r,sx:e.clientX,sy:e.clientY,rs:e.target.classList.contains('h')};ph.setPointerCapture(e.pointerId)});
+ph.addEventListener('pointermove',e=>{if(!drag)return;const b=ph.getBoundingClientRect(),dx=(e.clientX-drag.sx)/b.width*100,dy=(e.clientY-drag.sy)/b.height*100,r=drag.r,n=L[drag.id];
+  const q=v=>Math.round(v*2)/2;
+  if(drag.rs){n[2]=Math.max(4,q(r[2]+dx));n[3]=Math.max(3,q(r[3]+dy))}else{n[0]=q(Math.min(100-4,Math.max(-r[2]+4,r[0]+dx)));n[1]=q(Math.min(100-3,Math.max(-r[3]+3,r[1]+dy)))}apply()});
+ph.addEventListener('pointerup',()=>{drag=null});ph.addEventListener('pointercancel',()=>{drag=null});
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const k=e.key.toLowerCase();
+  if(k==='e')setEdit(!edit);else if(k==='s')save();else if(!edit&&{f:1,c:1,b:1}[k])act({f:'feed',c:'clean',b:'ball'}[k]);
+  else if(edit&&sel&&e.key.startsWith('Arrow')){const n=L[sel.dataset.id],s=e.shiftKey?2:.5;if(e.key==='ArrowLeft')n[0]-=s;if(e.key==='ArrowRight')n[0]+=s;if(e.key==='ArrowUp')n[1]-=s;if(e.key==='ArrowDown')n[1]+=s;e.preventDefault();apply()}});
+function snapshot(){return{layout:L,hidden:Object.keys(hid).filter(k=>hid[k]),note:$('nt').value.slice(0,4000),savedAt:new Date().toLocaleString()}}
+async function save(){const s=snapshot();try{localStorage.setItem('gl2',JSON.stringify(s))}catch(e){}
+  if(!db){say('Saved on this device only — open the page while signed in to Claude to share it with Claude.');return}
+  say('Saving…');try{await db.doc('layouts/current').set(s);await db.doc('layouts/v'+Date.now()).set(s);say('Saved for Claude at '+s.savedAt+'. Tell Claude "I saved it".')}
+  catch(e){say('Could not save to Claude ('+(e&&e.message||'error')+'). Saved on this device.')}}
+$('bS').onclick=save;
+function load(s){if(!s||!s.layout)return;for(const k in D)if(Array.isArray(s.layout[k])&&s.layout[k].length===4)L[k]=s.layout[k].map(Number);
+  hid={};(s.hidden||[]).forEach(k=>hid[k]=true);if(typeof s.note==='string')$('nt').value=s.note;apply()}
+try{load(JSON.parse(localStorage.getItem('gl2')||'null'))}catch(e){}
+apply();
+(async()=>{try{if(!window.claude||!claude.use)return;db=await claude.use('db');if(!db){$('where').textContent='Claude storage unavailable here — saves stay on this device.';return}
+  const tm=setTimeout(()=>{},10000);const d=await db.doc('layouts/current').get();clearTimeout(tm);
+  const v=d&&(typeof d.data==='function'?d.data():d);if(v&&v.layout){load(v);say('Loaded your last saved layout ('+(v.savedAt||'')+').')}}catch(e){}})();
+
+/* ---- live tank ---- */
+const cv=$('cv'),x=cv.getContext('2d'),box=cv.parentElement;let W=96,H=80;
+function fit(){const r=box.getBoundingClientRect();if(!r.width||!r.height)return;const s=Math.max(2,Math.round(r.width/96));W=Math.max(20,Math.round(r.width/s));H=Math.max(20,Math.round(r.height/s));cv.width=W;cv.height=H;x.imageSmoothingEnabled=false}
+const ro=new ResizeObserver(fit);ro.observe(box);
+const FISH=["......oo........",".....oOOo.....o.","...oOOOOOOo..oO.","..oOOOOwkOOooOO.",".oOOOOOkkOOOOOO.","..oOOOOOOOOooOO.","...oOOOOOOo..oO.",".....oOOo.....o.","......oo........"];
+const SK={O:'#f59e1b',o:'#c96a08',w:'#fff',k:'#1a1a1a'};
+const st={coins:0,hunger:100,clean:100,ball:false},f={x:30,y:30,vx:.3,vy:0,face:1,tx:50,ty:40};
+let food=[],dirt=[],bub=[],ball={x:20,y:10,vx:0,vy:0,r:5},t=0;
+function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1500)}
+function act(a){if(a==='feed'){for(let i=0;i<5;i++)food.push({x:8+Math.random()*(W-16),y:2-i*3});toast('Fed Gilligin')}
+  if(a==='clean'){if(dirt.length){dirt=[];st.clean=100;st.coins+=10;toast('Sparkly clean +10')}else toast('Already clean')}
+  if(a==='ball'){st.ball=!st.ball;ball={x:W/2,y:6,vx:.8,vy:0,r:5};toast(st.ball?'Ball in! Tap near it to kick':'Ball away')}}
+ph.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!edit)act(b.dataset.a)});
+ph.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(!edit)toast(b.dataset.t)});
+cv.addEventListener('pointerdown',e=>{if(edit)return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,py=(e.clientY-r.top)/r.height*H;
+  if(st.ball){const dx=ball.x-px,dy=ball.y-py,d=Math.hypot(dx,dy)||1;if(d<24){ball.vx+=dx/d*2.5;ball.vy+=dy/d*2.5-1;st.coins+=2}}f.tx=px;f.ty=py});
+function step(){t++;const B={l:3,r:W-3,t:4,b:H-8};
+  st.hunger=Math.max(0,st.hunger-.012);st.clean=Math.max(0,st.clean-.008);st.coins+=(st.hunger+st.clean)/200*.05;
+  if(Math.random()<(100-st.clean)/4000&&dirt.length<40)dirt.push({x:Math.random()*W,y:Math.random()*(H-8),s:1+(Math.random()*2|0)});
+  if(Math.random()<.04)bub.push({x:Math.random()*W,y:B.b});bub.forEach(b=>{b.y-=.35;b.x+=Math.sin(b.y/5)*.2});bub=bub.filter(b=>b.y>0);
+  food.forEach(p=>p.y=Math.min(p.y+.22,B.b-2));
+  if(food.length){f.tx=food[0].x;f.ty=food[0].y}else if(st.ball&&t%240<120){f.tx=ball.x;f.ty=ball.y}else if(Math.random()<.008){f.tx=10+Math.random()*(W-20);f.ty=8+Math.random()*(H-22)}
+  const dx=f.tx-f.x,dy=f.ty-f.y,d=Math.hypot(dx,dy);if(d>2){f.vx+=dx/d*.035;f.vy+=dy/d*.025}f.vx*=.96;f.vy*=.94;f.x+=f.vx;f.y+=f.vy+Math.sin(t/20)*.04;
+  f.x=Math.min(B.r-8,Math.max(B.l+8,f.x));f.y=Math.min(B.b-5,Math.max(B.t+5,f.y));if(Math.abs(f.vx)>.05)f.face=f.vx>0?1:-1;
+  food=food.filter(p=>{if(Math.hypot(p.x-f.x,p.y-f.y)<6){st.hunger=Math.min(100,st.hunger+5);st.coins+=1;return false}return true});
+  if(st.ball){ball.vy+=.035;ball.vx*=.995;ball.vy*=.995;ball.x+=ball.vx;ball.y+=ball.vy;
+    if(ball.x<B.l+ball.r){ball.x=B.l+ball.r;ball.vx=Math.abs(ball.vx)*.8}if(ball.x>B.r-ball.r){ball.x=B.r-ball.r;ball.vx=-Math.abs(ball.vx)*.8}
+    if(ball.y>B.b-ball.r){ball.y=B.b-ball.r;ball.vy=-Math.abs(ball.vy)*.6}if(ball.y<ball.r){ball.y=ball.r;ball.vy=Math.abs(ball.vy)}
+    const bx=ball.x-f.x,by=ball.y-f.y,bd=Math.hypot(bx,by);if(bd<ball.r+5&&bd>0){ball.vx+=bx/bd*.5;ball.vy+=by/bd*.5-.25}}}
+function draw(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7fd0cf');g.addColorStop(1,'#2b6676');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#ffffff55';for(let i=0;i<W;i+=2)x.fillRect(i,Math.round(Math.sin(i/6+t/30)),2,1);
+  x.fillStyle='#e0c992';x.fillRect(0,H-8,W,8);x.fillStyle='#c4a96f';for(let i=0;i<W;i+=6)x.fillRect(i,H-7+(i%3),2,1);
+  x.fillStyle='#3e7d32';for(let i=0;i<5;i++){const px=6+i*(W-12)/4;for(let h=0;h<16+(i%2)*6;h++)x.fillRect(Math.round(px+Math.sin(h/3+t/40+i)*1.5),H-8-h,2,1)}
+  x.fillStyle='#ffffff99';bub.forEach(b=>x.fillRect(b.x|0,b.y|0,1,1));
+  x.fillStyle='#8a5a2b';food.forEach(p=>x.fillRect(p.x|0,p.y|0,2,2));
+  if(st.ball){x.fillStyle='#e85d75';x.beginPath();x.arc(ball.x,ball.y,ball.r,0,7);x.fill();x.fillStyle='#fff';x.fillRect(ball.x-2|0,ball.y-3|0,2,1)}
+  for(let r=0;r<FISH.length;r++)for(let c=0;c<16;c++){const ch=FISH[r][c];if(ch==='.')continue;x.fillStyle=SK[ch];const cx=f.face>0?15-c:c;x.fillRect(Math.round(f.x)+cx-8,Math.round(f.y)+r-4,1,1)}
+  x.fillStyle='#4a5a2a77';dirt.forEach(d=>x.fillRect(d.x|0,d.y|0,d.s,d.s))}
+function ui(){const c=Math.floor(st.coins);$('coins').textContent=c;$('gT').textContent=Math.min(c,1000)+'/1000';
+  [['bH',st.hunger],['bC',st.clean]].forEach(([k,v])=>{const b=$(k);b.firstChild.style.width=v+'%';b.classList.toggle('low',v<30)});
+  const h=(st.hunger+st.clean)/2;$('mood').textContent=h>70?'happy':h>35?'okay':'sad'}
+let last=performance.now(),acc=0;
+function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=16.67){step();acc-=16.67}draw();if(t%10===0)ui();requestAnimationFrame(loop)}
+fit();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

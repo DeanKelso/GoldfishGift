@@ -1,0 +1,28 @@
+## Which day it is (with a rollover hour), which word that day gets, and the payout.
+class_name WordDay
+extends RefCounted
+
+
+## "YYYY-MM-DD" for the player's local day, where the day starts at rollover_hour.
+static func day_key(unix_time: int, utc_offset_minutes: int, rollover_hour: int) -> String:
+	var local := unix_time + utc_offset_minutes * 60 - rollover_hour * 3600
+	return Time.get_date_string_from_unix_time(local)
+
+
+## Scheduled word for that day if Dean set one, else a stable pick from the list.
+static func answer_for(day: String, schedule: Dictionary, answers: Array) -> String:
+	if schedule.has(day):
+		return str(schedule[day]).strip_edges().to_lower()
+	if answers.is_empty():
+		return "fishy"
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("gilligin:" + day)
+	return str(answers[rng.randi_range(0, answers.size() - 1)]).to_lower()
+
+
+## Win: base + bonus for every unused guess. Loss: small consolation.
+static func payout(won: bool, guesses_used: int, max_guesses: int, base: int,
+		bonus_per_spare: int, fail_coins: int) -> int:
+	if not won:
+		return fail_coins
+	return base + bonus_per_spare * maxi(0, max_guesses - guesses_used)
