@@ -4,8 +4,8 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M1 — web export preset
-**Next up:** GitHub Pages (needs your OK) → Android + iPhone test
+**Now:** M1 — GitHub Pages (needs your OK)
+**Next up:** Android + iPhone test
 
 ## Mockups
 | Mockup | What | Link |
@@ -36,10 +36,13 @@ Mockup: v2 layout (greybox only, no art)
 - [x] (Claude) Hint logic: reveal one letter, once per day; payout by guesses + tiny fail payout (tunable)
 - [x] (Claude) Word lists: 166 hand-picked answers + ENABLE valid guesses (80k, 3–8 letters) + special words — rebuild with `python tools/build_words.py <enable1.txt>`
 - [x] (Dean) Review `design/words/answers.txt` (cut any you dislike) and add sayings to `special.json`
-- [x] (Claude) Minimal tank scene: Gilligin greybox swimming in v2 layout (layout read from `design/ui/layout.json`; tap water to call him; fish knobs on F3)
+- [x] (Claude) Minimal tank scene: Gilligin greybox swimming in v2 layout (tap water to call him; fish knobs on F3)
 - [x] (Dean) Run it in Godot (F5), tap the water, press F3 and try the `fish/*` knobs
+- [x] (Claude) Screen rebuilt as real nodes in `src/main.tscn` + `src/ui/theme.tres` (drag in editor; room/tank/dragon preview live)
+- [x] (Claude) Fix: Photo/MENU overlap, tank gap on right
+- [ ] (Dean) Open `src/main.tscn`, move things around, F5 to check
 - [x] (Claude) Save/load to `user://` + survives reload (autosave 10 s + on app hide, `.bak` fallback)
-- [ ] (Claude) Web export preset (Compatibility renderer, single-threaded, PWA; include `*.txt, *.json` in export filter) — done when: runs in desktop browser
+- [x] (Claude) Web export preset (Compatibility, no threads, PWA, word files included) — `sh tools/export_web.sh`; runs in browser, no errors
 - [ ] (Dean) Approve creating GitHub repo + GitHub Pages
 - [ ] (Claude) Deploy to GitHub Pages (`tools/deploy.sh`)
 - [ ] (Dean) Test on your Android: load time, FPS, touch, reload keeps save

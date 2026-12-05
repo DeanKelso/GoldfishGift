@@ -4,6 +4,15 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 
 ---
 
+## 2026-12-05 — Layout moved from data file to editable scene (reversal)
+- **Context:** Screen was built in code from `design/ui/layout.json` (Dean's layout-editor save). Dean wants to move UI himself in the Godot editor.
+- **Decision / change:** Rebuilt as real nodes in `src/main.tscn` with anchor-based (%) positions + shared `src/ui/theme.tres` (PaperPanel, DarkPanel, LimeButton, LightLabel, CoinLabel). Room, dragon and tank are `@tool` so they draw in the editor. Removed layout.json/Layout/Hud.
+- **Alternatives considered:** keep JSON + in-game drag editor.
+- **Result:** Fixed Photo/MENU overlap and right-side tank gap at the same time.
+- **Reversed?** yes — data-file layout replaced by scene layout.
+- **Media:** docs/media/screenshots/2026-12-05-scene-nodes-layout.png
+
+
 ## 2026-12-04 — Kickoff decisions
 - **Context:** Christmas surprise Tamagotchi-style goldfish game for girlfriend (iPhone).
 - **Decision / change:** Godot 4 web export as home-screen PWA on GitHub Pages; rewards are coupons Dean fulfills manually (no in-app payments); Discord for alerts + save backups; fish can die, revive costs coins, coupons never lost; tank upgrades replace fish growth; one mini-game (word game) + physics ball; art = placeholder → free packs → Dean's own.
