@@ -6,7 +6,10 @@ extends RefCounted
 var answers: Array = []
 var schedule: Dictionary = {}  # "YYYY-MM-DD" -> word
 var _valid: Dictionary = {}    # word -> true
+const DEFAULT_SPECIAL_MESSAGE := "You found a special word!"
+
 var _special: Dictionary = {}  # word -> theme
+var _messages: Dictionary = {}  # special word -> Dean's celebration message
 
 
 static func load_from(dir: String) -> WordLists:
@@ -14,6 +17,7 @@ static func load_from(dir: String) -> WordLists:
 	l.set_valid(parse_lines(_read(dir.path_join("valid.txt"))))
 	l.answers = parse_lines(_read(dir.path_join("answers.txt")))
 	l.set_special(parse_special(_read(dir.path_join("special.json"))))
+	l.set_special_messages(parse_special_messages(_read(dir.path_join("special.json"))))
 	l.schedule = parse_schedule(_read(dir.path_join("schedule.json")))
 	return l
 
@@ -26,6 +30,25 @@ func set_valid(words: Array) -> void:
 
 func set_special(words: Dictionary) -> void:
 	_special = words
+
+
+func set_special_messages(m: Dictionary) -> void:
+	_messages = m
+
+
+func special_message(word: String) -> String:
+	return _messages.get(word.to_lower(), DEFAULT_SPECIAL_MESSAGE)
+
+
+## special.json entries with a "message" -> {word: message}.
+static func parse_special_messages(text: String) -> Dictionary:
+	var out := {}
+	var d: Variant = _json(text)
+	if d is Dictionary and d.get("words") is Array:
+		for e: Variant in d.words:
+			if e is Dictionary and str(e.get("message", "")).strip_edges() != "":
+				out[str(e.get("word", "")).to_lower()] = str(e.message)
+	return out
 
 
 func is_valid(word: String) -> bool:

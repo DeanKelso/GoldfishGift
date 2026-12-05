@@ -41,3 +41,11 @@ func test_real_files_load() -> void:
 	assert_true(l.is_special("drugas"))
 	for a in l.answers:
 		assert_eq(a.length(), 5, "answer %s is 5 letters" % a)
+
+
+func test_special_word_message_or_default() -> void:
+	var l := WordLists.new()
+	l.set_special_messages(WordLists.parse_special_messages(
+		'{"words": [{"word": "Drugas", "message": "DRUGAS!!"}, {"word": "fury"}]}'))
+	assert_eq(l.special_message("drugas"), "DRUGAS!!")
+	assert_eq(l.special_message("fury"), WordLists.DEFAULT_SPECIAL_MESSAGE)

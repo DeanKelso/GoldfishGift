@@ -62,3 +62,25 @@ func test_special_word_multiplies_payout() -> void:
 
 func test_special_multiplier_rounds_to_whole_coins() -> void:
 	assert_eq(WordDay.with_special(25, true, 1.5), 38)
+
+
+func test_seconds_until_next_word_counts_to_rollover() -> void:
+	# 2026-12-25 22:00 UTC, offset 0, rollover 4 -> 6 h to go
+	var t := 1798236000  # 2026-12-25 22:00:00 UTC
+	assert_eq(WordDay.seconds_until_next(t, 0, 4), 6 * 3600)
+
+
+func test_seconds_until_next_word_just_after_rollover_is_a_full_day() -> void:
+	var t := 1798257600  # 2026-12-26 04:00:00 UTC
+	assert_eq(WordDay.seconds_until_next(t, 0, 4), 24 * 3600)
+
+
+func test_seconds_until_next_word_uses_local_offset() -> void:
+	var t := 1798236000  # 22:00 UTC = 14:00 at -480 min
+	assert_eq(WordDay.seconds_until_next(t, -480, 4), 14 * 3600)
+
+
+func test_countdown_text_shapes() -> void:
+	assert_eq(WordDay.countdown_text(6 * 3600 + 12 * 60 + 30), "6h 12m")
+	assert_eq(WordDay.countdown_text(12 * 60 + 5), "12m")
+	assert_eq(WordDay.countdown_text(30), "less than a minute")

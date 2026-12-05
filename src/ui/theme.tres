@@ -381,6 +381,25 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="help_card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.976, 0.941, 0.863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.549, 0.353, 0.208, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
 [resource]
 default_font_size = 14
 BookCover/base_type = &"Panel"
@@ -542,3 +561,10 @@ TrayCover/base_type = &"PanelContainer"
 TrayCover/styles/panel = SubResource("tray_cover")
 TrayInner/base_type = &"PanelContainer"
 TrayInner/styles/panel = SubResource("tray_inner")
+HelpCard/base_type = &"PanelContainer"
+HelpCard/styles/panel = SubResource("help_card")
+CoinFly/base_type = &"Label"
+CoinFly/colors/font_color = Color(0.91, 0.702, 0.227, 1)
+CoinFly/colors/font_outline_color = Color(0.227, 0.129, 0.075, 1)
+CoinFly/constants/outline_size = 6
+CoinFly/font_sizes/font_size = 26

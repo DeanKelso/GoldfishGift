@@ -41,6 +41,35 @@ func backspace() -> void:
 		typed = typed.left(-1)
 
 
+## Buys today's one-letter hint. pick chooses which hidden letter (randi() in game).
+## Returns {ok, reason, index}; reason: &"used" | &"over" | &"not_enough_coins".
+func buy_hint(pick: int, cost: int) -> Dictionary:
+	var why := hint_state(cost)
+	if why != &"ready":
+		return {ok = false, reason = why, index = -1}
+	var i := round.reveal_hint(pick)
+	if i == -1:
+		return {ok = false, reason = &"used", index = -1}
+	Wallet.spend(state, cost)
+	return {ok = true, reason = &"", index = i}
+
+
+## Why the Hint button is (or isn't) usable: &"ready" | &"used" | &"over" | &"not_enough_coins".
+func hint_state(cost: int) -> StringName:
+	if is_over():
+		return &"over"
+	if round.hint_index != -1:
+		return &"used"
+	if not Wallet.can_afford(state, cost):
+		return &"not_enough_coins"
+	return &"ready"
+
+
+## The revealed letter, or "" before buying.
+func hint_letter() -> String:
+	return round.answer[round.hint_index] if round.hint_index != -1 else ""
+
+
 ## Returns {error, result, finished, won, special, coins}. error: "" | "length" | "unknown" | "over".
 func submit() -> Dictionary:
 	var out := {error = "", result = [], finished = false, won = false, special = false, coins = 0}

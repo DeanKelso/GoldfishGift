@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/word/ui/word_page.gd" id="1"]
 [ext_resource type="Theme" path="res://src/ui/theme.tres" id="2"]
+[ext_resource type="Script" path="res://src/word/ui/countdown_label.gd" id="3"]
+[ext_resource type="Script" path="res://src/ui/compliment_label.gd" id="4"]
+[ext_resource type="PackedScene" path="res://src/word/ui/help_card.tscn" id="5"]
 
 [node name="WordPage" type="PanelContainer"]
 anchors_preset = 15
@@ -14,6 +17,7 @@ theme_type_variation = &"BookPage"
 script = ExtResource("1")
 
 [node name="VBox" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -59,3 +63,35 @@ custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 theme_type_variation = &"BookLabel"
 horizontal_alignment = 1
+
+[node name="After" type="VBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Countdown" type="Label" parent="VBox/After"]
+layout_mode = 2
+theme_type_variation = &"BookLabel"
+text = "Next word in 6h 12m"
+horizontal_alignment = 1
+script = ExtResource("3")
+
+[node name="Compliment" type="Label" parent="VBox/After"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BookLabel"
+modulate = Color(1, 1, 1, 0.75)
+text = "You're amazing."
+horizontal_alignment = 1
+autowrap_mode = 3
+script = ExtResource("4")
+
+[node name="CaretSpace" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HelpCard" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 2

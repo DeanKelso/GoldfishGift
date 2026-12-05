@@ -20,6 +20,8 @@ var motion: FishMotion
 var target: Vector2
 var _wander_left := 0.0
 var _t := 0.0
+var _react := ""     # "hop" | "sad" | "spin" | "" (none)
+var _react_t := 0.0
 
 
 ## Where Gilligin may swim, in the tank's local coordinates. Safe to call again on resize.
@@ -39,6 +41,33 @@ func call_to(p: Vector2) -> void:
 		desc = "How long Gilligin hangs around where you tapped before wandering again."})
 
 
+## Word game result: "hop" (win), "sad" (lose), "spin" (special word).
+func react(kind: String) -> void:
+	_react = kind
+	_react_t = 0.0
+
+
+## Extra offset + tilt from the current reaction (zero when done).
+func _reaction(dt: float) -> Array:
+	if _react == "":
+		return [Vector2.ZERO, 0.0]
+	_react_t += dt
+	var dur := Tune.number("fish/sad_secs", 2.5, {min = 0.2, max = 10.0, unit = "s", desc = "How long Gilligin stays sad after a lost word."}) if _react == "sad" 		else Tune.number("fish/react_secs", 1.2, {min = 0.2, max = 5.0, unit = "s", desc = "How long the happy hop / spin lasts."})
+	var k := _react_t / dur
+	if k >= 1.0:
+		_react = ""
+		return [Vector2.ZERO, 0.0]
+	var hop := Tune.number("fish/hop_px", 14.0, {min = 0.0, max = 60.0, unit = "px", desc = "How high Gilligin hops when happy."})
+	match _react:
+		"hop":
+			return [Vector2(0, -absf(sin(k * PI * 3.0)) * hop * (1.0 - k)), 0.0]
+		"spin":
+			return [Vector2(0, -sin(k * PI) * hop), k * TAU * 2.0]
+		_:  # sad: droops, sinks a little, then recovers
+			var e := sin(k * PI)
+			return [Vector2(0, e * hop * 0.4), e * Tune.number("fish/sad_tilt", 0.4, {min = 0.0, max = 1.5, unit = "rad", desc = "How far Gilligin droops when sad."})]
+
+
 func _process(dt: float) -> void:
 	if motion == null:
 		return
@@ -56,7 +85,9 @@ func _process(dt: float) -> void:
 			desc = "Longest time before he picks a new spot to swim to."}))
 	motion.step(dt, target, water, p)
 	var bob := sin(_t * Tune.number("fish/bob_speed", 2.0, {desc = "Idle bob speed."})) * Tune.number("fish/bob_px", 1.5, {unit = "px", desc = "Idle bob height."})
-	position = motion.pos + Vector2(0, bob)
+	var r := _reaction(dt)
+	position = motion.pos + Vector2(0, bob) + r[0]
+	rotation = r[1] * (motion.facing if r[1] != 0.0 and _react == "sad" else 1)
 	queue_redraw()
 
 

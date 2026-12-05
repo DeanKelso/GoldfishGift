@@ -6,6 +6,8 @@ extends Control
 
 signal closed
 signal coins_changed
+## Today's word just finished (win or lose); result from WordSession.submit().
+signal word_finished(result: Dictionary)
 
 @export var contents_scene: PackedScene = preload("res://src/book/contents_page.tscn")
 @export var word_scene: PackedScene = preload("res://src/word/ui/word_page.tscn")
@@ -27,7 +29,8 @@ func _ready() -> void:
 	_contents = contents_scene.instantiate()
 	_word = word_scene.instantiate()
 	_contents.game_chosen.connect(_on_game_chosen)
-	_word.round_finished.connect(func(_r: Dictionary) -> void: coins_changed.emit())
+	_word.round_finished.connect(_on_word_finished)
+	_word.coins_spent.connect(coins_changed.emit)
 	_word.keys_changed.connect(%KeyboardTray.show_colors)
 	%KeyboardTray.key_pressed.connect(_word.press)
 	%PageTurner.turned.connect(_update_tray)
@@ -53,6 +56,7 @@ func open() -> void:
 	_tray_up = false
 	%KeyboardTray.hide()
 	%Back.hide()
+	get_tree().call_group(&"compliments", &"refresh")
 	show()
 
 
@@ -78,6 +82,15 @@ func _on_game_chosen(id: String) -> void:
 	if id == "Wordle":
 		_start_word()
 		%PageTurner.turn_to(_word)  # rise + keyboard wait for the turn (_update_tray)
+
+
+## Finished: let the result sink in, then close so Gilligin can react in the tank.
+func _on_word_finished(r: Dictionary) -> void:
+	word_finished.emit(r)
+	var secs := Tune.whole("word/finish_close_ms", 2200, {min = 0, max = 10000, unit = "ms", desc = "After finishing the word, how long before the book closes."}) / 1000.0
+	await get_tree().create_timer(secs).timeout
+	if visible and %PageTurner.current_page() == _word:
+		close()
 
 
 func _start_word() -> void:
@@ -110,9 +123,7 @@ func _move_book(up: float, animate := true) -> void:
 
 ## Today's puzzle day ("YYYY-MM-DD"); a new day starts at word/rollover_hour local time.
 func today() -> String:
-	var bias: int = Time.get_time_zone_from_system().get("bias", 0)
-	return WordDay.day_key(int(Time.get_unix_time_from_system()), bias,
-		Tune.whole("word/rollover_hour", 4, {min = 0, max = 23, unit = "h", desc = "Local hour when the next daily word unlocks."}))
+	return WordTuning.today()
 
 
 ## After a page turn: the book rises and the keyboard slides in (game pages only).
@@ -179,7 +190,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if visible and event.is_action_pressed("ui_cancel"):
-		if on_contents():
+		if not on_contents() and _word.close_help():
+			pass
+		elif on_contents():
 			close()
 		else:
 			back()

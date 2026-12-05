@@ -36,3 +36,17 @@ func test_remove_letter_clears_logical_letter_now() -> void:
 	t.set_letter("a")
 	t.remove_letter()
 	assert_eq(t.letter, "")
+
+
+func test_ghost_letter_shows_faintly_only_while_empty() -> void:
+	var t := _tile()
+	t.set_ghost("r")
+	var lbl: Label = t.get_node("%Letter")
+	assert_eq(lbl.text, "R")
+	assert_lt(lbl.modulate.a, 1.0, "ghost is faint")
+	t.set_letter("a")
+	assert_eq(lbl.text, "A")
+	assert_eq(lbl.modulate.a, 1.0)
+	t.set_letter("")
+	assert_eq(lbl.text, "R", "ghost comes back when the letter is deleted")
+	assert_eq(t.letter, "", "a ghost isn't a typed letter")

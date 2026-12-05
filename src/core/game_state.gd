@@ -12,12 +12,14 @@ var clean: float = 100.0
 var last_seen_unix: int = 0
 var word: WordDaily = WordDaily.new()
 var coupons_bought: Array = []  # never removed, even on death
+var compliments_seen: Array = []  # lines shown this pass through design/compliments.json
 
 
 func to_dict() -> Dictionary:
 	return {version = VERSION, coins = coins, fish_name = fish_name, skin = skin,
 		hunger = hunger, clean = clean, last_seen_unix = last_seen_unix,
-		word = word.to_dict(), coupons_bought = coupons_bought.duplicate(true)}
+		word = word.to_dict(), coupons_bought = coupons_bought.duplicate(true),
+		compliments_seen = compliments_seen.duplicate()}
 
 
 static func from_dict(d: Dictionary) -> GameState:
@@ -34,4 +36,7 @@ static func from_dict(d: Dictionary) -> GameState:
 	var c: Variant = d.get("coupons_bought", [])
 	if c is Array:
 		g.coupons_bought = c.duplicate(true)
+	var seen: Variant = d.get("compliments_seen", [])
+	if seen is Array:
+		g.compliments_seen = seen.duplicate()
 	return g

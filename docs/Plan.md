@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M2 — Dean playtests board + keyboard in Godot; then hint, win/lose reactions, countdown
+**Now:** M2 — Dean playtests the finished word game in Godot (F3 → Debug → Reset today's Wordle to replay); then Dean's content + Android/iPhone checks
 **Next up:** iPhone test (Dean, tomorrow) · word board + keyboard tray
 
 ## Mockups
@@ -61,14 +61,18 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [~] (Claude) Games book scene `src/book/games_book.tscn` (first version in: PLAY / P opens it, ribbons, tabs, contents page; book polish still to do) (cover, tabs, ribbons, bookmark, page) + `contents_page.tscn` with `game_row.tscn` rows; opens from PLAY, closes with X / Esc — done when: you can drag/rename everything in the editor
 - [x] (Claude) Word page `src/word/ui/word_page.tscn` + `tile.tscn`: tiles sized to word length (3–8), flip reveal, shake on bad word, colours from `theme.tres`
 - [x] (Claude) Keyboard tray `keyboard_tray.tscn` + `key.tscn`: keys coloured by result, physical keyboard (letters, Enter, Backspace, Esc)
-- [ ] (Claude) Page header: "?" left, **Wordle** title centred, Hint button top right: costs coins, once per day, greyed when used/can't afford
+- [x] (Claude) Page header: "?" left, **Wordle** title centred, Hint button top right: costs coins, once per day, greyed when used/can't afford
+  - Hint (Dean 2026-12-05): **ghost letter** shows faintly in its column on every row not yet guessed; you still type it. Button reads "Hint 40"
+  - "?" (Dean): **small paper card** over the page, 3–4 lines + colour key, tap anywhere / Esc to dismiss (`help_card.tscn`)
 - [x] (Claude) Hook up to today's puzzle: resume mid-game after reload, finished state, 4 AM new day (+ coins paid once, saved)
-- [ ] (Claude) Win/lose: coins pop, Gilligin happy hop / sad tilt in the tank strip; special word = bigger celebration
-- [ ] (Claude) Solved state: finished board + "Next word in …" countdown until 4 AM
-- [ ] (Claude) Compliments system: `design/compliments.json` + picker (no repeats until all shown) + a `ComplimentLabel` node you can drop into any scene
-- [ ] (Dean) Write the compliments list + special-word messages, and tell Claude which free-text spots get compliments
-- [ ] (Claude) "Daily word ready!" badge on PLAY
-- [ ] (Claude) `tools/set-word.ps1 <date> <word>` — schedule a word and publish
+- [x] (Claude) Win/lose: coins pop, Gilligin happy hop / sad tilt in the tank strip; special word = bigger celebration
+  - Order (Dean): tiles bounce + "+N" flies to the coin counter + message → after `word/finish_close_ms` (2200) the **book closes** → Gilligin hops / tilts sad / spins (special: + confetti). Special message from `special.json` `message` field
+- [x] (Claude) Solved state: finished board + "Next word in …" countdown until 4 AM
+- [x] (Claude) Compliments system: `design/compliments.json` + picker (no repeats until all shown, seen list saved) + a `ComplimentLabel` node you can drop into any scene
+  - Spots (Dean): under the countdown, contents page footer, after the win/lose message. Claude drafts ~40 starter lines
+- [ ] (Dean) Edit `design/compliments.json` (Claude drafted 40) + rewrite the `message` lines in `design/words/special.json` (placeholders)
+- [x] (Claude) "Daily word ready!" badge on PLAY
+- [x] (Claude) `tools/set-word.ps1 <date> <word>` — schedule a word and publish
 - [ ] (Dean) Open the book/word scenes, move + rename things, F5 to check
 - [ ] (Dean) Write special words list (sayings, dragon/fish/book/dog words)
 - [ ] (Dean) Play 3 daily puzzles → eval scorecard

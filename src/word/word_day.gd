@@ -10,6 +10,23 @@ static func day_key(unix_time: int, utc_offset_minutes: int, rollover_hour: int)
 
 
 ## Scheduled word for that day if Dean set one, else a stable pick from the list.
+## Seconds until the next daily word unlocks (rollover_hour, local time).
+static func seconds_until_next(unix_time: int, utc_offset_minutes: int, rollover_hour: int) -> int:
+	var local := unix_time + utc_offset_minutes * 60 - rollover_hour * 3600
+	return 86400 - posmod(local, 86400)
+
+
+## "6h 12m", "12m" or "less than a minute".
+static func countdown_text(seconds: int) -> String:
+	var h := seconds / 3600
+	var m := (seconds % 3600) / 60
+	if h > 0:
+		return "%dh %dm" % [h, m]
+	if m > 0:
+		return "%dm" % m
+	return "less than a minute"
+
+
 static func answer_for(day: String, schedule: Dictionary, answers: Array) -> String:
 	if schedule.has(day):
 		return str(schedule[day]).strip_edges().to_lower()

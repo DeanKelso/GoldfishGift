@@ -109,3 +109,57 @@ func test_progress_survives_save_and_reload() -> void:
 func test_new_day_gives_new_word() -> void:
 	var s2 := WordSession.new(g, lists, "2026-12-26", 1)
 	assert_eq(s2.round.answer, "crane")
+
+
+func test_buying_hint_spends_coins_and_reveals_a_letter() -> void:
+	g.coins = 100
+	var r := s.buy_hint(0, 40)
+	assert_true(r.ok)
+	assert_eq(g.coins, 60)
+	assert_eq(r.index, 0)
+	assert_eq(s.hint_letter(), "d")
+
+
+func test_hint_only_once_per_day() -> void:
+	g.coins = 100
+	s.buy_hint(0, 40)
+	var r := s.buy_hint(1, 40)
+	assert_false(r.ok)
+	assert_eq(r.reason, &"used")
+	assert_eq(g.coins, 60, "second try costs nothing")
+
+
+func test_hint_refused_without_enough_coins() -> void:
+	g.coins = 39
+	var r := s.buy_hint(0, 40)
+	assert_false(r.ok)
+	assert_eq(r.reason, &"not_enough_coins")
+	assert_eq(s.round.hint_index, -1)
+	assert_eq(g.coins, 39)
+
+
+func test_hint_refused_when_round_over() -> void:
+	g.coins = 100
+	_type("drake")
+	s.submit()
+	var r := s.buy_hint(0, 40)
+	assert_eq(r.reason, &"over")
+	assert_eq(g.coins, 100 + 200, "only the win payout (drake is special, x2)")
+
+
+func test_hint_state_says_why_button_is_grey() -> void:
+	g.coins = 10
+	assert_eq(s.hint_state(40), &"not_enough_coins")
+	g.coins = 50
+	assert_eq(s.hint_state(40), &"ready")
+	s.buy_hint(0, 40)
+	assert_eq(s.hint_state(40), &"used")
+
+
+func test_hint_survives_reload_through_save() -> void:
+	g.coins = 100
+	s.buy_hint(2, 40)
+	var g2 := GameState.from_dict(g.to_dict())
+	var s2 := WordSession.new(g2, lists, "2026-12-25", 1)
+	assert_eq(s2.hint_letter(), s.hint_letter())
+	assert_eq(s2.hint_state(40), &"used")

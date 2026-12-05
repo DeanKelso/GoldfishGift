@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c5nmk5kla8rnr" path="res://src/room/dragon_plush.gd" id="4"]
 [ext_resource type="Script" uid="uid://ccegm83pvg4vp" path="res://src/tank/tank_view.gd" id="5"]
 [ext_resource type="PackedScene" path="res://src/book/games_book.tscn" id="6"]
+[ext_resource type="Script" path="res://src/fx/confetti.gd" id="7"]
 
 [node name="Main" type="Control" unique_id=648635625]
 layout_mode = 3
@@ -202,3 +203,9 @@ text = "COUPONS"
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+z_index = 5
+position = Vector2(195, -10)
+script = ExtResource("7")

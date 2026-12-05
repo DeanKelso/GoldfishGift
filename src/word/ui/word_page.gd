@@ -4,9 +4,8 @@
 class_name WordPage
 extends PanelContainer
 
-signal help_pressed
-signal hint_pressed
 signal round_finished(result: Dictionary)
+signal coins_spent
 signal keys_changed(keys: Dictionary)
 
 const TILE := preload("res://src/word/ui/tile.tscn")
@@ -17,9 +16,10 @@ var _busy := false      # while a row is flipping
 
 
 func _ready() -> void:
-	%Help.pressed.connect(help_pressed.emit)
-	%Hint.pressed.connect(hint_pressed.emit)
-	%BoardArea.resized.connect(_fit_tiles)
+	%Help.pressed.connect(%HelpCard.show)
+	%Hint.pressed.connect(_buy_hint)
+	resized.connect(_fit_tiles)
+	%After.visibility_changed.connect(_fit_tiles.call_deferred)
 
 
 func setup(s: WordSession) -> void:
@@ -27,11 +27,22 @@ func setup(s: WordSession) -> void:
 	_build_board()
 	_refresh_all()
 	%Message.text = _done_text() if session.is_over() else ""
+	%After.visible = session.is_over()
+	_refresh_hint()
 	keys_changed.emit(session.keys)
+
+
+## Esc: closes the help card if it's open. Returns true if it did.
+func close_help() -> bool:
+	if %HelpCard.visible:
+		%HelpCard.hide()
+		return true
+	return false
 
 
 ## code: a letter, "enter" or "backspace" (from the tray or the physical keyboard).
 func press(code: String) -> void:
+	%HelpCard.hide()
 	if session == null or _busy or session.is_over():
 		return
 	match code:
@@ -73,8 +84,13 @@ func _submit() -> void:
 	await get_tree().create_timer(step * (word.length() - 1) + flip + 0.05).timeout
 	_busy = false
 	keys_changed.emit(session.keys)
+	_refresh_hint()
 	if r.finished:
 		%Message.text = _done_text()
+		if r.won:
+			_bounce(row)
+		%After.show()
+		%Compliment.refresh()
 		round_finished.emit(r)
 	else:
 		%Message.text = ""
@@ -82,6 +98,8 @@ func _submit() -> void:
 
 func _done_text() -> String:
 	if session.round.state == WordRound.State.WON:
+		if session.lists.is_special(session.round.answer):
+			return session.lists.special_message(session.round.answer)
 		return "You got it!"
 	return "The word was %s" % session.round.answer.to_upper()
 
@@ -108,7 +126,15 @@ func _fit_tiles() -> void:
 	var cols := session.word_length()
 	var rows := session.round.max_guesses
 	var gap := 5.0
-	var area: Vector2 = %BoardArea.size
+	# Space left for the board = the page minus everything else in it. (The board's own
+	# size can't be used: big tiles would stop it shrinking when the countdown appears.)
+	var area: Vector2 = size - get_theme_stylebox("panel").get_minimum_size()
+	var shown := 0
+	for c: Control in %VBox.get_children():
+		if c.visible and c != %BoardArea:
+			area.y -= c.get_combined_minimum_size().y
+			shown += 1
+	area.y -= %VBox.get_theme_constant("separation") * shown
 	var side := minf((area.x - gap * (cols - 1)) / cols, (area.y - gap * (rows - 1)) / rows)
 	side = clampf(side, 16.0, Tune.number("word/tile_max_px", 56.0, {min = 16.0, max = 120.0, unit = "px", desc = "Biggest a letter tile gets."}))
 	for row in _tiles:
@@ -125,6 +151,7 @@ func _refresh_all() -> void:
 				t.set_result(session.round.results[r][c])
 			else:
 				t.set_result(-1)
+				t.set_ghost(session.hint_letter() if c == session.round.hint_index else "")
 				t.set_letter("")
 	_show_typed()
 
@@ -142,6 +169,46 @@ func _shake(row: int) -> void:
 		return
 	for t: WordTile in _tiles[row]:
 		t.shake()
+
+
+func _buy_hint() -> void:
+	if session == null or _busy:
+		return
+	var r := session.buy_hint(randi(), WordTuning.hint_cost())
+	if not r.ok:
+		return
+	for row in range(session.round.guesses.size(), _tiles.size()):
+		_tiles[row][r.index].set_ghost(session.hint_letter())
+	_refresh_hint()
+	coins_spent.emit()
+
+
+## Hint button: shows the price, greys out when used / can't afford / round over.
+func _refresh_hint() -> void:
+	if session == null:
+		return
+	var cost := WordTuning.hint_cost()
+	var why := session.hint_state(cost)
+	%Hint.text = "Hint %d" % cost
+	%Hint.disabled = why != &"ready"
+	%Hint.tooltip_text = {
+		&"ready": "Show one letter (%d coins, once a day)" % cost,
+		&"used": "Hint already used today",
+		&"over": "Today's word is done",
+		&"not_enough_coins": "Hint costs %d coins" % cost,
+	}[why]
+
+
+## Winning row hops one tile after another.
+func _bounce(row: int) -> void:
+	var px := Tune.number("word/win_bounce_px", 10.0, {min = 0.0, max = 40.0, unit = "px", desc = "How high winning tiles hop."})
+	for i in _tiles[row].size():
+		var t: WordTile = _tiles[row][i]
+		var y := t.position.y
+		var tw := t.create_tween()
+		tw.tween_interval(i * 0.08)
+		tw.tween_property(t, "position:y", y - px, 0.12).set_ease(Tween.EASE_OUT)
+		tw.tween_property(t, "position:y", y, 0.16).set_ease(Tween.EASE_IN)
 
 
 func _say(text: String) -> void:

@@ -6,6 +6,7 @@ const STYLE := {-1: &"TileEmpty", 0: &"TileGray", 1: &"TileYellow", 2: &"TileGre
 
 var letter := ""
 var result := -1  # -1 = not scored yet, else WordScorer value
+var ghost := ""   # hint letter shown faintly while the tile is empty
 var _rest_x := 0.0
 var _shake_tw: Tween
 var _delete_tw: Tween
@@ -15,6 +16,9 @@ func set_letter(ch: String) -> void:
 	_stop_delete()
 	letter = ch
 	%Letter.text = ch.to_upper()
+	if ch == "" and ghost != "" and result == -1:
+		%Letter.text = ghost.to_upper()
+		%Letter.modulate.a = Tune.number("word/ghost_alpha", 0.3, {min = 0.05, max = 1.0, desc = "How faint the hint's ghost letter is."})
 	if result == -1:
 		theme_type_variation = &"TileFilled" if ch != "" else &"TileEmpty"
 
@@ -23,6 +27,12 @@ func set_result(r: int) -> void:
 	result = r
 	theme_type_variation = STYLE.get(r, &"TileEmpty")
 	%Letter.theme_type_variation = &"TileLetter" if r == -1 else &"TileLetterLight"
+
+
+## Hint: show `ch` faintly whenever this tile is empty ("" to clear).
+func set_ghost(ch: String) -> void:
+	ghost = ch
+	set_letter(letter)
 
 
 ## Flip over and land showing the result (delay lets a row flip one tile after another).
@@ -66,6 +76,7 @@ func remove_letter() -> void:
 	if shown == "":
 		return
 	%Letter.text = shown
+	%Letter.modulate.a = 1.0
 	theme_type_variation = &"TileFilled" if result == -1 else theme_type_variation
 	var secs := Tune.whole("word/delete_ms", 120, {min = 0, max = 1000, unit = "ms", desc = "Backspace: how long a letter takes to shrink away."}) / 1000.0
 	shake(Tune.number("word/delete_shake_px", 3.0, {min = 0.0, max = 20.0, unit = "px", desc = "Backspace: how far the tile wiggles."}), secs / 5.0)

@@ -59,3 +59,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Claude's call — review:** `USE_GDTOOLKIT=false` (turning it on means reformatting every script once); no rules guard yet (logic and nodes share `src/` folders).
 - **Result:** 98/98 pass. Full run 6.4 s vs 1.9 s before: ~4 s is fixed startup cost (planner + results launches), so it only pays off as the suite grows.
 - **Reversed?** no
+
+## 2026-12-05 — M2 finish: hint, help, finish flow, compliments
+- **Decision / change (Dean):** hint = faint ghost letter in its column on every unguessed row; "?" = small paper card over the page; finishing = bounce + "+N" flies to the coins, then the book closes and Gilligin reacts (hop / sad droop / spin + confetti for special words); compliments under the countdown, on the contents page, after the win/lose line. Claude drafted 40 starter compliments.
+- **Claude's call — review:** "Hint 40" shows the price on the button; tooltips explain why it's grey; compliments' seen-list is saved so no repeats across days; one compliment label serves both "after the message" and "under the countdown"; special-word messages are placeholders without emoji (the pixel font has none); typing closes the help card; countdown doesn't auto-load the next word at 4 AM while the page is open (reopen the book).
+- **Knobs added:** `word/finish_close_ms` 2200, `word/ghost_alpha` 0.3, `word/win_bounce_px` 10, `fish/hop_px` 14, `fish/react_secs` 1.2, `fish/sad_secs` 2.5, `fish/sad_tilt` 0.4, `fx/coin_fly_ms` 700, `fx/confetti_amount` 90.
+- **Reversed?** no

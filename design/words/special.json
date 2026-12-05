@@ -1,14 +1,50 @@
 {
-  "_about": "Special words: any length, always valid guesses. Solving one pays bonus coins, celebrates, and pings Dean. Dean: add your sayings + themed words here. 'theme' is just for you.",
+  "_about": "Special words: any length, always valid guesses. Solving one pays bonus coins, celebrates, and pings Dean. Dean: add your sayings + themed words here. 'theme' is just for you. 'message' is what shows when she solves it (Claude's placeholders - Dean: rewrite).",
   "words": [
-    {"word": "drugas", "theme": "inside joke"},
-    {"word": "dragon", "theme": "dragon"},
-    {"word": "fury", "theme": "dragon"},
-    {"word": "night", "theme": "dragon"},
-    {"word": "scales", "theme": "dragon"},
-    {"word": "goldfish", "theme": "fish"},
-    {"word": "bubble", "theme": "fish"},
-    {"word": "puppy", "theme": "dog"},
-    {"word": "library", "theme": "books"}
+    {
+      "word": "drugas",
+      "theme": "inside joke",
+      "message": "DRUGAS!!!"
+    },
+    {
+      "word": "dragon",
+      "theme": "dragon",
+      "message": "A dragon word! Roar!"
+    },
+    {
+      "word": "fury",
+      "theme": "dragon",
+      "message": "Night Fury energy!"
+    },
+    {
+      "word": "night",
+      "theme": "dragon",
+      "message": "The night is yours!"
+    },
+    {
+      "word": "scales",
+      "theme": "dragon",
+      "message": "Shiny scales unlocked!"
+    },
+    {
+      "word": "goldfish",
+      "theme": "fish",
+      "message": "Gilligin is SO proud of you!"
+    },
+    {
+      "word": "bubble",
+      "theme": "fish",
+      "message": "Blub blub, you got it!"
+    },
+    {
+      "word": "puppy",
+      "theme": "dog",
+      "message": "Puppy power!"
+    },
+    {
+      "word": "library",
+      "theme": "books",
+      "message": "Bookworm champion!"
+    }
   ]
 }

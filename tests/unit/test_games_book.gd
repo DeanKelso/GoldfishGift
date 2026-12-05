@@ -119,9 +119,21 @@ func test_solving_with_the_tray_pays_coins() -> void:
 	var tray := book.get_node("%KeyboardTray")
 	for code in ["d", "r", "a", "k", "e", "enter"]:
 		tray.key_pressed.emit(code)
-	await wait_for_signal(book.coins_changed, 3.0)
+	await wait_for_signal(book.word_finished, 3.0)
 	assert_gt(g.coins, 0)
 	assert_eq(g.word.current.state, WordRound.State.WON)
+
+
+func test_book_closes_by_itself_after_the_word_is_finished() -> void:
+	_setup_word("drake")
+	book._on_game_chosen("Wordle")
+	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
+	for code in ["d", "r", "a", "k", "e", "enter"]:
+		book.get_node("%KeyboardTray").key_pressed.emit(code)
+	await wait_for_signal(book.word_finished, 3.0)
+	assert_true(book.visible, "stays open a moment to show the result")
+	await wait_for_signal(book.closed, 3.0)
+	assert_false(book.visible)
 
 
 func test_book_waits_for_the_page_turn_before_rising() -> void:
