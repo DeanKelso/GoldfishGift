@@ -60,9 +60,12 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [ ] (Claude) Games book scene `src/book/games_book.tscn` (cover, tabs, ribbons, bookmark, page) + `contents_page.tscn` with `game_row.tscn` rows; opens from PLAY, closes with X / Esc — done when: you can drag/rename everything in the editor
 - [ ] (Claude) Word page `src/word/ui/word_page.tscn` + `tile.tscn`: tiles sized to word length (3–8), flip reveal, shake on bad word, colours from `theme.tres`
 - [ ] (Claude) Keyboard tray `keyboard_tray.tscn` + `key.tscn`: keys coloured by result, physical keyboard (letters, Enter, Backspace, Esc)
-- [ ] (Claude) Hint button in the page header: costs coins, once per day, greyed when used/can't afford
+- [ ] (Claude) Page header: "?" left, **Wordle** title centred, Hint button top right: costs coins, once per day, greyed when used/can't afford
 - [ ] (Claude) Hook up to today's puzzle: resume mid-game after reload, finished state, 4 AM new day
 - [ ] (Claude) Win/lose: coins pop, Gilligin happy hop / sad tilt in the tank strip; special word = bigger celebration
+- [ ] (Claude) Solved state: finished board + "Next word in …" countdown until 4 AM
+- [ ] (Claude) Compliments system: `design/compliments.json` + picker (no repeats until all shown) + a `ComplimentLabel` node you can drop into any scene
+- [ ] (Dean) Write the compliments list + special-word messages, and tell Claude which free-text spots get compliments
 - [ ] (Claude) "Daily word ready!" badge on PLAY
 - [ ] (Claude) `tools/set-word.ps1 <date> <word>` — schedule a word and publish
 - [ ] (Dean) Open the book/word scenes, move + rename things, F5 to check

@@ -67,7 +67,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .li.on{color:var(--g);box-shadow:-7px 0 0 0 var(--g),7px 0 0 0 var(--g)}
 .li.off{opacity:.45;cursor:default}
 .bad{font-size:12px;background:var(--lime);color:#173;padding:0 6px;border-radius:3px}
-.hdr{display:grid;grid-template-columns:30px 1fr 30px 30px;align-items:center;gap:4px}
+.hdr{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;margin-top:8px}
+.hdr .plaque{justify-self:center;padding:2px 22px}
+.hint{font:inherit;font-weight:700;font-size:12px;height:34px;border:0;border-radius:4px;background:var(--y);color:#fff;text-shadow:0 1px 0 #0005;box-shadow:0 3px 0 #b88a00;cursor:pointer}
+.hint:disabled{background:var(--x);box-shadow:0 3px 0 #6e5e4f;opacity:.7;cursor:default}
 .ib{width:30px;height:30px;border-radius:4px;background:var(--paper2);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
 .board{display:grid;gap:5px;padding:0 4px}
 .brow{display:grid;gap:5px;grid-template-columns:repeat(5,1fr)}
@@ -99,7 +102,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 <body>
 <div class="top">
   <h1>Games book v2: layout C with a real page turn</h1>
-  <p>Tap <b>Daily Word</b> and the page turns over from the spine, like your GIF. The red ribbon turns back to the games list. Play with the knobs to set how the turn feels: smooth, or chunky pixel frames like the GIF. Your computer keyboard types once you've clicked the phone. The answer is a 5-letter dragon word.</p>
+  <p>Tap <b>Wordle</b> and the page turns over from the spine, like your GIF. The red ribbon turns back to the games list. Play with the knobs to set how the turn feels: smooth, or chunky pixel frames like the GIF. Your computer keyboard types once you've clicked the phone. The answer is a 5-letter dragon word.</p>
 </div>
 <div class="wrap">
   <div class="ph" id="ph" tabindex="0">
@@ -136,14 +139,14 @@ const ANSWER='drake',KEYS=['qwertyuiop','asdfghjkl','<zxcvbnm>'];
 const $=id=>document.getElementById(id);
 const ph=$('ph'),sheet=$('sheet'),pg=$('pg'),tray=$('tray'),fish=$('fish'),book=$('book');
 const K={style:'smooth',dur:380,frames:8,shade:1};
-const s={page:'contents',rows:[],cur:'',keys:{},done:false,mood:'',busy:false};
+const s={page:'contents',rows:[],cur:'',keys:{},done:false,mood:'',busy:false,hint:false};
 const fishSVG=m=>`<svg viewBox="0 0 74 54" width="74" height="54"><path d="M12 27 L2 12 L2 42Z" fill="#e8742a"/><ellipse cx="40" cy="27" rx="28" ry="19" fill="#f59a3a"/><ellipse cx="44" cy="32" rx="16" ry="9" fill="#ffc36b"/><path d="M34 9 q8 -8 16 0" fill="#e8742a"/><circle cx="55" cy="22" r="5" fill="#fff"/><circle cx="56" cy="22" r="2.6" fill="#222"/>${m==='sad'?'<path d="M56 36 q-4 -4 -8 0" stroke="#7a3a10" stroke-width="2" fill="none"/><path d="M58 28 q2 5 0 7" stroke="#6cc3ff" stroke-width="2.5" fill="none"/>':'<path d="M48 33 q4 4 8 0" stroke="#7a3a10" stroke-width="2" fill="none"/>'}</svg>`;
 const contents=()=>`<div class="plaque">Games</div><div class="orn"></div>
- <button class="li on" data-go="word">Daily Word <span class="bad">Ready!</span></button>
+ <button class="li on" data-go="word">Wordle <span class="bad">Ready!</span></button>
  <button class="li off" disabled>Peg Pop <span style="font-size:12px">soon</span></button>
  <button class="li off" disabled>???</button>
  <div style="flex:1"></div><p class="small">New word every day at 4 AM</p><div class="orn"></div>`;
-const header=()=>`<div class="hdr"><span class="ib">?</span><div class="plaque" style="font-size:17px">Daily Word</div><span class="ib">▮▮</span><span class="ib">H</span></div><div class="orn"></div>`;
+const header=()=>`<div class="hdr"><span class="ib" title="How to play">?</span><div class="plaque" style="font-size:19px">Wordle</div><button class="hint" data-hint ${s.hint||s.done?'disabled':''} title="Hint: reveal one letter (40 coins, once a day)">Hint</button></div><div class="orn"></div>`;
 function board(){let h='<div class="board">';for(let r=0;r<6;r++){h+=`<div class="brow" data-r="${r}">`;for(let c=0;c<5;c++){const g=s.rows[r],ch=g?g.w[c]:(r===s.rows.length?s.cur[c]||'':'');h+=`<div class="t ${g?g.res[c]:(ch?'f':'')}">${ch}</div>`}h+='</div>'}return h+'</div><div style="flex:1"></div>'}
 const kb=()=>'<div class="kb">'+KEYS.map(r=>'<div class="kr">'+[...r].map(k=>k==='<'?'<button class="k w" data-k="Enter">ENTER</button>':k==='>'?'<button class="k w" data-k="Backspace">⌫</button>':`<button class="k ${s.keys[k]||''}" data-k="${k}">${k}</button>`).join('')+'</div>').join('')+'</div>';
 const pageHTML=p=>p==='word'?header()+board():contents();
@@ -182,6 +185,7 @@ function key(k){
 ph.addEventListener('click',e=>{
  ph.focus();
  const go=e.target.closest('[data-go]'),k=e.target.closest('[data-k]');
+ if(e.target.closest('[data-hint]')&&!s.hint&&!s.done){s.hint=true;const i=[...ANSWER].findIndex((c,j)=>!s.rows.some(r=>r.res[j]==='G'));draw();toast(`Letter ${i+1} is ${ANSWER[i].toUpperCase()}  (−40 coins)`);return}
  if(go){const g=go.dataset.go;if(g==='close'){toast('Book closes → back to the tank');return}turn(g,g==='contents')}
  else if(k)key(k.dataset.k);
 });
@@ -192,7 +196,7 @@ $('style').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('dur').oninput=e=>{K.dur=+e.target.value;$('durV').textContent=K.dur};
 $('fr').oninput=e=>{K.frames=+e.target.value;$('frV').textContent=K.frames};
 $('shd').oninput=e=>{K.shade=e.target.value/100;$('shV').textContent=e.target.value};
-$('reset').onclick=()=>{Object.assign(s,{rows:[],cur:'',keys:{},done:false,mood:''});draw()};
+$('reset').onclick=()=>{Object.assign(s,{rows:[],cur:'',keys:{},done:false,mood:'',hint:false});draw()};
 $('lose').onclick=()=>{Object.assign(s,{page:'word',rows:[],cur:'',keys:{},done:false,mood:''});['fishy','bowls','tanks','gills','scale','water'].forEach(w=>s.rows.push({w,res:score(w)}));finish(false)};
 let fx=130;setInterval(()=>{if(s.mood)return;fx=fx>150?40:240;fish.style.left=fx+'px'},2600);
 draw();

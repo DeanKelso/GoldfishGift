@@ -69,4 +69,5 @@ Mockup: `docs/mockups/word-book-mockup.html` — https://claude.ai/artifact/EYez
 - **Page turn like the GIF:** the page lifts at the spine and turns over in 3D with curl shading (going back reverses it). Knobs: style smooth vs pixel frames (steps), turn time, frame count, curl shading → `tuning/ui.json` on F3.
 - **Turn feel picked:** Smooth, 380 ms, 100% curl shading; needs more curl than the mockup (do it in Godot).
 - **Tiles:** paper page, but more contrast: green #4fa832, yellow #f2b705, grey #8a7764, white letters with a drop shadow.
+- **Header (Dean, 2026-12-05):** "?" left, title renamed **Wordle**, centred and a bit lower, Hint button top right; stats button dropped from the header.
 - **UI must be editable scenes** Dean can drag and rename (see studio UI-UX rule).
