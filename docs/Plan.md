@@ -4,8 +4,8 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M1 — GitHub Pages (needs your OK)
-**Next up:** Android + iPhone test
+**Now:** M1 — Test on Android + iPhone (Dean)
+**Next up:** iPhone gate → M2 word game
 
 ## Mockups
 | Mockup | What | Link |
@@ -43,8 +43,8 @@ Mockup: v2 layout (greybox only, no art)
 - [ ] (Dean) Open `src/main.tscn`, move things around, F5 to check
 - [x] (Claude) Save/load to `user://` + survives reload (autosave 10 s + on app hide, `.bak` fallback)
 - [x] (Claude) Web export preset (Compatibility, no threads, PWA, word files included) — `sh tools/export_web.sh`; runs in browser, no errors
-- [ ] (Dean) Approve creating GitHub repo + GitHub Pages
-- [ ] (Claude) Deploy to GitHub Pages (`tools/deploy.sh`)
+- [x] (Dean) Approve creating GitHub repo + GitHub Pages — repo: https://github.com/DeanKelso/GoldfishGift (public)
+- [x] (Claude) Deploy to GitHub Pages (`sh tools/deploy.sh`) — live: https://deankelso.github.io/GoldfishGift/
 - [ ] (Dean) Test on your Android: load time, FPS, touch, reload keeps save
 - [ ] (Dean) Test on an iPhone: Safari + Add to Home Screen, FPS, touch, audio, save after closing
 - [ ] (Both) Gate: iPhone OK → continue · not OK → rethink platform
