@@ -4,7 +4,7 @@ extends SceneTree
 
 var _f := 0
 var _main: Node
-const SHOTS := [20, 26, 32, 38, 44]
+const SHOTS := [-5, 90]
 
 
 func _initialize() -> void:
@@ -19,7 +19,7 @@ func _process(_dt: float) -> bool:
 	if _f == 50:
 		_main.get_node("%GamesBook")._on_game_chosen("Wordle")
 	if _f - 50 in SHOTS:
-		var n := "res://.godot/turn_%02d.png" % (_f - 50)
+		var n := "res://.godot/turn_%03d.png" % (_f - 50 + 100)
 		root.get_viewport().get_texture().get_image().save_png(n)
 		print("SNAP ", n)
-	return _f > 110
+	return _f > 150
