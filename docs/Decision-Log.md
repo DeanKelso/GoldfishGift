@@ -65,3 +65,11 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Claude's call — review:** "Hint 40" shows the price on the button; tooltips explain why it's grey; compliments' seen-list is saved so no repeats across days; one compliment label serves both "after the message" and "under the countdown"; special-word messages are placeholders without emoji (the pixel font has none); typing closes the help card; countdown doesn't auto-load the next word at 4 AM while the page is open (reopen the book).
 - **Knobs added:** `word/finish_close_ms` 2200, `word/ghost_alpha` 0.3, `word/win_bounce_px` 10, `fish/hop_px` 14, `fish/react_secs` 1.2, `fish/sad_secs` 2.5, `fish/sad_tilt` 0.4, `fx/coin_fly_ms` 700, `fx/confetti_amount` 90.
 - **Reversed?** no
+
+## 2026-12-05 — Page fit fix, keyboard knob, snapshot tool, lighter hooks
+- **Bug:** Wordle page header + bottom cut off. Cause: the page grows both ways past its viewport when content is too tall, and the board sized itself from that grown page, and tile letters had a fixed 24 px font so tiles couldn't shrink. **Fix:** board sizes from the page *area* (viewport), letters scale with tiles (`word/letter_scale` 0.5), min tile 10 px. Regression test `test_word_page_fit` tries 5 book sizes / word lengths / countdown on.
+- **Dean:** keyboard a bit lower → `book/tray_drop_px` (Claude's starting value 20 px; applies next time it slides in).
+- **Dean:** stop running tests constantly: pre-commit = quick checks only; tests at push, or earlier for big/risky changes (Testing.md §7, library default changed too).
+- **Tool:** `sh tools/snap.sh <scenario>` + `tools/scenarios/` (home, book_turn, word_game) replaces the throwaway snap scripts; copied into the studio test kit.
+- **Claude's call — review:** hint ghost letters clear once the word is done.
+- **Reversed?** PRE_COMMIT_TESTS=true default from earlier today → false.

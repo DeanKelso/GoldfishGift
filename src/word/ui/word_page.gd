@@ -19,7 +19,22 @@ func _ready() -> void:
 	%Help.pressed.connect(%HelpCard.show)
 	%Hint.pressed.connect(_buy_hint)
 	resized.connect(_fit_tiles)
-	%After.visibility_changed.connect(_fit_tiles.call_deferred)
+	%After.visibility_changed.connect(_fit_soon)
+
+
+## The page moves between the turner's two viewports: refit when the one we're in resizes.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_ENTER_TREE:
+		if not get_viewport().size_changed.is_connected(_fit_tiles):
+			get_viewport().size_changed.connect(_fit_tiles)
+		_fit_soon()
+	elif what == NOTIFICATION_EXIT_TREE:
+		if get_viewport().size_changed.is_connected(_fit_tiles):
+			get_viewport().size_changed.disconnect(_fit_tiles)
+
+
+func _fit_soon() -> void:
+	_fit_tiles.call_deferred()
 
 
 func setup(s: WordSession) -> void:
@@ -87,6 +102,9 @@ func _submit() -> void:
 	_refresh_hint()
 	if r.finished:
 		%Message.text = _done_text()
+		for rest in range(row + 1, _tiles.size()):
+			for t: WordTile in _tiles[rest]:
+				t.set_ghost("")
 		if r.won:
 			_bounce(row)
 		%After.show()
@@ -126,9 +144,9 @@ func _fit_tiles() -> void:
 	var cols := session.word_length()
 	var rows := session.round.max_guesses
 	var gap := 5.0
-	# Space left for the board = the page minus everything else in it. (The board's own
-	# size can't be used: big tiles would stop it shrinking when the countdown appears.)
-	var area: Vector2 = size - get_theme_stylebox("panel").get_minimum_size()
+	# Space left for the board = the page AREA (our parent's rect, not our own size, which
+	# grows past the edges if the content is too tall) minus margins and everything else.
+	var area: Vector2 = get_parent_area_size() - get_theme_stylebox("panel").get_minimum_size()
 	var shown := 0
 	for c: Control in %VBox.get_children():
 		if c.visible and c != %BoardArea:
@@ -136,10 +154,10 @@ func _fit_tiles() -> void:
 			shown += 1
 	area.y -= %VBox.get_theme_constant("separation") * shown
 	var side := minf((area.x - gap * (cols - 1)) / cols, (area.y - gap * (rows - 1)) / rows)
-	side = clampf(side, 16.0, Tune.number("word/tile_max_px", 56.0, {min = 16.0, max = 120.0, unit = "px", desc = "Biggest a letter tile gets."}))
+	side = clampf(side, 10.0, Tune.number("word/tile_max_px", 56.0, {min = 16.0, max = 120.0, unit = "px", desc = "Biggest a letter tile gets."}))
 	for row in _tiles:
-		for t in row:
-			t.custom_minimum_size = Vector2(side, side)
+		for t: WordTile in row:
+			t.fit(side)
 
 
 func _refresh_all() -> void:
@@ -151,7 +169,7 @@ func _refresh_all() -> void:
 				t.set_result(session.round.results[r][c])
 			else:
 				t.set_result(-1)
-				t.set_ghost(session.hint_letter() if c == session.round.hint_index else "")
+				t.set_ghost(session.hint_letter() if c == session.round.hint_index and not session.is_over() else "")
 				t.set_letter("")
 	_show_typed()
 

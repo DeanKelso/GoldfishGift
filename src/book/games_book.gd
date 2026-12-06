@@ -149,8 +149,10 @@ func _slide_tray(up: bool) -> void:
 		tray.offset_bottom = below
 		tray.show()
 	_tray_tw = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT if up else Tween.EASE_IN)
-	_tray_tw.tween_property(tray, "offset_top", 0.0 if up else below, secs)
-	_tray_tw.tween_property(tray, "offset_bottom", 0.0 if up else below, secs)
+	var rest := Tune.number("book/tray_drop_px", 20.0, {min = -200.0, max = 200.0, unit = "px",
+		desc = "Moves the keyboard down from where it sits in the editor (negative = up). Applies next time it slides in."})
+	_tray_tw.tween_property(tray, "offset_top", rest if up else below, secs)
+	_tray_tw.tween_property(tray, "offset_bottom", rest if up else below, secs)
 	if not up:
 		_tray_tw.chain().tween_callback(tray.hide)
 

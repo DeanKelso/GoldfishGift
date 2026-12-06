@@ -29,6 +29,13 @@ func set_result(r: int) -> void:
 	%Letter.theme_type_variation = &"TileLetter" if r == -1 else &"TileLetterLight"
 
 
+## Square side in px; the letter scales with it so small tiles stay square.
+func fit(side: float) -> void:
+	custom_minimum_size = Vector2(side, side)
+	var k := Tune.number("word/letter_scale", 0.5, {min = 0.2, max = 0.8, desc = "Letter size as a share of the tile."})
+	%Letter.add_theme_font_size_override(&"font_size", maxi(6, int(side * k)))
+
+
 ## Hint: show `ch` faintly whenever this tile is empty ("" to clear).
 func set_ghost(ch: String) -> void:
 	ghost = ch
