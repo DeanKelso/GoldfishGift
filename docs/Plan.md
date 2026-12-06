@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — coin pacing sim (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — needs logic test-first (Claude) · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -91,7 +91,7 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 ## M3a — Care loop + economy core
 Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), then sprinkle feel, then the rest.
 - [x] (Claude) **Coin pacing sim** (risk 2): `design/economy/*.json` (income, coupons, food, tanks) + `tools/pacing_sim` prints days-to-each-coupon for a "2 visits + daily word" player — report in [Pacing.md](Pacing.md); run `python tools/pacing_sim.py`
-- [ ] (Dean) Review pacing table, adjust prices/rates
+- [x] (Dean) Review pacing table, adjust prices/rates (extra games shrunk; coupons kept)
 - [ ] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, offline catch-up on sim clock
 - [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk
 - [ ] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin eats until full; leftovers → junk (knobs: sensitivity, flakes/shake, sink speed)

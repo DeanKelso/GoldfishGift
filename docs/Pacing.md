@@ -9,9 +9,9 @@ _Made by `python tools/pacing_sim.py 60` from `design/economy/*.json` + `tools/p
 | Word only, 2 visits | 1 | **318** | 200 (63%) | 89 (28%) | 29 (9%) |
 | Word only, 2 visits | 3 | **410** | 200 (49%) | 151 (37%) | 58 (14%) |
 | Word only, 2 visits | 6 | **645** | 200 (31%) | 267 (41%) | 178 (28%) |
-| All games, 2 visits | 1 | **622** | 504 (81%) | 89 (14%) | 29 (5%) |
-| All games, 2 visits | 3 | **714** | 504 (71%) | 151 (21%) | 58 (8%) |
-| All games, 2 visits | 6 | **949** | 504 (53%) | 267 (28%) | 178 (19%) |
+| All games, 2 visits | 1 | **460** | 342 (74%) | 89 (19%) | 29 (6%) |
+| All games, 2 visits | 3 | **552** | 342 (62%) | 151 (27%) | 58 (11%) |
+| All games, 2 visits | 6 | **787** | 342 (43%) | 267 (34%) | 178 (23%) |
 | Busy, 1 visit | 1 | **279** | 200 (72%) | 65 (23%) | 15 (5%) |
 | Busy, 1 visit | 3 | **336** | 200 (60%) | 106 (32%) | 30 (9%) |
 | Busy, 1 visit | 6 | **501** | 200 (40%) | 209 (42%) | 92 (18%) |
@@ -79,55 +79,49 @@ Coupons bought: **28** (one every 2.1 days) · ends on food 4, tank 3 · 34 coin
 
 ### All games, 2 visits
 
-Coupons bought: **39** (one every 1.5 days) · ends on food 4, tank 4 · 1119 coins left
+Coupons bought: **33** (one every 1.8 days) · ends on food 4, tank 4 · 855 coins left
 
 | Day | Bought | Price |
 |---|---|---|
 | 1 | 2 Tasty Pellets | 150 |
 | 1 | 2 Small Bowl | 250 |
 | 2 | Compliment | 300 |
-| 2 | Compliment (#2) | 375 |
+| 3 | Compliment (#2) | 375 |
 | 3 | 3 Bug Bites | 400 |
-| 3 | Attention | 400 |
-| 4 | Compliment (#3) | 469 |
-| 5 | Attention (#2) | 500 |
-| 5 | Snack of your choice | 500 |
-| 6 | Compliment (#4) | 586 |
-| 7 | 3 Big Bowl | 600 |
-| 8 | Back rub (10 min) | 600 |
-| 9 | Attention (#3) | 625 |
-| 10 | Snack of your choice (#2) | 625 |
-| 11 | Something Dean makes for you | 700 |
-| 12 | Compliment (#5) | 732 |
-| 13 | Back rub (10 min) (#2) | 750 |
-| 14 | Attention (#4) | 781 |
-| 15 | Snack of your choice (#3) | 781 |
-| 16 | Dragon movie night | 800 |
-| 17 | Something Dean makes for you (#2) | 875 |
-| 19 | 4 Gourmet Shrimp | 900 |
-| 20 | Compliment (#6) | 916 |
-| 21 | Back rub (10 min) (#3) | 938 |
-| 22 | Attention (#5) | 977 |
-| 24 | Snack of your choice (#4) | 977 |
-| 25 | Dragon movie night (#2) | 1000 |
-| 27 | Something Dean makes for you (#3) | 1094 |
-| 28 | Compliment (#7) | 1144 |
-| 30 | Back rub (10 min) (#4) | 1172 |
-| 32 | Attention (#6) | 1221 |
-| 33 | Snack of your choice (#5) | 1221 |
-| 35 | Dragon movie night (#3) | 1250 |
-| 37 | 4 Small Tank | 1300 |
-| 38 | 1 picture | 1300 |
-| 40 | Something Dean makes for you (#4) | 1367 |
-| 42 | Compliment (#8) | 1431 |
-| 44 | Back rub (10 min) (#5) | 1465 |
-| 46 | Attention (#7) | 1526 |
-| 48 | Snack of your choice (#6) | 1526 |
-| 50 | Dragon movie night (#4) | 1562 |
-| 52 | 1 picture (#2) | 1625 |
-| 54 | $5 | 1700 |
-| 57 | Something Dean makes for you (#5) | 1709 |
-| 59 | Compliment (#9) | 1788 |
+| 4 | Attention | 400 |
+| 5 | Compliment (#3) | 469 |
+| 6 | Attention (#2) | 500 |
+| 7 | Snack of your choice | 500 |
+| 8 | Compliment (#4) | 586 |
+| 9 | 3 Big Bowl | 600 |
+| 10 | Back rub (10 min) | 600 |
+| 12 | Attention (#3) | 625 |
+| 13 | Snack of your choice (#2) | 625 |
+| 14 | Something Dean makes for you | 700 |
+| 15 | Compliment (#5) | 732 |
+| 17 | Back rub (10 min) (#2) | 750 |
+| 18 | Attention (#4) | 781 |
+| 19 | Snack of your choice (#3) | 781 |
+| 21 | Dragon movie night | 800 |
+| 22 | Something Dean makes for you (#2) | 875 |
+| 24 | 4 Gourmet Shrimp | 900 |
+| 26 | Compliment (#6) | 916 |
+| 27 | Back rub (10 min) (#3) | 938 |
+| 29 | Attention (#5) | 977 |
+| 31 | Snack of your choice (#4) | 977 |
+| 33 | Dragon movie night (#2) | 1000 |
+| 34 | Something Dean makes for you (#3) | 1094 |
+| 36 | Compliment (#7) | 1144 |
+| 39 | Back rub (10 min) (#4) | 1172 |
+| 41 | Attention (#6) | 1221 |
+| 43 | Snack of your choice (#5) | 1221 |
+| 45 | Dragon movie night (#3) | 1250 |
+| 47 | 4 Small Tank | 1300 |
+| 49 | 1 picture | 1300 |
+| 52 | Something Dean makes for you (#4) | 1367 |
+| 54 | Compliment (#8) | 1431 |
+| 57 | Back rub (10 min) (#5) | 1465 |
+| 59 | Attention (#7) | 1526 |
 
 ### Busy, 1 visit
 

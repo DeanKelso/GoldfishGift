@@ -92,3 +92,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Decision / change (Dean):** Andrix itself is a port of Sprakelsoft's 2013 game (decompiled code + original art), so it is not brought in. Instead: our own original area-capture game with its own name, art and rules, plus top-10 highscores on Dean's Cloudflare Worker.
 - **Reversed?** "Andrix in the games book" → original game in the same genre.
 - **Follow-up (Dean):** theme = a dragon claiming the sky (storm clouds as enemies); highscores local only, no backend.
+
+## 2026-12-05 — Pacing sim, first pass
+- **Result:** word only 2 visits = 318/day (63/28/9 split, on target); busy 1 visit = 279/day, never faints. Spend-when-I-can buys a coupon every ~2 days.
+- **Decision (Dean):** smaller coupons every ~2 days is fine; prices unchanged. Extra games' daily wins shrunk (Dragon Sky 35, Word Search 30, Peg Pop 35; repeats 4–5) so all games ≈ +45% income (460/day), not double.
+- **Claude's call — review:** at top tiers care + idle overtake games (games 31% word-only at tier 6). Kept, since upgrades are meant to pay more.
+- **Reversed?** extra games 60–80 daily → 30–35.
