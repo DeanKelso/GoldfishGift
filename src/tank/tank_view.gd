@@ -8,12 +8,15 @@ extends Control
 
 signal ate(flakes: int)
 signal rotted(flakes: int)
+## She tapped junk item [param index] (of [member junk]).
+signal junk_tapped(index: int)
 
 const FLAKE := Color("#e05a3a")
 
 var fish: Fish
 var flakes := FlakeField.new()
 var hungry := true  # set by main from the hunger meter
+var junk: Array = []  # main points this at GameState.junk ({kind, x, y}, 0..1 across the sand)
 var _bubbles: Array = []
 var _t := 0.0
 
@@ -58,8 +61,44 @@ func _on_resized() -> void:
 
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-		fish.call_to((e as InputEventMouseButton).position)
+		var p := (e as InputEventMouseButton).position
+		var hit := junk_at(p)
+		if hit >= 0:
+			pop_at(junk_pos(junk[hit]))
+			junk_tapped.emit(hit)
+		else:
+			fish.call_to(p)
 		accept_event()
+
+
+## Where a junk item sits (tank-local, bottom centre): across the water, on the sand.
+func junk_pos(j: Dictionary) -> Vector2:
+	var w := water_rect()
+	var margin := 16.0
+	var top := flake_floor()
+	var depth := _tune("junk/sand_depth_px", 12.0, {min = 0.0, max = 80.0, unit = "px", desc = "How far down into the sand junk can lie (keep it above the bottom buttons)."})
+	return Vector2(lerpf(w.position.x + margin, w.end.x - margin, float(j.x)), top + depth * float(j.y))
+
+
+## Index of the junk under [param p] (topmost first), or -1.
+func junk_at(p: Vector2) -> int:
+	var r := _tune("junk/tap_radius", 22.0, {min = 4.0, max = 60.0, unit = "px", desc = "How close a tap must be to junk to clean it."})
+	var lift := Vector2(0, -2.0 * _junk_px())  # aim at the middle of the art, not its base
+	for i in range(junk.size() - 1, -1, -1):
+		if p.distance_to(junk_pos(junk[i]) + lift) <= r:
+			return i
+	return -1
+
+
+## A little burst of bubbles where junk was cleaned.
+func pop_at(p: Vector2) -> void:
+	var spread := 8.0
+	for i in int(_tune("junk/pop_bubbles", 6.0, {min = 0.0, max = 30.0, desc = "Bubbles that burst out when junk is cleaned."})):
+		_bubbles.append(p + Vector2(randf_range(-spread, spread), randf_range(-spread, 0.0)))
+
+
+func _junk_px() -> float:
+	return _tune("junk/art_px", 4.0, {min = 1.0, max = 6.0, unit = "px", desc = "Size of one pixel of junk art."})
 
 
 func _tune(id: String, value: float, opts: Dictionary) -> float:
@@ -105,6 +144,9 @@ func _draw() -> void:
 		var px := 40 + i * (size.x - 80) / 4.0
 		for hseg in 14 + (i % 2) * 6:
 			draw_rect(Rect2(px + sin(hseg / 3.0 + _t * 1.5 + i) * 4.0, sand_y - hseg * 4, 6, 4), Palette.PLANT)
+	var px := _junk_px()
+	for j: Dictionary in junk:
+		JunkArt.draw(self, str(j.kind), junk_pos(j), px)
 	for b in _bubbles:
 		draw_rect(Rect2(b, Vector2(3, 3)), Color(1, 1, 1, 0.6))
 	for i in flakes.count():

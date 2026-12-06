@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean tunes the sprinkle feel · next: junk in the tank (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean playtests junk + new shake effort · next: idle coins + offline payout (Claude) · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -97,7 +97,9 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk
 - [x] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin chases + eats until full; leftovers rot → junk (`src/care/`, knobs under `food/` on F3, `care.json` food_per_flake / full_at / junk_per_leftover_flake)
 - [ ] (Dean) Tune sprinkle feel on F3
-- [ ] (Claude) Junk: grime + rare silly items (+ rare unlock junk, e.g. present), spawn tied to dirt, tap to clean, pays once
+- [x] (Claude) Junk: grime + rare silly items (+ rare unlock junk, e.g. present), spawn tied to dirt, tap to clean, pays once — `src/care/junk.gd`, `design/economy/junk.json`
+- [ ] (Dean) Playtest junk: F3 → Junk → Spawn 5 / Spawn a present, tap them; tune `junk/*` knobs + weights in junk.json
+- [x] (Claude) Fix: Wordle board shrank on win (Dean's note) — room for countdown + compliment always kept
 - [ ] (Claude) Idle coins + offline earnings (cap ~12 h) + "while you were away: +N"
 - [ ] (Claude) Care tips: feeding pays by hunger, junk pays once, ball tips daily-capped
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)

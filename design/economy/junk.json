@@ -1,0 +1,16 @@
+{
+  "max_in_tank": 12,
+  "kinds": {
+    "poop":       { "weight": 40,  "pay_mult": 1, "unlock": "" },
+    "algae":      { "weight": 30,  "pay_mult": 1, "unlock": "" },
+    "old_flakes": { "weight": 20,  "pay_mult": 1, "unlock": "" },
+    "sock":       { "weight": 3,   "pay_mult": 3, "unlock": "" },
+    "boot":       { "weight": 3,   "pay_mult": 3, "unlock": "" },
+    "dragon_toy": { "weight": 2,   "pay_mult": 5, "unlock": "" },
+    "present":    { "weight": 1.5, "pay_mult": 2, "unlock": "xmas_hat" }
+  },
+  "_meta": {
+    "max_in_tank": { "desc": "Most junk lying in the tank at once; extra dirt waits until there's room.", "min": 1, "soft_max": 40 },
+    "kinds": { "desc": "Junk kinds. weight: how often it shows up (relative). pay_mult: times junk_pay (care.json). unlock: cosmetic it holds; it stops spawning once found." }
+  }
+}

@@ -57,8 +57,9 @@ func _pick_up(pointer: Vector2) -> void:
 	_held = true
 	_grab_offset = pointer - global_position
 	z_index = 20
-	_wiggle.min_px = _t("food/wiggle_min_px", 14.0, {min = 2.0, max = 80.0, unit = "px", desc = "How far one side-to-side stroke must travel to count as a shake."})
-	_wiggle.per_shake = _tw("food/flakes_per_shake", 3, {min = 1, max = 20, desc = "Flakes dropped per shake."})
+	_wiggle.min_px = _t("food/wiggle_min_px", 30.0, {min = 2.0, max = 80.0, unit = "px", desc = "How far one side-to-side stroke must travel to count as a shake."})
+	_wiggle.per_shake = _tw("food/flakes_per_shake", 2, {min = 1, max = 20, desc = "Flakes dropped per shake."})
+	_wiggle.warm_up = _tw("food/warm_up_shakes", 3, {min = 0, max = 20, desc = "Shakes after picking the box up before any flakes come out."})
 	_wiggle.reset()
 	_last_x = global_position.x
 	scale = Vector2.ONE * _t("food/lift_scale", 1.15, {min = 1.0, max = 2.0, desc = "How much bigger the box looks while held."})

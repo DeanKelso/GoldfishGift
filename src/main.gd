@@ -8,6 +8,8 @@ const COMPLIMENTS_PATH := "res://design/compliments.json"
 var state: GameState
 var needs_cfg: NeedsConfig  # rebuilt when tiers or F3 economy numbers change
 var care_data: Dictionary  # design/economy/care.json, same refresh
+var junk_cfg: Dictionary  # Junk rules config (junk.json + care.json + tank tier), same refresh
+var _rng := RandomNumberGenerator.new()
 var _autosave_left := 0.0
 var _reaction := ""  # Gilligin's word-game reaction, played when the book closes
 var _special := false
@@ -15,6 +17,7 @@ var _special := false
 
 func _ready() -> void:
 	state = GameState.from_dict(SaveStore.read(save_path))
+	_rng.randomize()
 	_reload_economy()
 	Needs.catch_up(state, int(Time.get_unix_time_from_system()), needs_cfg)  # offline time (idle coins later)
 	Tune.changed.connect(func(id: String) -> void:
@@ -26,6 +29,7 @@ func _ready() -> void:
 	show_state()
 	%FoodBox.shaken.connect($Tank.drop_flakes)
 	$Tank.ate.connect(_on_ate)
+	$Tank.junk_tapped.connect(_on_junk_tapped)
 	$Tank.rotted.connect(func(n: int) -> void:
 		Needs.add_leftover_junk(state, n, _care("junk_per_leftover_flake", 0.25)))
 	%GamesBook.setup(state, WordLists.load_from("res://design/words"))
@@ -42,6 +46,9 @@ func _ready() -> void:
 	Tune.command("Needs/Clean to 0", func() -> void: _set_needs(state.hunger, 0.0), KEY_NONE, "Makes the tank fully dirty.")
 	Tune.command("Needs/Everything to 0 (sad)", func() -> void: _set_needs(0.0, 0.0), KEY_NONE, "Hunger and clean to 0, so happiness is 0.")
 	Tune.command("Needs/Faint now", _faint_now, KEY_NONE, "Gilligin faints right away (to test revive).")
+	Tune.command("Junk/Spawn 5 junk", func() -> void: _add_junk(5.0), KEY_NONE, "Drops 5 random junk into the tank.")
+	Tune.command("Junk/Spawn a present", _spawn_present, KEY_NONE, "Puts a present in the tank (forgets the Christmas hat so it can be found again).")
+	Tune.command("Junk/Clear all junk", func() -> void: state.junk.clear(), KEY_NONE, "Removes all junk without paying.")
 	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
 
@@ -56,6 +63,9 @@ func show_state() -> void:
 
 func _process(dt: float) -> void:
 	Needs.advance(state, dt, needs_cfg)
+	if state.junk_due >= 1.0:
+		Junk.spawn(state, _rng, junk_cfg)
+	$Tank.junk = state.junk
 	$Tank.hungry = not state.fainted and state.hunger < _care("full_at", 97.0)
 	_autosave_left -= dt
 	if _autosave_left <= 0.0:
@@ -87,6 +97,7 @@ func _wipe() -> void:
 func _reload_economy() -> void:
 	needs_cfg = EconomyData.needs_config(state)
 	care_data = EconomyData.read("care.json")
+	junk_cfg = EconomyData.junk_config(state)
 
 
 func _care(key: String, fallback: float) -> float:
@@ -105,6 +116,8 @@ func _skip(secs: float) -> void:
 
 
 func _set_needs(hunger: float, clean: float) -> void:
+	if clean < state.clean:  # dirtier: the junk that dirt would have made shows up too
+		state.junk_due += (state.clean - clean) / 100.0 * needs_cfg.junk_per_dirt
 	state.hunger = hunger
 	state.clean = clean
 	show_state()
@@ -119,9 +132,33 @@ func _refill() -> void:
 	Needs.feed(state, 100.0)
 	state.clean = 100.0
 	state.junk_due = 0.0
+	state.junk.clear()
 	state.starving_secs = 0.0
 	state.fainted = false
 	show_state()
+
+
+func _add_junk(n: float) -> void:
+	state.junk_due += n
+	Junk.spawn(state, _rng, junk_cfg)
+
+
+func _spawn_present() -> void:
+	state.unlocks.erase("xmas_hat")
+	state.junk.append({kind = "present", x = _rng.randf(), y = _rng.randf()})
+
+
+## She tapped junk: clean it, coins fly up from where it was, and a present is a big moment.
+func _on_junk_tapped(i: int) -> void:
+	var from: Vector2 = $Tank.global_position + $Tank.junk_pos(state.junk[i]) - global_position
+	var r := Junk.clean(state, i, junk_cfg)
+	if r.coins > 0:
+		_fly_coins(int(r.coins), from)
+	if r.unlock != "":
+		$Tank.fish.react("spin")
+		%Confetti.burst()
+	show_state()
+	save_game()
 
 
 func _reset_word() -> void:
@@ -148,14 +185,14 @@ func _on_book_closed() -> void:
 	_special = false
 
 
-func _fly_coins(amount: int) -> void:
+func _fly_coins(amount: int, from := Vector2(-1, -1)) -> void:
 	var secs := Tune.whole("fx/coin_fly_ms", 700, {min = 0, max = 3000, unit = "ms", desc = "How long the +coins text takes to reach the counter."}) / 1000.0
 	var fly := Label.new()
 	fly.text = "+%d" % amount
 	fly.theme_type_variation = &"CoinFly"
 	fly.z_index = 10
 	add_child(fly)
-	fly.position = size * Vector2(0.45, 0.4)
+	fly.position = from if from.x >= 0.0 else size * Vector2(0.45, 0.4)
 	var target: Vector2 = %Coins.global_position - global_position
 	var tw := create_tween()
 	tw.tween_property(fly, "position", target, secs).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)

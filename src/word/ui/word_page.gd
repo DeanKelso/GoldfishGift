@@ -149,7 +149,10 @@ func _fit_tiles() -> void:
 	var area: Vector2 = get_parent_area_size() - get_theme_stylebox("panel").get_minimum_size()
 	var shown := 0
 	for c: Control in %VBox.get_children():
-		if c.visible and c != %BoardArea:
+		if c == %After:
+			area.y -= _after_room()
+			shown += 1
+		elif c.visible and c != %BoardArea:
 			area.y -= c.get_combined_minimum_size().y
 			shown += 1
 	area.y -= %VBox.get_theme_constant("separation") * shown
@@ -158,6 +161,15 @@ func _fit_tiles() -> void:
 	for row in _tiles:
 		for t: WordTile in row:
 			t.fit(side)
+
+
+## Room kept for the countdown + compliment even while they're hidden, so the board
+## doesn't shrink when you win: the countdown plus two compliment lines (or more if the
+## real one is taller).
+func _after_room() -> float:
+	var countdown: Control = %After.get_child(0)
+	var lines: float = countdown.get_combined_minimum_size().y + %After.get_theme_constant("separation") 			+ 2.0 * %Compliment.get_line_height()
+	return maxf(lines, %After.get_combined_minimum_size().y) if %After.visible else lines
 
 
 func _refresh_all() -> void:

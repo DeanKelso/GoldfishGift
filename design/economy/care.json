@@ -1,6 +1,6 @@
 {
   "feed_pay_full": 30,
-  "food_per_flake": 4,
+  "food_per_flake": 1.0,
   "junk_per_leftover_flake": 0.25,
   "full_at": 97,
   "junk_per_dirt": 8,

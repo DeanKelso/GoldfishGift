@@ -6,6 +6,8 @@ extends RefCounted
 
 var min_px: float
 var per_shake: int
+var warm_up := 0  # shakes after picking it up that only loosen the flakes
+var _shakes := 0
 var _last_x := NAN
 var _real_dir := 0  # direction of the last real stroke (-1, 1, 0 = none yet)
 var _dir := 0  # direction of the stroke in progress
@@ -38,7 +40,10 @@ func feed(x: float, over_water: bool) -> int:
 	_counted = true
 	var shake := _real_dir == -s
 	_real_dir = s
-	return per_shake if shake and over_water else 0
+	if not shake:
+		return 0
+	_shakes += 1
+	return per_shake if over_water and _shakes > warm_up else 0
 
 
 ## Call when the box is picked up, so an old stroke can't count.
@@ -48,3 +53,4 @@ func reset() -> void:
 	_dir = 0
 	_len = 0.0
 	_counted = false
+	_shakes = 0

@@ -61,3 +61,14 @@ func test_refits_when_the_page_area_shrinks() -> void:
 	await wait_frames(4)
 	assert_lte(page.position.y + page.size.y, 320.5, "shrinks with the book")
 	assert_gte(page.position.y, -0.5)
+
+
+## Dean 2026-12-05: "when you win why does it make the wordle thing so small" — the board
+## must keep its size when the round ends and the countdown + compliment appear.
+func test_board_keeps_its_size_when_the_round_ends() -> void:
+	var playing: WordPage = _page_in(Vector2i(300, 420), "crane", false)[1]
+	var done: WordPage = _page_in(Vector2i(300, 420), "crane", true)[1]
+	await wait_frames(4)
+	var before: Vector2 = playing._tiles[0][0].custom_minimum_size
+	var after: Vector2 = done._tiles[0][0].custom_minimum_size
+	assert_almost_eq(after.x, before.x, 0.5, "tile size after winning")

@@ -43,3 +43,18 @@ func test_reset_forgets_the_last_stroke() -> void:
 	_move(w, [0.0, 20.0])
 	w.reset()
 	assert_eq(_move(w, [100.0, 90.0, 80.0]), 0, "first stroke after a reset is not a turn")
+
+
+func test_warm_up_shakes_drop_nothing() -> void:
+	var w := _w(15.0, 2)
+	w.warm_up = 2
+	# 4 turns: the first 2 only loosen the flakes
+	assert_eq(_move(w, [0.0, 20.0, 0.0, 20.0, 0.0, 20.0]), 4, "turns 3 and 4 drop 2 each")
+
+
+func test_reset_restarts_the_warm_up() -> void:
+	var w := _w(15.0, 2)
+	w.warm_up = 1
+	_move(w, [0.0, 20.0, 0.0, 20.0])
+	w.reset()
+	assert_eq(_move(w, [0.0, 20.0, 0.0]), 0, "first turn after picking it up again is warm-up")
