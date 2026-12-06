@@ -55,3 +55,8 @@ static func _run_down(start: float, rate: float, secs: float) -> Dictionary:
 
 static func _weights(cfg: NeedsConfig) -> float:
 	return maxf(0.0001, cfg.weight_hunger + cfg.weight_clean)
+
+
+## Uneaten flakes that rotted on the sand become junk to clean.
+static func add_leftover_junk(g: GameState, flakes: int, junk_per_flake: float) -> void:
+	g.junk_due += maxf(0.0, flakes * junk_per_flake)

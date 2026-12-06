@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/care/food_box.gd" id="1"]
+
+[node name="FoodBox" type="Control"]
+custom_minimum_size = Vector2(24, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 26.0
+offset_bottom = 34.0
+script = ExtResource("1")

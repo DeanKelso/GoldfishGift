@@ -103,3 +103,10 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Built:** hunger/dirt fall in straight lines, worked out exactly for any time jump (a frame or a night offline); happiness = 0.6 full + 0.4 clean; faint after 24 h at zero; junk due grows with dirt; catch-up on launch. Numbers read live from `design/economy` (F3 changes apply).
 - **Claude's call — review:** debug time skip is **F4** (T would fire while typing in the Wordle); "Feed + clean" debug command; offline happiness-seconds are worked out but not paid yet (idle coins piece); mood label shows "fainted".
 - **Reversed?** no
+
+## 2026-12-05 — Food box + debug resets + devlog screenshots
+- **Built:** food box on the shelf (real node in `main.tscn`, sub-scene `src/care/food_box.tscn`): press, drag, wiggle; each real side-to-side turn drops a pinch; flakes sink, Gilligin chases and eats until `full_at`, leftovers rot into junk. F3 → Needs: hunger/clean/everything to 0, faint now, feed + clean, skip 1 h (F4).
+- **Dean:** Claude takes devlog screenshots itself (`tools/devshot.sh`, saved to `docs/media/screenshots/`); added to the studio rules.
+- **Claude's call — review:** box tips to 135° while held; a stroke must travel 14 px to count; 3 flakes per shake; 4 hunger per flake (~25 flakes to fill); flakes sink 18 px/s and rot after 25 s; leftover flake = 0.25 junk; he swims 1.6× faster when chasing food and eats with mouth or middle (mouth-only made him circle); flakes can be dropped from up to 90 px above the water; feeding pays no coins yet (care tips piece). Box sits right of the books, partly under the meters panel — move it in the editor.
+- **Bug fixed:** screenshot runs used the real save (a scenario could change coins/hunger); they now use a throwaway `user://snap_save.json`.
+- **Reversed?** no

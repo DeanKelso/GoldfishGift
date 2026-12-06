@@ -22,6 +22,7 @@ var _wander_left := 0.0
 var _t := 0.0
 var _react := ""     # "hop" | "sad" | "spin" | "" (none)
 var _react_t := 0.0
+var _chase_t := 0.0  # > 0 while chasing food
 
 
 ## Where Gilligin may swim, in the tank's local coordinates. Safe to call again on resize.
@@ -39,6 +40,21 @@ func call_to(p: Vector2) -> void:
 	target = p.clamp(water.position, water.end)
 	_wander_left = Tune.number("fish/linger_after_call", 4.0, {unit = "s", min = 0.0,
 		desc = "How long Gilligin hangs around where you tapped before wandering again."})
+
+
+## Swim straight at a point (food). Call every frame while chasing; he wanders again soon after.
+func chase(p: Vector2) -> void:
+	target = p.clamp(water.position, water.end)
+	_wander_left = 0.6
+	_chase_t = 0.3
+
+
+## Where his mouth is, in tank coordinates (front of the sprite).
+func mouth() -> Vector2:
+	if motion == null:
+		return Vector2.ZERO
+	var s: float = Tune.number("fish/pixel_scale", 3.0, {min = 1.0, max = 8.0, desc = "Size of one sprite pixel on screen."})
+	return motion.pos + Vector2(motion.facing * SPRITE[0].length() * s * 0.45, 0.0)
 
 
 ## Word game result: "hop" (win), "sad" (lose), "spin" (special word).
@@ -78,6 +94,11 @@ func _process(dt: float) -> void:
 		drag = Tune.number("fish/drag", 2.5, {min = 0.0, desc = "How fast he glides to a stop when he arrives."}),
 		arrive_radius = Tune.number("fish/arrive_radius", 6.0, {unit = "px", min = 1.0, desc = "How close counts as 'arrived'."}),
 	}
+	_chase_t -= dt
+	if _chase_t > 0.0:
+		var boost := Tune.number("food/chase_speed_mult", 1.6, {min = 1.0, max = 4.0, desc = "How much faster Gilligin swims when chasing food."})
+		p.max_speed *= boost
+		p.accel *= boost
 	_wander_left -= dt
 	if _wander_left <= 0.0:
 		target = Vector2(randf_range(water.position.x, water.end.x), randf_range(water.position.y, water.end.y))

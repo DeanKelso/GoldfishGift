@@ -2,27 +2,32 @@
 ## This script only loads/saves and fills in the labels and meters.
 extends Control
 
-const SAVE_PATH := "user://save.json"
+var save_path := "user://save.json"  # snap runs swap in a throwaway save before _ready
 const COMPLIMENTS_PATH := "res://design/compliments.json"
 
 var state: GameState
 var needs_cfg: NeedsConfig  # rebuilt when tiers or F3 economy numbers change
+var care_data: Dictionary  # design/economy/care.json, same refresh
 var _autosave_left := 0.0
 var _reaction := ""  # Gilligin's word-game reaction, played when the book closes
 var _special := false
 
 
 func _ready() -> void:
-	state = GameState.from_dict(SaveStore.read(SAVE_PATH))
-	needs_cfg = EconomyData.needs_config(state)
+	state = GameState.from_dict(SaveStore.read(save_path))
+	_reload_economy()
 	Needs.catch_up(state, int(Time.get_unix_time_from_system()), needs_cfg)  # offline time (idle coins later)
 	Tune.changed.connect(func(id: String) -> void:
 		if id.begins_with(EconomyData.TUNE_PREFIX):
-			needs_cfg = EconomyData.needs_config(state))
+			_reload_economy())
 	for b: Button in [%Photo, %Menu, %ReadyBadge, %Shop, %Play, %Coupons]:
 		b.pressed.connect(_on_nav.bind(b.name))
 	Compliments.shared = Compliments.load_from(COMPLIMENTS_PATH, state)
 	show_state()
+	%FoodBox.shaken.connect($Tank.drop_flakes)
+	$Tank.ate.connect(_on_ate)
+	$Tank.rotted.connect(func(n: int) -> void:
+		Needs.add_leftover_junk(state, n, _care("junk_per_leftover_flake", 0.25)))
 	%GamesBook.setup(state, WordLists.load_from("res://design/words"))
 	%GamesBook.coins_changed.connect(func() -> void:
 		show_state()
@@ -31,8 +36,12 @@ func _ready() -> void:
 	%GamesBook.closed.connect(_on_book_closed)
 	Tune.command("Save/Save now", save_game, KEY_NONE, "Writes the save file immediately.")
 	Tune.command("Save/Wipe save", _wipe, KEY_NONE, "Deletes the save and starts fresh (testing only).")
-	Tune.command("Debug/Skip 1 hour", func() -> void: _skip(3600.0), KEY_F4, "Runs hunger + dirt forward one hour.")
-	Tune.command("Debug/Feed + clean", _refill, KEY_NONE, "Fills hunger, cleans the tank, wakes him if fainted.")
+	Tune.command("Needs/Skip 1 hour", func() -> void: _skip(3600.0), KEY_F4, "Runs hunger + dirt forward one hour.")
+	Tune.command("Needs/Feed + clean (all full)", _refill, KEY_NONE, "Fills hunger, cleans the tank, wakes him if fainted.")
+	Tune.command("Needs/Hunger to 0", func() -> void: _set_needs(0.0, state.clean), KEY_NONE, "Empties hunger (starving clock starts).")
+	Tune.command("Needs/Clean to 0", func() -> void: _set_needs(state.hunger, 0.0), KEY_NONE, "Makes the tank fully dirty.")
+	Tune.command("Needs/Everything to 0 (sad)", func() -> void: _set_needs(0.0, 0.0), KEY_NONE, "Hunger and clean to 0, so happiness is 0.")
+	Tune.command("Needs/Faint now", _faint_now, KEY_NONE, "Gilligin faints right away (to test revive).")
 	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
 
@@ -47,6 +56,7 @@ func show_state() -> void:
 
 func _process(dt: float) -> void:
 	Needs.advance(state, dt, needs_cfg)
+	$Tank.hungry = not state.fainted and state.hunger < _care("full_at", 97.0)
 	_autosave_left -= dt
 	if _autosave_left <= 0.0:
 		_autosave_left = Tune.number("save/autosave_every", 10.0, {unit = "s", min = 1.0, desc = "How often the game autosaves."})
@@ -63,14 +73,29 @@ func save_game() -> void:
 	if state == null:
 		return
 	state.last_seen_unix = int(Time.get_unix_time_from_system())
-	SaveStore.write(SAVE_PATH, state.to_dict())
+	SaveStore.write(save_path, state.to_dict())
 
 
 func _wipe() -> void:
 	state = GameState.new()
-	needs_cfg = EconomyData.needs_config(state)
+	_reload_economy()
 	Compliments.shared = Compliments.load_from(COMPLIMENTS_PATH, state)
 	save_game()
+	show_state()
+
+
+func _reload_economy() -> void:
+	needs_cfg = EconomyData.needs_config(state)
+	care_data = EconomyData.read("care.json")
+
+
+func _care(key: String, fallback: float) -> float:
+	return float(care_data.get(key, fallback))
+
+
+## Gilligin ate flakes from the tank: fill him up (coins for feeding come with the care tips piece).
+func _on_ate(flakes: int) -> void:
+	Needs.feed(state, flakes * _care("food_per_flake", 4.0))
 	show_state()
 
 
@@ -79,10 +104,22 @@ func _skip(secs: float) -> void:
 	show_state()
 
 
+func _set_needs(hunger: float, clean: float) -> void:
+	state.hunger = hunger
+	state.clean = clean
+	show_state()
+
+
+func _faint_now() -> void:
+	state.fainted = true
+	_set_needs(0.0, state.clean)
+
+
 func _refill() -> void:
 	Needs.feed(state, 100.0)
 	state.clean = 100.0
 	state.junk_due = 0.0
+	state.starving_secs = 0.0
 	state.fainted = false
 	show_state()
 

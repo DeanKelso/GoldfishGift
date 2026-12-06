@@ -12,6 +12,7 @@ extends SceneTree
 
 const OUT_DIR := "res://.godot/snap"
 const TIMEOUT := 60.0
+const SNAP_SAVE := "user://snap_save.json"
 
 var main: Node
 var _name := ""
@@ -26,6 +27,10 @@ func _initialize() -> void:
 		return
 	DirAccess.make_dir_recursive_absolute(OUT_DIR)
 	main = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	# Never touch the real save: every run starts from a fresh throwaway one.
+	for p: String in [SNAP_SAVE, SNAP_SAVE + ".bak"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	main.set("save_path", SNAP_SAVE)
 	root.add_child(main)
 	create_timer(TIMEOUT).timeout.connect(func() -> void:
 		print("SNAP-ERROR scenario '%s' still running after %d s; stopped" % [_name, TIMEOUT])

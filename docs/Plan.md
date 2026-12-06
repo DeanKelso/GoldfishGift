@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — food box + sprinkle feel (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean tunes the sprinkle feel · next: junk in the tank (Claude) · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -95,7 +95,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, fainting, junk due, offline catch-up (`src/care/needs.gd`, live from `design/economy`; F4 skips 1 h, F3 → Debug → Feed + clean)
 - [ ] (Dean) F5, press F4 a few times: meters fall, mood goes okay → sad; Feed + clean resets
 - [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk
-- [ ] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin eats until full; leftovers → junk (knobs: sensitivity, flakes/shake, sink speed)
+- [x] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin chases + eats until full; leftovers rot → junk (`src/care/`, knobs under `food/` on F3, `care.json` food_per_flake / full_at / junk_per_leftover_flake)
 - [ ] (Dean) Tune sprinkle feel on F3
 - [ ] (Claude) Junk: grime + rare silly items (+ rare unlock junk, e.g. present), spawn tied to dirt, tap to clean, pays once
 - [ ] (Claude) Idle coins + offline earnings (cap ~12 h) + "while you were away: +N"
