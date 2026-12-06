@@ -71,3 +71,11 @@ Mockup: `docs/mockups/word-book-mockup.html` — https://claude.ai/artifact/EYez
 - **Tiles:** paper page, but more contrast: green #4fa832, yellow #f2b705, grey #8a7764, white letters with a drop shadow.
 - **Header (Dean, 2026-12-05):** "?" left, title renamed **Wordle**, centred and a bit lower, Hint button top right; stats button dropped from the header.
 - **UI must be editable scenes** Dean can drag and rename (see studio UI-UX rule).
+
+### Book rework refs (Dean, 2026-12-05)
+Files in `docs/Ref/`: `book-quests-spread.gif`, `book-empty-spread-metal.gif`, `book-tasks-calendar.png`,
+`book-empty-spread-tabs.gif` (+ older `Book.png`, `Book.gif`, `book2.gif`, `book3.gif`).
+**Style references only — not shipped.** We draw our own pixel book in this style: open 2-page spread,
+parchment pages with corner ornaments, brown cover with stitched spine, coloured ribbon tabs on the right
+edge, tabs on top, red bookmark at the bottom, title plaques, list rows with a selected arrow.
+Structure: [book-and-room-structure.md](mockups/book-and-room-structure.md).
