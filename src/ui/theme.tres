@@ -20,9 +20,9 @@ shadow_size = 1
 shadow_offset = Vector2(0, 5)
 
 [sub_resource type="StyleBoxFlat" id="book_page"]
-content_margin_left = 16.0
+content_margin_left = 14.0
 content_margin_top = 14.0
-content_margin_right = 12.0
+content_margin_right = 14.0
 content_margin_bottom = 12.0
 bg_color = Color(0.945, 0.89, 0.769, 1)
 border_width_left = 2

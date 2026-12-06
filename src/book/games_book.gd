@@ -1,7 +1,7 @@
 ## The games book that PLAY opens. Layout lives in games_book.tscn (drag things in the editor):
 ## BookRig is the ONLY node that moves (place it where the book should rest; it slides up for the
-## keyboard). Inside it, Spread is the whole open 2-page book (left page hangs off screen) and
-## every page part is anchored to it; page content lives in RightPage.
+## keyboard). Inside it, Spread is the book folded open on one page (the other folded behind it)
+## and every part is anchored to it; page content lives in RightPage.
 ## The pages are their own scenes. This script only opens/closes and turns pages.
 ## Keys: Esc = back to the games list, or close the book from there. Click off the book = close.
 class_name GamesBook

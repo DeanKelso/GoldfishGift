@@ -1,7 +1,7 @@
 extends GutTest
 ## Book layout (Dean 2026-12-05: "stuff moving off the book or not being in the right place").
-## One BookRig owns the position; inside it the Spread is the whole open 2-page book with the
-## left page hanging off screen, and every page thing is anchored to the Spread / RightPage.
+## One BookRig owns the position; inside it the Spread is the book folded open on one page (the
+## other page folded behind it, Dean 2026-12-05), and every part is anchored to the Spread / RightPage.
 
 const SIZES := [Vector2(390, 844), Vector2(360, 640), Vector2(430, 932)]
 
@@ -48,16 +48,17 @@ func test_raising_the_book_moves_every_part_together() -> void:
 		assert_almost_eq(now.position.y, before[p].position.y, 0.5, p + " y")
 
 
-func test_right_page_is_on_screen_and_left_page_hangs_off() -> void:
-	for s: Vector2 in SIZES:
-		var b := _book(s)
+func test_one_page_folded_open_and_the_book_centred_on_screen() -> void:
+	for sz: Vector2 in SIZES:
+		var b := _book(sz)
 		await wait_process_frames(2)
+		assert_null(b.get_node_or_null("BookRig/Spread/LeftPage"), "no page off screen")
+		var spread: Rect2 = b.get_node("BookRig/Spread").get_global_rect()
 		var page: Rect2 = b.get_node("BookRig/Spread/RightPage").get_global_rect()
-		var left: Rect2 = b.get_node("BookRig/Spread/LeftPage").get_global_rect()
-		assert_gte(page.position.x, 0.0, "right page starts on screen at %s" % s)
-		assert_lte(page.end.x, s.x, "right page ends on screen at %s" % s)
-		assert_lte(left.end.x, page.position.x + 0.5, "left page sits left of the right page at %s" % s)
-		assert_lt(left.position.x, 0.0, "left page hangs off screen at %s" % s)
+		assert_gte(spread.position.x, 0.0, "book starts on screen at %s" % sz)
+		assert_lte(spread.end.x, sz.x, "book ends on screen at %s" % sz)
+		assert_gt(page.size.x, spread.size.x * 0.85, "the page fills the book at %s" % sz)
+		assert_lt(absf(spread.get_center().x - sz.x / 2.0), 16.0, "book centred at %s" % sz)
 
 
 func test_pages_fill_the_right_page() -> void:
@@ -81,4 +82,5 @@ func test_ribbons_sit_on_the_right_edge_and_tabs_on_top_at_every_size() -> void:
 		assert_lt(absf(ribbons.position.x - spread.end.x), 30.0, "ribbons hug the right edge at %s" % s)
 		assert_lte(ribbons.end.x, s.x + 0.5, "ribbons stay on screen at %s" % s)
 		assert_lt(absf(tabs.end.y - spread.position.y), 12.0, "tabs sit on the top edge at %s" % s)
-		assert_gte(tabs.position.x, spread.position.x + spread.size.x * 0.5 - 0.5, "tabs over the right page at %s" % s)
+		assert_gte(tabs.position.x, spread.position.x, "tabs start over the book at %s" % s)
+		assert_lte(tabs.end.x, spread.end.x, "tabs end over the book at %s" % s)
