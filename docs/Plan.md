@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** Dean playtests SHOP + COUPONS (S / C, F3 → Shop/+1000 coins) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** Dean playtests the Ball + SHOP + COUPONS (S / C, F3 → Shop/+1000 coins) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -111,7 +111,6 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Claude) Max junk per tank tier (`tanks.json` max_junk)
 - [x] (Claude) **Gold poop** (replaces feed tips): after eating he poops gold nuggets that sink; tap = coins. Grime pays 0; rare items + gold poop pay. Count rare finds for the collection list
 - [ ] (Dean) Playtest gold poop: feed him (or F3 → Gold → Poop a full meal now), tap nuggets; tune care.json feed_pay_full / poop_delay_secs / nugget_value + `junk/gold_*`
-- [ ] (Claude) Ball tips daily-capped (with the ball)
 - [ ] **Book rework** — structure: [book-and-room-structure.md](mockups/book-and-room-structure.md)
   - [x] (Claude) Structure plan: BookRig (only thing that moves) → Spread (2 pages, left hangs off screen) → RightPage holds all content
   - [x] (Dean) Book art: code-drawn for now (`src/book/book_art.gd`, refs are style only)
@@ -152,7 +151,18 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] (Claude) Coupon buy → note for the M4 Discord ping (hook point only, no network yet)
   - Claude's calls — review: shop page footer dropped to fit iPhone SE height (hotkeys are in the nav/tab tooltips); tickets have a solid border, not dashed; My coupons date reads "Dec 6, 2026", old buys say "long ago"; book tabs are Shop / Games / Coupons ribbon bookmarks (Dean), open page pulled up; buy spin waits for the book to close; Back caret on shop pages goes to the games list
   - [ ] (Dean) Playtest: buy food/tank tiers, buy coupons, check the prices rise 25%, check the text reads on the phone
-- [ ] (Claude) Ball (unlocks at small bowl): flick in, floats, Gilligin bonks it
+- [~] **Ball** (unlocks at Small Bowl) — built 2026-12-06, waiting on Dean's playtest — Dean 2026-12-06 · Design-Doc §5 Physics ball
+  - Decided: ball is **always in the tank** once the Small Bowl is bought (drops in with a splash at the buy). **Gilligin chases it on his own** now and then and nose-bonks it; **swiping the ball flicks it** (tap elsewhere still calls him). Physics **between buoyant and full bounce**: floats up to the surface and bobs, but bonks/flicks knock it underwater, off the glass and sand (floatiness = a knob). Happiness gets a new **play** part (heart meter). Tips: care.json `ball_tip` 2 per bonk, `ball_daily_cap` 20/day, resets at the 4 AM day.
+  - [x] (Claude) **Play rules test-first** (`needs.gd` + needs.json): `play` 0..100 in the save, +`play_per_bonk` (8) per bonk, fades to 0 over `play_fade_hours` (8) incl. offline catch-up; happiness = hunger + clean + play weighted (`happy_weight_play` 0.3), play only counts once the ball is unlocked (bag tank isn't punished)
+  - [x] (Claude) **Ball tips test-first** (`src/care/ball_tips.gd`): bonk pays `ball_tip` × tank coin_mult until `ball_daily_cap` that day; new day (4 AM) resets; saved
+  - [x] (Claude) **Ball motion test-first** (`src/tank/ball_motion.gd`, plain class, sim step): buoyancy pulls up when under the surface, water drag, bounce off glass/sand/surface, surface bob; never leaves the water rect; `kick(v)` for bonks + flicks. Knobs `ball/*` on F3: buoyancy, drag, bounce, bob_px, bonk_force, flick_mult, radius
+  - [x] (Claude) **Gilligin chase**: when idle (not eating, no flakes, not fainted) he heads for the ball every `ball/chase_gap_secs` (6–14 s random) or right after a flick; touching it = bonk (kick away from his nose) → tip "+2" pops, play +8. Food always wins over the ball
+  - [x] (Claude) **Flick**: swipe that starts on the ball throws it with the swipe speed × `ball/flick_mult`
+  - [x] (Claude) Placeholder ball art (code-drawn, size/pivot match final; swappable via asset id)
+  - [x] (Claude) Heart meter: a third bar "Play" on the info card next to Hunger/Clean (hidden until unlocked; proper pixel meters come with the meters task)
+  - [x] (Claude) F3: "Ball/Unlock (small bowl)", "Ball/Kick it", "Ball/Reset today's tips"; snap scenario `ball` + devshots
+  - Claude's calls — review: ball's water line is 26 px below the tank top (`ball/surface_y`) because the tank clips its top edge; he bonks it from just under that line (`ball/bonk_reach` 24); a plain tap on the ball pokes it up; the ball drops in once the book closes after buying the Small Bowl; play starts full (100) so unlocking never drops his mood
+  - [ ] (Dean) Playtest + tune `ball/*` knobs and play numbers: F3 → Ball → Unlock (small bowl), swipe the ball, watch him bonk it
 - [ ] (Dean) Playtest M3a
 
 ## M3b — Cosmetics

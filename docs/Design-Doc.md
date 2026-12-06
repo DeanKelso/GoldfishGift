@@ -36,7 +36,7 @@ Optional grind: physics-ball play, word mini-game rounds.
 - **Food shop:** **6 tiers, matching the tanks**; top tier = "the best food." Better food → hunger lasts longer, feeding pays more, more happiness.
 - **Tank upgrades (do all three: coins + unlocks + space for cosmetics):** starting ladder, all in a data file —
   bag (feed + clean) ×1.0 → small bowl (**ball**) ×1.2 → big bowl (1 decor spot) ×1.4 → small tank (+2 decor spots) ×1.7 → big tank (2nd toy / skins) ×2.0 → cottagecore tank ×2.5. Bigger tank = dirt builds slower + idle pays more.
-- **Physics ball:** drag + flick it in; it floats and bobs; Gilligin swims over and nose-bonks it → happiness + tiny capped tips.
+- **Physics ball (Dean 2026-12-06):** always floating in the tank once the Small Bowl is bought. Gilligin chases and nose-bonks it on his own; she can swipe it to flick it. Floats up and bobs, but bonks/flicks knock it underwater and off the glass/sand (between buoyant and full bounce, tunable). Bonks raise a **play** meter (part of happiness, fades over hours) and pay tiny tips (2/bonk, 20/day cap).
 - **Death & revive (soft):** after ~24 h at zero hunger he **faints** (belly-up). Revive ≈ 20% of her coins; **no tiers lost**; Dean is pinged. **Bought coupons are never lost.**
 - **Cosmetics (in for Christmas, Dean 2026-12-05):** placeholder art, swappable IDs.
   - **Decorations:** **fixed spots per tank tier** (tap a spot → pick an item); bought with coins, **~150–600** each. Kinds: dragon ornament / castle · plants + rocks · book/reading-nook items (tiny sunken bookshelf, teacup) · lights + bubbles.

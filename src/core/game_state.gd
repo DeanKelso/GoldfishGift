@@ -9,6 +9,9 @@ var fish_name: String = "Gilligin"
 var skin: String = "gold"
 var hunger: float = 100.0  # fullness: 100 = just fed, 0 = starving
 var clean: float = 100.0  # 100 = spotless, 0 = fully dirty
+var play: float = 100.0  # ball play, 100 = just played; only fades once the ball is unlocked
+var ball_tip_day: String = ""  # puzzle day the ball tips below belong to
+var ball_tips_today: int = 0  # coins paid by ball bonks that day (capped)
 var junk_due: float = 0.0  # junk the dirt has earned that is not in the tank yet
 var junk: Array = []  # junk lying in the tank: {kind, x, y} with x/y 0..1 across the sand
 var coin_bubbles: Array = []  # away coins waiting to be popped: {value, x, y} (x/y 0..1 seeds)
@@ -31,7 +34,7 @@ var compliments_seen: Array = []  # lines shown this pass through design/complim
 
 func to_dict() -> Dictionary:
 	return {version = VERSION, coins = coins, fish_name = fish_name, skin = skin,
-		hunger = hunger, clean = clean, junk_due = junk_due, junk = junk.duplicate(true),
+		hunger = hunger, clean = clean, play = play, ball_tip_day = ball_tip_day, ball_tips_today = ball_tips_today, junk_due = junk_due, junk = junk.duplicate(true),
 		unlocks = unlocks.duplicate(), coin_bubbles = coin_bubbles.duplicate(true), coin_pile = coin_pile,
 		coin_pile_x = coin_pile_x, idle_bank = idle_bank, gold_due = gold_due, digest_secs = digest_secs,
 		found = found.duplicate(), starving_secs = starving_secs,
@@ -47,6 +50,9 @@ static func from_dict(d: Dictionary) -> GameState:
 	g.skin = str(d.get("skin", g.skin))
 	g.hunger = float(d.get("hunger", 100.0))
 	g.clean = float(d.get("clean", 100.0))
+	g.play = float(d.get("play", 100.0))
+	g.ball_tip_day = str(d.get("ball_tip_day", ""))
+	g.ball_tips_today = int(d.get("ball_tips_today", 0))
 	g.junk_due = float(d.get("junk_due", 0.0))
 	g.starving_secs = float(d.get("starving_secs", 0.0))
 	g.fainted = bool(d.get("fainted", false))

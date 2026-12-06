@@ -1,4 +1,4 @@
-## Hunger + dirt running down over real time, happiness from them, fainting and junk.
+## Hunger + dirt (+ play once the ball is unlocked) running down over real time, happiness from them, fainting and junk.
 ## Meters fall in straight lines, so any time jump (a frame or a night offline) is worked
 ## out exactly in one go.
 class_name Needs
@@ -18,12 +18,25 @@ static func advance(g: GameState, seconds: float, cfg: NeedsConfig) -> float:
 	g.junk_due += (g.clean - c.value) / 100.0 * cfg.junk_per_dirt
 	g.hunger = h.value
 	g.clean = c.value
-	return (cfg.weight_hunger * h.area + cfg.weight_clean * c.area) / _weights(cfg) / 100.0
+	var area: float = cfg.weight_hunger * h.area + cfg.weight_clean * c.area
+	if cfg.play_on:
+		var p := _run_down(g.play, 100.0 / cfg.play_fade_secs, seconds)
+		g.play = p.value
+		area += cfg.weight_play * p.area
+	return area / _weights(cfg) / 100.0
 
 
-## 0..1 from how full and how clean he is.
+## 0..1 from how full and how clean he is (and how played-with, once the ball is unlocked).
 static func happiness(g: GameState, cfg: NeedsConfig) -> float:
-	return (cfg.weight_hunger * g.hunger + cfg.weight_clean * g.clean) / _weights(cfg) / 100.0
+	var sum := cfg.weight_hunger * g.hunger + cfg.weight_clean * g.clean
+	if cfg.play_on:
+		sum += cfg.weight_play * g.play
+	return sum / _weights(cfg) / 100.0
+
+
+## A ball bonk: adds play (stops at full).
+static func play(g: GameState, amount: float) -> void:
+	g.play = clampf(g.play + maxf(0.0, amount), 0.0, 100.0)
 
 
 ## Adds food (meter points). Returns how much he actually ate (stops at full).
@@ -54,7 +67,7 @@ static func _run_down(start: float, rate: float, secs: float) -> Dictionary:
 
 
 static func _weights(cfg: NeedsConfig) -> float:
-	return maxf(0.0001, cfg.weight_hunger + cfg.weight_clean)
+	return maxf(0.0001, cfg.weight_hunger + cfg.weight_clean + (cfg.weight_play if cfg.play_on else 0.0))
 
 
 ## Uneaten flakes that rotted on the sand become junk to clean.

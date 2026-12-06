@@ -141,3 +141,63 @@ func test_new_needs_fields_survive_save_round_trip() -> void:
 	assert_true(back.fainted)
 	assert_eq(back.food_tier, 2)
 	assert_eq(back.tank_tier, 4)
+
+
+# --- play (ball) ---
+
+func _play_cfg(on := true) -> NeedsConfig:
+	var needs := {hunger_hours = 12.0, dirt_hours = 24.0, happy_weight_hunger = 0.6,
+		happy_weight_clean = 0.4, happy_weight_play = 0.3, play_fade_hours = 8.0, starve_faint_hours = 24.0}
+	return NeedsConfig.make(needs, {junk_per_dirt = 8.0}, {hunger_mult = 1.0}, {dirt_mult = 1.0}, on)
+
+
+func test_play_starts_full_so_unlocking_the_ball_never_drops_mood() -> void:
+	var g := GameState.new()
+	assert_eq(g.play, 100.0)
+	assert_almost_eq(Needs.happiness(g, _play_cfg()), 1.0, 0.001)
+
+
+func test_play_fades_over_play_fade_hours_once_unlocked() -> void:
+	var g := GameState.new()
+	Needs.advance(g, 4 * H, _play_cfg())
+	assert_almost_eq(g.play, 50.0, 0.01)
+	Needs.advance(g, 10 * H, _play_cfg())
+	assert_eq(g.play, 0.0)
+
+
+func test_play_waits_while_the_ball_is_locked() -> void:
+	var g := GameState.new()
+	Needs.advance(g, 4 * H, _play_cfg(false))
+	assert_eq(g.play, 100.0)
+
+
+func test_play_only_counts_toward_happiness_once_unlocked() -> void:
+	var g := GameState.new()
+	g.play = 0.0
+	assert_almost_eq(Needs.happiness(g, _play_cfg(false)), 1.0, 0.001, "bag tank isn't punished")
+	assert_almost_eq(Needs.happiness(g, _play_cfg(true)), 1.0 / 1.3, 0.001)
+
+
+func test_play_counts_in_happiness_seconds() -> void:
+	var g := GameState.new()
+	g.hunger = 100.0
+	g.clean = 100.0
+	g.play = 0.0
+	var hs := Needs.advance(g, 1.0, _play_cfg())
+	assert_almost_eq(hs, 1.0 / 1.3, 0.01)
+
+
+func test_bonk_adds_play_up_to_full() -> void:
+	var g := GameState.new()
+	g.play = 50.0
+	Needs.play(g, 8.0)
+	assert_eq(g.play, 58.0)
+	g.play = 97.0
+	Needs.play(g, 8.0)
+	assert_eq(g.play, 100.0)
+
+
+func test_play_saves() -> void:
+	var g := GameState.new()
+	g.play = 42.0
+	assert_eq(GameState.from_dict(g.to_dict()).play, 42.0)

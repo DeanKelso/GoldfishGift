@@ -11,6 +11,8 @@ var care_data: Dictionary  # design/economy/care.json, same refresh
 var idle_cfg: Dictionary  # Idle coin config (care.json + food/tank tier), same refresh
 var gold_cfg: Dictionary  # GoldPoop config (care.json + food tier), same refresh
 var junk_cfg: Dictionary  # Junk rules config (junk.json + care.json + tank tier), same refresh
+var ball_cfg: Dictionary  # BallTips config (care.json + needs.json + tank tier), same refresh
+var _drop_ball := false  # Small Bowl just bought: the ball drops in once the book closes
 var _rng := RandomNumberGenerator.new()
 var _word_lists: WordLists
 var _autosave_left := 0.0
@@ -41,6 +43,7 @@ func _ready() -> void:
 		Needs.add_leftover_junk(state, n, _care("junk_per_leftover_flake", 0.25)))
 	$Tank.fainted_fish_tapped.connect(func() -> void: %ReviveCard.open(Revive.cost(state, _revive_cfg())))
 	%ReviveCard.revive_pressed.connect(_revive)
+	$Tank.ball_bonked.connect(_on_ball_bonked)
 	%GamesBook.setup(state, _word_lists)
 	%GamesBook.coins_changed.connect(func() -> void:
 		show_state()
@@ -67,6 +70,9 @@ func _ready() -> void:
 	Tune.command("Junk/Clear all junk", func() -> void: state.junk.clear(), KEY_NONE, "Removes all junk without paying.")
 	Tune.command("Shop/+1000 coins", func() -> void: _give(1000), KEY_NONE, "Adds 1000 coins (testing the shop).")
 	Tune.command("Shop/Reset tiers + coupons", _reset_shop, KEY_NONE, "Food + tank back to tier 1 and forgets every coupon bought. Coins stay.")
+	Tune.command("Ball/Unlock (small bowl)", _unlock_ball, KEY_NONE, "Moves the tank up to the Small Bowl if needed and drops the ball in.")
+	Tune.command("Ball/Kick it", func() -> void: $Tank.ball.motion.kick(Vector2(randf_range(-500.0, 500.0), randf_range(-200.0, 600.0))), KEY_NONE, "Knocks the ball in a random direction.")
+	Tune.command("Ball/Reset today's tips", func() -> void: state.ball_tips_today = 0, KEY_NONE, "Ball bonks pay again today (cap starts over).")
 	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
 
@@ -74,6 +80,9 @@ func show_state() -> void:
 	%Coins.text = str(state.coins)
 	%Hunger.value = state.hunger
 	%Clean.value = state.clean
+	%PlayMeter.value = state.play
+	%PlayMeter.visible = $Tank.ball_on
+	%PlayLabel.visible = $Tank.ball_on
 	var h := Needs.happiness(state, needs_cfg) * 100.0
 	%Mood.text = "%s · %s" % [state.fish_name, "fainted" if state.fainted else ("happy" if h > 70 else ("okay" if h > 35 else "sad"))]
 	%ReadyBadge.visible = not state.word.is_done(WordTuning.today())
@@ -131,6 +140,8 @@ func _reload_economy() -> void:
 	junk_cfg = EconomyData.junk_config(state)
 	idle_cfg = EconomyData.idle_config(state)
 	gold_cfg = EconomyData.gold_config(state)
+	ball_cfg = EconomyData.ball_config(state)
+	$Tank.ball_on = EconomyData.ball_unlocked(state)
 
 
 func _care(key: String, fallback: float) -> float:
@@ -266,6 +277,9 @@ func _on_word_finished(r: Dictionary) -> void:
 
 
 func _on_book_closed() -> void:
+	if _drop_ball:
+		_drop_ball = false
+		$Tank.drop_ball()
 	if _reaction != "":
 		$Tank.fish.react(_reaction)
 		if _special:
@@ -309,7 +323,11 @@ func _on_nav(id: String) -> void:
 ## Bought something in the book: coins fly out of the counter to the card, confetti; Gilligin spins when the book closes.
 func _on_purchased(info: Dictionary) -> void:
 	if info.has("track"):
+		var had_ball: bool = $Tank.ball_on
 		_reload_economy()  # new food/tank multipliers apply at once (tank art waits for M5)
+		if $Tank.ball_on and not had_ball:
+			$Tank.ball_on = false  # hidden until the book closes, then it drops in
+			_drop_ball = true
 	else:
 		_coupon_bought(str(info.coupon), int(info.price))
 	_fly_coins_out(int(info.price), info.from - global_position)
@@ -337,6 +355,22 @@ func _fly_coins_out(amount: int, to: Vector2) -> void:
 	tw.tween_property(fly, "position", to - fly.get_combined_minimum_size() / 2.0, secs).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(fly, "modulate:a", 0.0, secs).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tw.tween_callback(fly.queue_free)
+
+
+## Gilligin bonked the ball: play goes up, a tiny tip until today's cap.
+func _on_ball_bonked(pos: Vector2) -> void:
+	var paid := BallTips.bonk(state, ball_cfg, WordTuning.today())
+	if paid > 0:
+		_fly_coins(paid, $Tank.global_position + pos - global_position)
+	show_state()
+
+
+func _unlock_ball() -> void:
+	state.tank_tier = maxi(state.tank_tier, 1)
+	_reload_economy()
+	$Tank.drop_ball()
+	save_game()
+	show_state()
 
 
 func _give(coins: int) -> void:

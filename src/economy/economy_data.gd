@@ -32,7 +32,21 @@ static func tiers(file: String) -> Array[Dictionary]:
 ## Needs numbers for the fish's current food and tank tier.
 static func needs_config(g: GameState) -> NeedsConfig:
 	return NeedsConfig.make(read("needs.json"), read("care.json"),
-		_tier(tiers("food.json"), g.food_tier), _tier(tiers("tanks.json"), g.tank_tier))
+		_tier(tiers("food.json"), g.food_tier), _tier(tiers("tanks.json"), g.tank_tier), ball_unlocked(g))
+
+
+## True once she owns a tank tier that unlocks the ball (tanks.json "unlocks": "ball").
+static func ball_unlocked(g: GameState) -> bool:
+	return Unlocks.has_tank_unlock(tiers("tanks.json"), g.tank_tier, "ball")
+
+
+## Ball tip config (see BallTips): tip per bonk scaled by the tank's coin_mult, daily cap, play per bonk.
+static func ball_config(g: GameState) -> Dictionary:
+	var care := read("care.json")
+	var tank := _tier(tiers("tanks.json"), g.tank_tier)
+	return {tip = float(care.get("ball_tip", 2)) * float(tank.get("coin_mult", 1.0)),
+		daily_cap = int(care.get("ball_daily_cap", 20)),
+		play_per_bonk = float(read("needs.json").get("play_per_bonk", 8.0))}
 
 
 ## Junk rules config (see Junk): kinds from junk.json, max junk from the tank tier, pay scaled by the tank's coin_mult,

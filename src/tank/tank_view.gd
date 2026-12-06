@@ -16,6 +16,8 @@ signal bubble_popped(index: int)
 signal pile_tapped
 ## She tapped Gilligin while he's fainted (main opens the revive card).
 signal fainted_fish_tapped
+## Gilligin nose-bonked the ball at [param pos] (tank-local); main pays the tip + play.
+signal ball_bonked(pos: Vector2)
 
 const FLAKE := Color("#e05a3a")
 const COIN := Color("#f4c542")
@@ -33,6 +35,15 @@ var coin_bubbles: Array = []  # main points this at GameState.coin_bubbles ({val
 var coin_pile := 0  # coins in the bonus pile on the sand (0 = none)
 var coin_pile_x := 0.5
 var junk: Array = []  # main points this at GameState.junk ({kind, x, y}, 0..1 across the sand)
+var ball: Ball
+var ball_on := false:  # set by main once the Small Bowl is owned
+	set(v):
+		ball_on = v
+		if ball:
+			ball.visible = v
+var _ball_wait := 8.0  # seconds until he goes for the ball on his own
+var _ball_chase := 0.0  # > 0 while he's swimming at the ball
+var _flick: Array = []  # recent [pos, time] while she drags the ball
 var _bubbles: Array = []
 var _t := 0.0
 
@@ -42,6 +53,10 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		set_process(false)
 		return
+	ball = Ball.new()
+	ball.visible = ball_on
+	add_child(ball)  # before the fish, so he swims in front of it
+	ball.motion.pos = Vector2(size.x * 0.6, 0.0)
 	fish = Fish.new()
 	add_child(fish)
 	_on_resized()
@@ -69,6 +84,21 @@ func drop_flakes(mouth_global: Vector2, n: int) -> void:
 		flakes.add(Vector2(p.x + randf_range(-spread, spread), maxf(p.y, 2.0) + randf_range(0.0, spread * 0.5)))
 
 
+## Where the ball can go: from its water line to the sand, glass to glass. The tank clips at its top
+## edge, so the water line sits a little lower than that to keep the floating ball fully visible.
+func ball_rect() -> Rect2:
+	var top := _tune("ball/surface_y", 26.0, {min = 0.0, max = 120.0, unit = "px", desc = "Where the ball's water line is, down from the top of the tank. The ball floats mostly above it."})
+	return Rect2(Vector2(10, top), Vector2(size.x - 20, size.y * 0.9 - top))
+
+
+## The ball just arrived (Small Bowl bought): it drops in from above with a splash.
+func drop_ball() -> void:
+	ball_on = true
+	ball.motion.pos = Vector2(size.x * 0.5, -30.0)
+	ball.motion.vel = Vector2(randf_range(-40.0, 40.0), 200.0)
+	_ball_wait = 2.0
+
+
 func _on_resized() -> void:
 	if fish:
 		fish.set_water(water_rect())
@@ -76,6 +106,9 @@ func _on_resized() -> void:
 
 
 func _gui_input(e: InputEvent) -> void:
+	if _flick_input(e):
+		accept_event()
+		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		var p := (e as InputEventMouseButton).position
 		var hit := junk_at(p)
@@ -184,8 +217,85 @@ func _process(dt: float) -> void:
 		_bubbles[i] += Vector2(sin(_t * 3.0 + i) * 6.0 * dt, -30.0 * dt)
 	_bubbles = _bubbles.filter(func(b: Vector2) -> bool: return b.y > 0)
 	_feed_step(dt)
+	_ball_step(dt)
 	_sink_gold(dt)
 	queue_redraw()
+
+
+## Ball physics + Gilligin's own chase: every ball/chase_gap secs (or right after a flick) he swims at it
+## and nose-bonks it. Food always wins: no ball while he's hungry and flakes are in the water.
+func _ball_step(dt: float) -> void:
+	if not ball_on:
+		return
+	var line := ball_rect().position.y
+	var splash_was_above: bool = ball.motion.pos.y < line
+	ball.step(dt, ball_rect())
+	if splash_was_above and ball.motion.pos.y >= line and ball.motion.vel.y > 150.0:
+		pop_at(ball.motion.pos)
+	if fainted or (hungry and flakes.count() > 0):
+		return
+	if _ball_chase > 0.0:
+		_ball_chase -= dt
+		fish.chase(ball.motion.pos)
+		var reach: float = ball.radius() + _tune("ball/bonk_reach", 24.0, {min = 0.0, max = 80.0, unit = "px", desc = "How close Gilligin's nose must get to the ball to bonk it (he can reach up from just under the water line)."})
+		if fish.mouth().distance_to(ball.motion.pos) <= reach or fish.motion.pos.distance_to(ball.motion.pos) <= reach:
+			_bonk()
+		elif _ball_chase <= 0.0:
+			_next_chase()
+		return
+	_ball_wait -= dt
+	if _ball_wait <= 0.0:
+		_ball_chase = _tune("ball/give_up_secs", 6.0, {min = 0.5, max = 30.0, unit = "s", desc = "How long he chases the ball before giving up."})
+
+
+func _bonk() -> void:
+	var away: Vector2 = (ball.motion.pos - fish.motion.pos).normalized()
+	away = (away + Vector2(fish.motion.facing * _tune("ball/bonk_side", 0.6, {min = 0.0, max = 2.0, desc = "How much a bonk pushes the ball sideways (the way he faces) as well as away."}), 0.0)).normalized()
+	ball.motion.kick(away * _tune("ball/bonk_force", 380.0, {min = 0.0, max = 2000.0, unit = "px/s", desc = "How hard his nose-bonk knocks the ball."}))
+	_next_chase()
+	ball_bonked.emit(ball.motion.pos)
+
+
+func _next_chase() -> void:
+	_ball_chase = 0.0
+	var lo := _tune("ball/chase_gap_min", 6.0, {min = 0.5, max = 120.0, unit = "s", desc = "Shortest wait before he goes for the ball again."})
+	var hi := _tune("ball/chase_gap_max", 14.0, {min = 0.5, max = 300.0, unit = "s", desc = "Longest wait before he goes for the ball again."})
+	_ball_wait = randf_range(lo, maxf(lo, hi))
+
+
+## Swipe that starts on the ball flicks it with the swipe's speed; a plain tap pokes it up.
+## Returns true when the event belonged to the ball.
+func _flick_input(e: InputEvent) -> bool:
+	var now := Time.get_ticks_msec() / 1000.0
+	var mb := e as InputEventMouseButton
+	if mb and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed and ball_on and mb.position.distance_to(ball.motion.pos) <= ball.radius() * _tune("ball/grab_scale", 1.8, {min = 1.0, max = 4.0, desc = "How generous the touch area on the ball is (× its radius)."}):
+			_flick = [[mb.position, now]]
+			return true
+		if not mb.pressed and not _flick.is_empty():
+			_release_flick(mb.position, now)
+			return true
+	var mm := e as InputEventMouseMotion
+	if mm and not _flick.is_empty():
+		_flick.append([mm.position, now])
+		if _flick.size() > 5:
+			_flick.pop_front()
+		return true
+	return false
+
+
+func _release_flick(p: Vector2, now: float) -> void:
+	var first: Array = _flick[0]
+	_flick.clear()
+	var moved: Vector2 = p - first[0]
+	if moved.length() < 6.0:
+		ball.motion.kick(Vector2(randf_range(-60.0, 60.0), -_tune("ball/poke_force", 240.0, {min = 0.0, max = 1500.0, unit = "px/s", desc = "How hard a plain tap on the ball pokes it."})))
+	else:
+		var v: Vector2 = moved / maxf(0.03, now - float(first[1]))
+		v = v.limit_length(_tune("ball/flick_max", 1400.0, {min = 100.0, max = 5000.0, unit = "px/s", desc = "Fastest a flick can throw the ball."}))
+		ball.motion.kick(v * _tune("ball/flick_mult", 0.6, {min = 0.0, max = 3.0, desc = "How much of her swipe speed goes into the ball."}))
+	_ball_chase = 0.0
+	_ball_wait = _tune("ball/chase_after_flick", 0.4, {min = 0.0, max = 10.0, unit = "s", desc = "How soon he goes after the ball once she flicks it."})
 
 
 ## Gold poop sinks to the sand.
