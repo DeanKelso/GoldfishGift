@@ -154,3 +154,7 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Bug (Dean):** "Wordle" title wasn't centred ("?" narrower than "Hint 20", page padding 16 left / 12 right) → header is now a plain box with ? pinned left, Hint pinned right, title in the true centre; padding 14/14.
 - **Change (Dean):** tiles too small → row gap 10 → 6 and taller book: tiles 34 → 39 px. The rest of the space is the room kept for the countdown + compliment (open question to Dean).
 - **Reversed?** page off screen → folded behind.
+
+## 2026-12-05 — Wordle win text lowered + smaller
+- Dean: "lower it and make the text slightly smaller". The countdown + compliment now sit at the bottom of the page (After pushed down with size flags), at 12 px, with the empty CaretSpace gone. Tiles are about 45 px both while playing and after a win.
+- Fix along the way: the board's room for the after-text is now always a fixed reserve (countdown + 2 compliment lines). It no longer measures the wrapping label, which reported a huge height and shrank the tiles to 10 px on win. Screenshots: `2026-12-05_word_after_lowered_*.png`.

@@ -164,12 +164,11 @@ func _fit_tiles() -> void:
 
 
 ## Room kept for the countdown + compliment even while they're hidden, so the board
-## doesn't shrink when you win: the countdown plus two compliment lines (or more if the
-## real one is taller).
+## doesn't shrink when you win: the countdown plus two compliment lines. (Never the labels'
+## own min size: a wrapping label reports a huge height before it has a width.)
 func _after_room() -> float:
 	var countdown: Control = %After.get_child(0)
-	var lines: float = countdown.get_combined_minimum_size().y + %After.get_theme_constant("separation") 			+ 2.0 * %Compliment.get_line_height()
-	return maxf(lines, %After.get_combined_minimum_size().y) if %After.visible else lines
+	return countdown.get_combined_minimum_size().y + %After.get_theme_constant("separation") 			+ 2.0 * %Compliment.get_line_height()
 
 
 func _refresh_all() -> void:

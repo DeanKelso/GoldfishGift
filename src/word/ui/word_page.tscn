@@ -97,11 +97,13 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 0
 
 [node name="Countdown" type="Label" parent="VBox/After"]
 layout_mode = 2
 theme_type_variation = &"BookLabel"
+theme_override_font_sizes/font_size = 12
 text = "Next word in 6h 12m"
 horizontal_alignment = 1
 script = ExtResource("3")
@@ -110,16 +112,13 @@ script = ExtResource("3")
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BookLabel"
+theme_override_font_sizes/font_size = 12
 modulate = Color(1, 1, 1, 0.75)
 text = "You're amazing."
 horizontal_alignment = 1
 autowrap_mode = 3
 script = ExtResource("4")
 
-[node name="CaretSpace" type="Control" parent="VBox"]
-custom_minimum_size = Vector2(0, 18)
-layout_mode = 2
-mouse_filter = 2
 
 [node name="HelpCard" parent="." instance=ExtResource("5")]
 unique_name_in_owner = true
