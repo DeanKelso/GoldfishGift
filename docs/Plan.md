@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean playtests idle coin bubbles + junk + shake · next: care tips (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — book rework plan + editor placement (Claude) · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -107,7 +107,13 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] Live idle: whole coins pop "+1" from Gilligin to the counter
   - [x] F3 debug: "Away 8 hours" (makes bubbles), knobs under `idle/`
 - [ ] (Dean) Playtest idle: F3 → Idle → Away 8 hours / Coin pile now, pop bubbles; tune `idle/*` knobs + care.json bubble/pile numbers
-- [ ] (Claude) Care tips: feeding pays by hunger, junk pays once, ball tips daily-capped
+- [x] (Claude) Fix: "Daily word ready" stuck on after Wipe save (book kept the old state)
+- [x] (Claude) Max junk per tank tier (`tanks.json` max_junk)
+- [x] (Claude) **Gold poop** (replaces feed tips): after eating he poops gold nuggets that sink; tap = coins. Grime pays 0; rare items + gold poop pay. Count rare finds for the collection list
+- [ ] (Dean) Playtest gold poop: feed him (or F3 → Gold → Poop a full meal now), tap nuggets; tune care.json feed_pay_full / poop_delay_secs / nugget_value + `junk/gold_*`
+- [ ] (Claude) Ball tips daily-capped (with the ball)
+- [ ] (Claude) **Book rework**: one book root that owns every position (moving/raising the book moves everything), 2-page art with the left page hidden off screen made explicit; page content anchored to the right page — plan + structure mock first
+- [ ] (Claude) Food box + shelf items freely placeable by Dean in the editor (nothing snapping back)
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)
 - [ ] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost)
 - [ ] (Claude) SHOP + coupons box mockups (2–4 variations) → (Dean) picks
@@ -119,6 +125,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 ## M3b — Cosmetics
 - [ ] (Claude) Decoration spots per tank tier + decorations in SHOP (~150–600): dragon/castle, plants + rocks, book nook, lights + bubbles
 - [ ] (Claude) Wardrobe: skins (gold, dragon-fin) + accessories (Christmas hat, crown) layered
+- [ ] (Claude) Collection list: very rare finds counted, tap to see; X of a thing unlocks something (10 dragon plushes → dragon decoration)
 - [ ] (Claude) Unlocks: dragon-fin from a dragon special word, hat from present junk, crown when everything is maxed
 - [ ] (Dean) Playtest M3b
 

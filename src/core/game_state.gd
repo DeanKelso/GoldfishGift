@@ -15,6 +15,9 @@ var coin_bubbles: Array = []  # away coins waiting to be popped: {value, x, y} (
 var coin_pile: int = 0  # rare bonus pile on the sand, 0 = none
 var coin_pile_x: float = 0.5
 var idle_bank: float = 0.0  # live idle coins not yet a whole coin
+var gold_due: float = 0.0  # gold he has eaten but not pooped out yet (coins)
+var digest_secs: float = 0.0  # time since he last ate / last pooped
+var found: Dictionary = {}  # collection: rare junk kind -> how many found (kept forever)
 var unlocks: Array = []  # cosmetics found (e.g. "xmas_hat" from a present); kept on death
 var starving_secs: float = 0.0  # time spent at zero hunger; fainting is checked against it
 var fainted: bool = false
@@ -30,7 +33,8 @@ func to_dict() -> Dictionary:
 	return {version = VERSION, coins = coins, fish_name = fish_name, skin = skin,
 		hunger = hunger, clean = clean, junk_due = junk_due, junk = junk.duplicate(true),
 		unlocks = unlocks.duplicate(), coin_bubbles = coin_bubbles.duplicate(true), coin_pile = coin_pile,
-		coin_pile_x = coin_pile_x, idle_bank = idle_bank, starving_secs = starving_secs,
+		coin_pile_x = coin_pile_x, idle_bank = idle_bank, gold_due = gold_due, digest_secs = digest_secs,
+		found = found.duplicate(), starving_secs = starving_secs,
 		fainted = fainted, food_tier = food_tier, tank_tier = tank_tier, last_seen_unix = last_seen_unix,
 		word = word.to_dict(), coupons_bought = coupons_bought.duplicate(true),
 		compliments_seen = compliments_seen.duplicate()}
@@ -64,6 +68,11 @@ static func from_dict(d: Dictionary) -> GameState:
 	g.coin_pile = int(d.get("coin_pile", 0))
 	g.coin_pile_x = float(d.get("coin_pile_x", 0.5))
 	g.idle_bank = float(d.get("idle_bank", 0.0))
+	g.gold_due = float(d.get("gold_due", 0.0))
+	g.digest_secs = float(d.get("digest_secs", 0.0))
+	var fd: Variant = d.get("found", {})
+	if fd is Dictionary:
+		g.found = fd.duplicate()
 	var un: Variant = d.get("unlocks", [])
 	if un is Array:
 		g.unlocks = un.duplicate()

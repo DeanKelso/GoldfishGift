@@ -28,10 +28,10 @@ Optional grind: physics-ball play, word mini-game rounds.
 
 ## 5. Mechanics
 - **Needs (decided 2026-12-05):** she checks in **~2× a day**. Hunger lasts ~12 h at basic food, dirt builds slower (~24 h). Happiness comes from hunger + dirt + ball play. Shown as 3 small pixel meters on the info card (food, sponge, heart) **plus** Gilligin's mood/motion and water murkiness.
-- **Diegetic care (no care buttons):** feed = pick up the food box from the cottage shelf, drag over the water, **wiggle side to side** — each direction change over water drops a pinch (knobs: sensitivity, flakes per shake, sink speed). Gilligin eats until full; **uneaten flakes sink and become junk**. Clean = tap junk: mostly grime (poop, algae, old flakes) + rare silly items (sock, boot, tiny dragon toy) that pay a bonus; spawn tied to dirt. Ball = an object she grabs and drops in.
+- **Diegetic care (no care buttons):** feed = pick up the food box from the cottage shelf, drag over the water, **wiggle side to side** — each direction change over water drops a pinch (knobs: sensitivity, flakes per shake, sink speed). Gilligin eats until full; **uneaten flakes sink and become junk**. Clean = tap junk: mostly grime (poop, algae, old flakes) that pays nothing but keeps him happy, + rare silly items (sock, boot, tiny dragon toy) that pay a bonus; spawn tied to dirt; junk drifts through the water; max junk grows with the tank. **Gold poop (Dean 2026-12-05):** a little after eating, Gilligin poops gold nuggets that sink to the sand; tapping one pays its coins (more food eaten = more gold). Ball = an object she grabs and drops in.
 - **Coins — income mix (Dean):** **games ~60% · care ~30% · idle ~10%**. Target ≈ 330 coins/day from a normal day of play (word ≈ 200) → a cheap coupon every ~3–5 days, big ones need saving.
   - **Games:** each game pays **one big win per day**, then a small payout for every later win.
-  - **Care:** pays only when needed — feeding pays by how hungry he was (full fish = 0), each junk pays once, ball bonks pay a tiny tip with a daily cap.
+  - **Care:** pays only when needed — feeding pays through **gold poop** by how much he ate (full fish = 0); only gold poop + rare junk pay; ball bonks pay a tiny tip with a daily cap.
   - **Idle:** rate × happiness × food × tank multipliers; **earns offline, capped at ~12 h**; away coins wait in the tank as **coin bubbles that drift around** until she taps to pop them (never lost); now and then a **coin pile** lies on the sand as a rare bonus. While she's playing, idle coins pop a small "+1" from Gilligin up to the counter (Dean, 2026-12-05).
 - **Food shop:** **6 tiers, matching the tanks**; top tier = "the best food." Better food → hunger lasts longer, feeding pays more, more happiness.
 - **Tank upgrades (do all three: coins + unlocks + space for cosmetics):** starting ladder, all in a data file —
@@ -46,6 +46,7 @@ Optional grind: physics-ball play, word mini-game rounds.
     - Christmas hat — accessory, found in a **wrapped present that spawns as rare junk**; tap to open
     - Crown ("royal") — accessory, earned when **everything is maxed** (top tank + top food)
   - **Rare junk can hold unlocks** (presents etc.), so cleaning sometimes gives cosmetics.
+  - **Collection list (Dean 2026-12-05):** very rare finds are counted in a collection list she can open; finding X of one thing unlocks something (e.g. 10 dragon plushes → a dragon decoration). Finds are counted from now; list + rewards come in M3b.
 - **Shop entry:** **SHOP** button (left of PLAY) and the **coupons box** (right of PLAY). Mockups: Claude proposes 2–4 variations (no refs).
 - **Coupon shop:** each coupon has **its own base price**; each repeat buy raises that coupon's price **~25%** (tunable). Starting prices (Dean 2026-12-05, pacing sim to check; ~330 coins/day):
   - Everyday (1–2 days): compliment 300 · attention 400 · snack of her choice 500 · back rub (10 min) 600 · something Dean makes for her 700 · dragon movie night 800

@@ -58,6 +58,15 @@ static func idle_config(g: GameState) -> Dictionary:
 		pile_min = int(care.get("pile_min", 10))}
 
 
+## Gold poop config (see GoldPoop) for the fish's current food tier.
+static func gold_config(g: GameState) -> Dictionary:
+	var care := read("care.json")
+	return {pay_full = float(care.get("feed_pay_full", 30.0)),
+		food_mult = float(_tier(tiers("food.json"), g.food_tier).get("coin_mult", 1.0)),
+		delay_secs = float(care.get("poop_delay_secs", 4.0)), gap_secs = float(care.get("poop_gap_secs", 1.2)),
+		nugget_value = int(care.get("nugget_value", 5))}
+
+
 static func _tier(list: Array[Dictionary], i: int) -> Dictionary:
 	return list[clampi(i, 0, list.size() - 1)] if not list.is_empty() else {}
 

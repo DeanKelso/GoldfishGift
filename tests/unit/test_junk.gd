@@ -122,3 +122,43 @@ func test_junk_and_unlocks_survive_a_save() -> void:
 	assert_eq(back.junk[0].kind, "sock")
 	assert_almost_eq(float(back.junk[0].x), 0.25, 0.001)
 	assert_eq(back.unlocks, ["xmas_hat"])
+
+
+func test_gold_poop_pays_its_value_and_does_not_count_as_dirt() -> void:
+	var g := GameState.new()
+	g.clean = 50.0
+	Junk.add_gold_poop(g, 7, 0.4, 0.3)
+	assert_eq(g.junk[0].kind, "gold_poop")
+	var r := Junk.clean(g, 0, _cfg({gold_poop = {weight = 0.0, pay_mult = 0.0, unlock = "", clean_mult = 0.0}}))
+	assert_eq(r.coins, 7)
+	assert_eq(g.clean, 50.0, "gold poop isn't dirt")
+
+
+func test_gold_poop_ignores_the_tank_limit() -> void:
+	var g := GameState.new()
+	for i in 5:
+		g.junk.append({kind = "poop", x = 0.5, y = 0.5})
+	Junk.add_gold_poop(g, 5, 0.5, 0.5)
+	assert_eq(g.junk.size(), 6, "gold is never lost to a full tank")
+
+
+func test_zero_weight_kinds_never_spawn() -> void:
+	var kinds := {poop = {weight = 1.0, pay_mult = 0.0, unlock = ""},
+		gold_poop = {weight = 0.0, pay_mult = 0.0, unlock = ""}}
+	var rng := _rng()
+	for i in 200:
+		assert_ne(Junk.pick_kind(GameState.new(), rng, kinds), "gold_poop")
+
+
+func test_rare_finds_are_counted_for_the_collection() -> void:
+	var g := GameState.new()
+	var kinds := {poop = {weight = 1.0, pay_mult = 0.0, unlock = ""},
+		dragon_toy = {weight = 1.0, pay_mult = 5.0, unlock = "", collect = true}}
+	g.junk = [{kind = "dragon_toy", x = 0.1, y = 0.1}, {kind = "poop", x = 0.1, y = 0.1}, {kind = "dragon_toy", x = 0.2, y = 0.1}]
+	Junk.clean(g, 0, _cfg(kinds))
+	Junk.clean(g, 0, _cfg(kinds))
+	Junk.clean(g, 0, _cfg(kinds))
+	assert_eq(int(g.found.get("dragon_toy", 0)), 2)
+	assert_false(g.found.has("poop"), "grime isn't collected")
+	var back := GameState.from_dict(JSON.parse_string(JSON.stringify(g.to_dict())))
+	assert_eq(int(back.found.get("dragon_toy", 0)), 2)

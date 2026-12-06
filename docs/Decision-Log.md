@@ -128,3 +128,17 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Built:** `src/economy/idle.gd` (13 tests). Away coins → coin bubbles drifting through the water (tap to pop, coins fly up, saved until popped); rare bonus pile on the sand; live idle coins pop "+N" from Gilligin.
 - **Claude's call — review:** a fainted Gilligin earns no live idle coins; bubbles 14 px radius and wander 30 px (`idle/*` knobs); the pile is drawn 2× and kept out of the left 30% of the tank (badge); away coins are worked out with the 12 h cap by scaling happiness evenly over the time away.
 - **Reversed?** no
+
+## 2026-12-05 — Gold poop, junk pay, collection list, book rework, placement
+- **Decision (Dean):** Gilligin **poops gold** after eating; gold poop is junk that pays when tapped (replaces "feeding pays by hunger"). Only gold poop + rare items pay; grime only keeps the tank clean/happy.
+- **Decision (Dean):** **collection list** of very rare finds; finding X of a thing unlocks something (10 dragon plushes → dragon decoration). M3b; finds counted from now.
+- **Decision (Dean):** max junk depends on tank size → `tanks.json` max_junk 13/15/18/22/26/32 (Claude's call — review; bag = Dean's tuned 13).
+- **Decision (Dean):** **book redesign**: everything locked/anchored to one main that controls positions, so moving the book moves everything; the art is an open 2-page book and only the right page is used (left page hidden off screen).
+- **Decision (Dean):** food box + shelf things must be placeable by Dean anywhere in the Godot editor.
+- **Bug fixed:** "Daily word ready" badge stayed on: after F3 → Wipe save the games book kept the old state, so the word was solved into a state nobody saved.
+- **Reversed?** feeding tips → gold poop; grime pay 5 → 0.
+
+## 2026-12-05 — Gold poop built
+- **Built:** `GoldPoop` (9 tests) + junk changes (gold nuggets pay their value, aren't dirt, ignore the tank limit; zero-weight kinds never spawn; collectable finds counted in `found`). Grime pays 0; sock/boot/dragon toy marked `collect`.
+- **Claude's call — review:** poop comes 4 s after he stops eating, a nugget every 1.2 s, up to 5 coins each; nuggets sink at 120 px/s and are drawn 1.5× bigger; gold = feed_pay_full (30) × share of hunger filled × food tier. With food_per_flake at 1.0 a full meal is ~25 flakes → ~7–8 gold.
+- **Reversed?** no

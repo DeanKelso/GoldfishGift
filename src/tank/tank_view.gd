@@ -94,8 +94,19 @@ func junk_pos(j: Dictionary) -> Vector2:
 	var margin := 16.0
 	var top := w.position.y + _tune("junk/top_gap_px", 40.0, {min = 0.0, max = 400.0, unit = "px", desc = "Gap between the water surface and the highest junk."})
 	var bob := sin(_t * _tune("junk/bob_speed", 1.2, {min = 0.0, max = 10.0, desc = "How fast junk bobs in the water."}) + float(j.x) * 17.0) 			* _tune("junk/bob_px", 2.0, {min = 0.0, max = 20.0, unit = "px", desc = "How far junk bobs up and down."})
+	if j.kind == "gold_poop":
+		bob = 0.0  # heavy: sinks and lies still
 	return Vector2(lerpf(w.position.x + margin, w.end.x - margin, float(j.x)),
 		lerpf(top, flake_floor(), float(j.y)) + bob)
+
+
+## Junk 0..1 spot for a tank-local point (where Gilligin poops).
+func junk_spot(p: Vector2) -> Vector2:
+	var w := water_rect()
+	var margin := 16.0
+	var top := w.position.y + _tune("junk/top_gap_px", 40.0, {})
+	return Vector2(clampf(inverse_lerp(w.position.x + margin, w.end.x - margin, p.x), 0.0, 1.0),
+		clampf(inverse_lerp(top, flake_floor(), p.y), 0.0, 1.0))
 
 
 ## Where a coin bubble is right now: wandering slowly around its spot in the water.
@@ -163,7 +174,17 @@ func _process(dt: float) -> void:
 		_bubbles[i] += Vector2(sin(_t * 3.0 + i) * 6.0 * dt, -30.0 * dt)
 	_bubbles = _bubbles.filter(func(b: Vector2) -> bool: return b.y > 0)
 	_feed_step(dt)
+	_sink_gold(dt)
 	queue_redraw()
+
+
+## Gold poop sinks to the sand.
+func _sink_gold(dt: float) -> void:
+	var depth := maxf(1.0, flake_floor() - water_rect().position.y)
+	var step := dt * _tune("junk/gold_sink_px_s", 120.0, {min = 1.0, max = 400.0, unit = "px/s", desc = "How fast gold poop sinks."}) / depth
+	for j: Dictionary in junk:
+		if j.kind == "gold_poop" and float(j.y) < 1.0:
+			j.y = minf(1.0, float(j.y) + step)
 
 
 func _feed_step(dt: float) -> void:
@@ -194,8 +215,9 @@ func _draw() -> void:
 		for hseg in 14 + (i % 2) * 6:
 			draw_rect(Rect2(px + sin(hseg / 3.0 + _t * 1.5 + i) * 4.0, sand_y - hseg * 4, 6, 4), Palette.PLANT)
 	var px := _junk_px()
+	var gold_px := px * _tune("junk/gold_scale", 1.5, {min = 0.5, max = 4.0, desc = "How much bigger gold poop is drawn than other junk."})
 	for j: Dictionary in junk:
-		JunkArt.draw(self, str(j.kind), junk_pos(j), px)
+		JunkArt.draw(self, str(j.kind), junk_pos(j), gold_px if j.kind == "gold_poop" else px)
 	if coin_pile > 0:
 		_draw_pile(pile_pos())
 	var br := _bubble_r()

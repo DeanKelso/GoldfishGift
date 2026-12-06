@@ -14,12 +14,15 @@ const BOOT := Color("#5a3d26")
 const BOOT_SOLE := Color("#2e2118")
 const DRAGON := Color("#c0392b")
 const DRAGON_WING := Color("#e67e22")
+const GOLD := Color("#f4c542")
+const GOLD_HI := Color("#fff3a8")
 const BOX := Color("#c0392b")
 const RIBBON := Color("#f1c40f")
 
 # Each kind: rows of characters, one per art pixel ("." = empty), bottom-centred on the spot.
 const SHAPES := {
 	poop = [".....", "..a..", ".aba.", "aaaaa"],
+	gold_poop = ["b....", "..a..", ".aba.", "aaaaa"],
 	algae = [".b..b", "abaab", "aaaaa"],
 	old_flakes = ["a.a..", "..a.a", "a.aa."],
 	sock = [".bb..", ".aa..", ".bb..", ".aaaa", ".aaaa"],
@@ -28,7 +31,7 @@ const SHAPES := {
 	present = ["..bb.b..", ".b.bb...", "aaabaaaa", "aaabaaaa", "bbbbbbbb", "aaabaaaa", "aaabaaaa"],
 }
 const COLORS := {
-	poop = [POOP, POOP_HI], algae = [ALGAE, ALGAE_HI], old_flakes = [FLAKE_OLD, FLAKE_OLD],
+	poop = [POOP, POOP_HI], gold_poop = [GOLD, GOLD_HI], algae = [ALGAE, ALGAE_HI], old_flakes = [FLAKE_OLD, FLAKE_OLD],
 	sock = [SOCK, SOCK_STRIPE], boot = [BOOT, BOOT_SOLE], dragon_toy = [DRAGON, DRAGON_WING],
 	present = [BOX, RIBBON],
 }

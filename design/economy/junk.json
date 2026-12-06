@@ -1,14 +1,15 @@
 {
   "kinds": {
-    "poop":       { "weight": 40,  "pay_mult": 1, "unlock": "" },
-    "algae":      { "weight": 30,  "pay_mult": 1, "unlock": "" },
-    "old_flakes": { "weight": 20,  "pay_mult": 1, "unlock": "" },
-    "sock":       { "weight": 3,   "pay_mult": 3, "unlock": "" },
-    "boot":       { "weight": 3,   "pay_mult": 3, "unlock": "" },
-    "dragon_toy": { "weight": 2,   "pay_mult": 5, "unlock": "" },
-    "present":    { "weight": 1.5, "pay_mult": 2, "unlock": "xmas_hat" }
+    "poop":       { "weight": 40,  "pay_mult": 0, "unlock": "" },
+    "algae":      { "weight": 30,  "pay_mult": 0, "unlock": "" },
+    "old_flakes": { "weight": 20,  "pay_mult": 0, "unlock": "" },
+    "sock":       { "weight": 3,   "pay_mult": 3, "unlock": "", "collect": true },
+    "boot":       { "weight": 3,   "pay_mult": 3, "unlock": "", "collect": true },
+    "dragon_toy": { "weight": 2,   "pay_mult": 5, "unlock": "", "collect": true },
+    "present":    { "weight": 1.5, "pay_mult": 2, "unlock": "xmas_hat" },
+    "gold_poop":  { "weight": 0,   "pay_mult": 0, "unlock": "", "clean_mult": 0 }
   },
   "_meta": {
-    "kinds": { "desc": "Junk kinds. weight: how often it shows up (relative). pay_mult: times junk_pay (care.json). unlock: cosmetic it holds; it stops spawning once found." }
+    "kinds": { "desc": "Junk kinds. weight: how often dirt makes it (0 = never; gold poop only comes from eating). pay_mult: times junk_pay (care.json); grime pays 0. unlock: cosmetic it holds; stops spawning once found. collect: counted in the collection list. clean_mult: how much cleaning it helps the clean meter (gold poop isn't dirt)." }
   }
 }

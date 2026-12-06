@@ -9,6 +9,7 @@ var state: GameState
 var needs_cfg: NeedsConfig  # rebuilt when tiers or F3 economy numbers change
 var care_data: Dictionary  # design/economy/care.json, same refresh
 var idle_cfg: Dictionary  # Idle coin config (care.json + food/tank tier), same refresh
+var gold_cfg: Dictionary  # GoldPoop config (care.json + food tier), same refresh
 var junk_cfg: Dictionary  # Junk rules config (junk.json + care.json + tank tier), same refresh
 var _rng := RandomNumberGenerator.new()
 var _word_lists: WordLists
@@ -54,6 +55,7 @@ func _ready() -> void:
 	Tune.command("Needs/Faint now", _faint_now, KEY_NONE, "Gilligin faints right away (to test revive).")
 	Tune.command("Idle/Away 8 hours", func() -> void: _away(8.0 * 3600.0), KEY_NONE, "Pretends she was away 8 hours: meters fall and coin bubbles appear.")
 	Tune.command("Idle/Coin pile now", _pile_now, KEY_NONE, "Drops a bonus coin pile on the sand.")
+	Tune.command("Gold/Poop a full meal now", _gold_now, KEY_NONE, "Gilligin poops out a whole meal of gold right away.")
 	Tune.command("Junk/Spawn 5 junk", func() -> void: _add_junk(5.0), KEY_NONE, "Drops 5 random junk into the tank.")
 	Tune.command("Junk/Spawn a present", _spawn_present, KEY_NONE, "Puts a present in the tank (forgets the Christmas hat so it can be found again).")
 	Tune.command("Junk/Clear all junk", func() -> void: state.junk.clear(), KEY_NONE, "Removes all junk without paying.")
@@ -75,6 +77,9 @@ func _process(dt: float) -> void:
 		var paid := Idle.bank_live(state, Idle.coins_from(happy_secs, idle_cfg))
 		if paid > 0:
 			_fly_coins(paid, $Tank.global_position + $Tank.fish.motion.pos - global_position)
+	var nugget := GoldPoop.step(state, dt, gold_cfg)
+	if nugget > 0:
+		_poop_gold(nugget)
 	if state.junk_due >= 1.0:
 		Junk.spawn(state, _rng, junk_cfg)
 	$Tank.junk = state.junk
@@ -115,6 +120,7 @@ func _reload_economy() -> void:
 	care_data = EconomyData.read("care.json")
 	junk_cfg = EconomyData.junk_config(state)
 	idle_cfg = EconomyData.idle_config(state)
+	gold_cfg = EconomyData.gold_config(state)
 
 
 func _care(key: String, fallback: float) -> float:
@@ -123,7 +129,7 @@ func _care(key: String, fallback: float) -> float:
 
 ## Gilligin ate flakes from the tank: fill him up (coins for feeding come with the care tips piece).
 func _on_ate(flakes: int) -> void:
-	Needs.feed(state, flakes * _care("food_per_flake", 4.0))
+	GoldPoop.eat(state, Needs.feed(state, flakes * _care("food_per_flake", 4.0)), gold_cfg)
 	show_state()
 
 
@@ -184,6 +190,19 @@ func _on_pile_tapped() -> void:
 	var from: Vector2 = $Tank.global_position + $Tank.pile_pos() - global_position
 	_fly_coins(Idle.collect_pile(state), from)
 	save_game()
+
+
+## A gold nugget comes out behind Gilligin and sinks.
+func _poop_gold(value: int) -> void:
+	var fish: Fish = $Tank.fish
+	var spot: Vector2 = $Tank.junk_spot(fish.motion.pos)
+	Junk.add_gold_poop(state, value, spot.x, spot.y)
+	$Tank.pop_at(fish.motion.pos)
+
+
+func _gold_now() -> void:
+	GoldPoop.eat(state, 100.0, gold_cfg)
+	state.digest_secs = float(gold_cfg.delay_secs)
 
 
 func _add_junk(n: float) -> void:
