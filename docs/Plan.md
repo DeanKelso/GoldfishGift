@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean playtests death + revive · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean picks shop/coupons mockup · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -13,7 +13,7 @@ Deadline: **ship Dec 23** (Dec 24 buffer).
 | v1 tank screen (3 layouts) | First layout options A/B/C | [file](mockups/tank-screen-mockup.html) · [live](https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba) |
 | **v2 layout editor (current)** | Magikarp split + cottage room; Dean's saved layout | [file](mockups/tank-screen-v2.html) · [live](https://claude.ai/artifact/8iHhz6mjDYDWJtSkwcoiRQ) |
 | **Games book + word game (C chosen)** | Book menu, page turn, word page + keyboard tray | [file](mockups/word-book-mockup.html) · [live](https://claude.ai/artifact/EYezPMCShiHLPcfTyX7fnH) |
-| Shop / coupons box | — | to do (M3a) |
+| **Shop + coupons box (A/B/C)** | Book shop tab / counter + coupon box / ladder + coupon book | [file](mockups/shop-coupons-mockup.html) · [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg) |
 
 ---
 
@@ -127,7 +127,8 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] Fainted look: belly-up near the surface, X eyes, pale, slow bob (knobs `faint/*`)
   - [x] Tap him → revive card ("Revive for N coins") → he flips back, hungry, she feeds him
   - [ ] (Dean) Playtest: F3 → Needs → Faint now, tap him, revive, feed
-- [ ] (Claude) SHOP + coupons box mockups (2–4 variations) → (Dean) picks
+- [x] (Claude) SHOP + coupons box mockups (3 variations) — [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg)
+  - [ ] (Dean) Pick a variation (or mix: e.g. shop from one, coupons from another)
 - [ ] (Claude) SHOP: food tiers (6) + tank upgrades (6, unlocks + multipliers)
 - [ ] (Claude) Coupons box: per-coupon prices, +25% per repeat, bought list kept forever
 - [ ] (Claude) Ball (unlocks at small bowl): flick in, floats, Gilligin bonks it
