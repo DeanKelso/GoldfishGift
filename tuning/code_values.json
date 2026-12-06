@@ -1,4 +1,11 @@
 {
+	"ball/buoyancy": 266.4375,
+	"ball/chase_after_flick": 0.200000005689534,
+	"ball/drag": 0.680000017718835,
+	"ball/float_depth": 0.54749998761849,
+	"ball/grab_scale": 2.14545454545455,
+	"ball/settle": 1.75,
+	"ball/surface_y": 11.7,
 	"book/curl_angle": 18.55,
 	"book/curl_radius": 0.275999993830919,
 	"book/curl_shade": 0.0863636363636366,
@@ -22,8 +29,8 @@
 	"food/rot_secs": 6.7481884057971,
 	"food/spread_px": 21.8297101449275,
 	"food/wiggle_min_px": 45.1484718737395,
-	"fx/coin_fly_ms": 1012,
-	"fx/confetti_amount": 144,
+	"fx/coin_fly_ms": 1012.0,
+	"fx/confetti_amount": 144.0,
 	"idle/drift_px": 65.2315669958142,
 	"idle/drift_speed": 0.313647324624269,
 	"idle/pile_scale": 1.11956521739131,
@@ -32,5 +39,5 @@
 	"junk/pop_bubbles": 7.49086306751638,
 	"junk/tap_radius": 17.7427536231884,
 	"junk/top_gap_px": 59.4050389303677,
-	"word/hint_cost": 20
+	"word/hint_cost": 20.0
 }

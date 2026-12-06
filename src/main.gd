@@ -72,6 +72,9 @@ func _ready() -> void:
 	Tune.command("Shop/Reset tiers + coupons", _reset_shop, KEY_NONE, "Food + tank back to tier 1 and forgets every coupon bought. Coins stay.")
 	Tune.command("Ball/Unlock (small bowl)", _unlock_ball, KEY_NONE, "Moves the tank up to the Small Bowl if needed and drops the ball in.")
 	Tune.command("Ball/Kick it", func() -> void: $Tank.ball.motion.kick(Vector2(randf_range(-500.0, 500.0), randf_range(-200.0, 600.0))), KEY_NONE, "Knocks the ball in a random direction.")
+	Tune.command("Ball/Play to 0", func() -> void:
+		state.play = 0.0
+		show_state(), KEY_NONE, "Empties the Play meter (to test mood without ball play).")
 	Tune.command("Ball/Reset today's tips", func() -> void: state.ball_tips_today = 0, KEY_NONE, "Ball bonks pay again today (cap starts over).")
 	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
