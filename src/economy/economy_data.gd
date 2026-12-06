@@ -35,13 +35,13 @@ static func needs_config(g: GameState) -> NeedsConfig:
 		_tier(tiers("food.json"), g.food_tier), _tier(tiers("tanks.json"), g.tank_tier))
 
 
-## Junk rules config (see Junk): kinds from junk.json, pay scaled by the tank's coin_mult,
+## Junk rules config (see Junk): kinds from junk.json, max junk from the tank tier, pay scaled by the tank's coin_mult,
 ## and each item cleans back the dirt that made it (100 / junk_per_dirt).
 static func junk_config(g: GameState) -> Dictionary:
 	var junk := read("junk.json")
 	var care := read("care.json")
 	var tank := _tier(tiers("tanks.json"), g.tank_tier)
-	return {kinds = junk.get("kinds", {}), max_in_tank = int(junk.get("max_in_tank", 12)),
+	return {kinds = junk.get("kinds", {}), max_in_tank = int(tank.get("max_junk", 12)),
 		junk_pay = float(care.get("junk_pay", 5)) * float(tank.get("coin_mult", 1.0)),
 		clean_per_junk = 100.0 / maxf(1.0, float(care.get("junk_per_dirt", 8.0)))}
 

@@ -1,11 +1,11 @@
 {
   "tiers": {
-    "1 Plastic Bag":      { "price": 0,    "dirt_mult": 1.0, "coin_mult": 1.0, "decor_spots": 0, "unlocks": "" },
-    "2 Small Bowl":       { "price": 250,  "dirt_mult": 1.1, "coin_mult": 1.2, "decor_spots": 0, "unlocks": "ball" },
-    "3 Big Bowl":         { "price": 600,  "dirt_mult": 1.2, "coin_mult": 1.4, "decor_spots": 1, "unlocks": "" },
-    "4 Small Tank":       { "price": 1300, "dirt_mult": 1.35,"coin_mult": 1.7, "decor_spots": 3, "unlocks": "" },
-    "5 Big Tank":         { "price": 2600, "dirt_mult": 1.5, "coin_mult": 2.0, "decor_spots": 4, "unlocks": "" },
-    "6 Cottagecore Tank": { "price": 5000, "dirt_mult": 1.7, "coin_mult": 2.5, "decor_spots": 6, "unlocks": "" }
+    "1 Plastic Bag":      { "price": 0,    "dirt_mult": 1.0, "coin_mult": 1.0, "decor_spots": 0, "max_junk": 13, "unlocks": "" },
+    "2 Small Bowl":       { "price": 250,  "dirt_mult": 1.1, "coin_mult": 1.2, "decor_spots": 0, "max_junk": 15, "unlocks": "ball" },
+    "3 Big Bowl":         { "price": 600,  "dirt_mult": 1.2, "coin_mult": 1.4, "decor_spots": 1, "max_junk": 18, "unlocks": "" },
+    "4 Small Tank":       { "price": 1300, "dirt_mult": 1.35,"coin_mult": 1.7, "decor_spots": 3, "max_junk": 22, "unlocks": "" },
+    "5 Big Tank":         { "price": 2600, "dirt_mult": 1.5, "coin_mult": 2.0, "decor_spots": 4, "max_junk": 26, "unlocks": "" },
+    "6 Cottagecore Tank": { "price": 5000, "dirt_mult": 1.7, "coin_mult": 2.5, "decor_spots": 6, "max_junk": 32, "unlocks": "" }
   },
-  "_meta": { "tiers": { "desc": "Tanks in order. dirt_mult: dirt builds slower. coin_mult: idle + care coins. decor_spots: total spots." } }
+  "_meta": { "tiers": { "desc": "Tanks in order. dirt_mult: dirt builds slower. coin_mult: idle + care coins. decor_spots: total spots. max_junk: most junk lying in the tank at once (extra dirt waits)." } }
 }

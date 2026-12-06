@@ -11,6 +11,7 @@ var care_data: Dictionary  # design/economy/care.json, same refresh
 var idle_cfg: Dictionary  # Idle coin config (care.json + food/tank tier), same refresh
 var junk_cfg: Dictionary  # Junk rules config (junk.json + care.json + tank tier), same refresh
 var _rng := RandomNumberGenerator.new()
+var _word_lists: WordLists
 var _autosave_left := 0.0
 var _reaction := ""  # Gilligin's word-game reaction, played when the book closes
 var _special := false
@@ -19,6 +20,7 @@ var _special := false
 func _ready() -> void:
 	state = GameState.from_dict(SaveStore.read(save_path))
 	_rng.randomize()
+	_word_lists = WordLists.load_from("res://design/words")
 	_reload_economy()
 	_come_back(int(Time.get_unix_time_from_system()) - state.last_seen_unix,
 		Needs.catch_up(state, int(Time.get_unix_time_from_system()), needs_cfg))
@@ -36,7 +38,7 @@ func _ready() -> void:
 	$Tank.pile_tapped.connect(_on_pile_tapped)
 	$Tank.rotted.connect(func(n: int) -> void:
 		Needs.add_leftover_junk(state, n, _care("junk_per_leftover_flake", 0.25)))
-	%GamesBook.setup(state, WordLists.load_from("res://design/words"))
+	%GamesBook.setup(state, _word_lists)
 	%GamesBook.coins_changed.connect(func() -> void:
 		show_state()
 		save_game())
@@ -102,6 +104,7 @@ func save_game() -> void:
 func _wipe() -> void:
 	state = GameState.new()
 	_reload_economy()
+	%GamesBook.setup(state, _word_lists)  # the book must play into the new state, not the old one
 	Compliments.shared = Compliments.load_from(COMPLIMENTS_PATH, state)
 	save_game()
 	show_state()
