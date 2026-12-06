@@ -130,17 +130,17 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Claude) SHOP + coupons box mockups (3 variations) — [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg)
   - [x] (Dean) Picked **D**: shop in the book (Shop tab) with B's cards; coupons page in the book as ticket cards
 - [ ] **SHOP + COUPONS build (mockup D)**: [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg) · `docs/mockups/shop-coupons-mockup.html` · UI-Reference "Shop + coupons box". Shop and coupons live **inside the games book** at its current size (BookRig anchors 0.05–0.91 × 0.2–0.76, don't resize it); compact insides.
-  - [ ] (Both) **Ask Dean first** (1–2 at a time):
-    - Buying a **coupon** needs a confirm ("Buy *Dragon movie night* for 800?"), since it's a real reward. Buying a **tier** is a straight tap, or a confirm too?
-    - Purchase feedback: confetti + Gilligin spin (like unlocks)? Coins fly *out* of the counter?
-    - Card when a track is maxed ("The Best Food ✓ — all done!")?
-    - How "later tiers" are seen: tap a pip to peek at that tier (read-only), or not at all?
-    - My coupons tab: just name × count, or with the date bought?
+  - [x] (Dean) Answers (2026-12-06):
+    - **Coupons need a confirm** ("Buy *Dragon movie night* for 800?" Yes / No). **Tiers buy straight away** on tap.
+    - Feedback on every buy: **confetti + Gilligin spin + coins fly *out* of the counter** to the card.
+    - **No pip-tapping** for now (pips just show progress).
+    - **My coupons shows the date** each was bought (so store `{name, unix}`; approved).
+    - Maxed track (Dean didn't specify, so **Claude's call — review**): the card shows the top tier with "All done ✓" in place of the Buy button.
   - [ ] (Claude) **Rules test-first** `src/economy/shop.gd` (plain static class, data built in tests, never the live JSON):
     - `next_tier(tiers, at) -> Dictionary` (empty when maxed); `buy_food(g, tiers)` / `buy_tank(g, tiers)` → spends price via `Wallet.spend`, tier += 1, returns `{ok, reason}` (`"poor"`, `"maxed"`); never skips a tier, never goes negative
     - `coupon_price(base, times_bought, rise)` = round(base × (1 + rise)^n) (Compliment 300 → 375 → 469)
     - `buy_coupon(g, name, coupons_cfg)` → spends, appends to `g.coupons_bought`, returns `{ok, price, reason}`; `times_bought(g, name)`
-    - Bought coupons are never removed (revive + wipe-tests already assume this). **Claude's call — review:** store each buy as `{name, unix}` so My coupons can show dates (old saves have none, so it's safe; migrate plain strings in `from_dict`)
+    - Bought coupons are never removed (revive + wipe-tests already assume this). Store each buy as `{name, unix}` (Dean OK'd) so My coupons can show dates (old saves have none, so it's safe; migrate plain strings in `from_dict`)
     - Save round-trip test for tiers + bought list
   - [ ] (Claude) After a tier buy: `main._reload_economy()` so needs/idle/junk/gold use the new multipliers at once (tank art change waits for M5)
   - [ ] (Claude) **Shop page** `src/shop/ui/shop_page.tscn` (editable scene, shared Theme): plaque "Shop", then two `upgrade_card.tscn` instances (Food, Tank) stacked
