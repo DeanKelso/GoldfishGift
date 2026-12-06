@@ -71,13 +71,15 @@ func _gui_input(e: InputEvent) -> void:
 		accept_event()
 
 
-## Where a junk item sits (tank-local, bottom centre): across the water, on the sand.
+## Where a junk item sits (tank-local, bottom centre): spread through the water, from just
+## under the surface down to the sand, bobbing gently.
 func junk_pos(j: Dictionary) -> Vector2:
 	var w := water_rect()
 	var margin := 16.0
-	var top := flake_floor()
-	var depth := _tune("junk/sand_depth_px", 12.0, {min = 0.0, max = 80.0, unit = "px", desc = "How far down into the sand junk can lie (keep it above the bottom buttons)."})
-	return Vector2(lerpf(w.position.x + margin, w.end.x - margin, float(j.x)), top + depth * float(j.y))
+	var top := w.position.y + _tune("junk/top_gap_px", 40.0, {min = 0.0, max = 400.0, unit = "px", desc = "Gap between the water surface and the highest junk."})
+	var bob := sin(_t * _tune("junk/bob_speed", 1.2, {min = 0.0, max = 10.0, desc = "How fast junk bobs in the water."}) + float(j.x) * 17.0) 			* _tune("junk/bob_px", 2.0, {min = 0.0, max = 20.0, unit = "px", desc = "How far junk bobs up and down."})
+	return Vector2(lerpf(w.position.x + margin, w.end.x - margin, float(j.x)),
+		lerpf(top, flake_floor(), float(j.y)) + bob)
 
 
 ## Index of the junk under [param p] (topmost first), or -1.
