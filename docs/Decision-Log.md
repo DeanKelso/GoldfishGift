@@ -176,3 +176,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 ## 2026-12-06 — Shop build answers
 - Dean: coupons need a confirm; tiers buy on tap. Every buy = confetti + spin + coins flying out of the counter. No pip-tapping for now. My coupons shows dates (bought list stores `{name, unix}`). The build plan is approved as written.
 - **Claude's call — review:** a maxed track shows "All done ✓" in place of Buy.
+
+## 2026-12-06 — Shop + coupons built
+- Rules in `src/economy/shop.gd` (tests: test_shop.gd); card text in `src/shop/shop_text.gd`; scenes in `src/shop/ui/` (shop_page, upgrade_card, coupons_page, coupon_ticket, confirm_card). S = shop, C = coupons, tabs Play/Shop on the book are clickable. Old saves' plain-name coupons migrate to `{name, unix: 0}`.
+- **Claude's call — review:** the shop page footer line is gone, because the page was 406 px tall and the iPhone SE book page is ~365 px. Hotkeys show in the nav button + tab tooltips instead. Buy buttons are 32 px tall and the gaps are smaller.
+- **Claude's call — review:** tickets have a solid tan border, not a dashed one (StyleBoxFlat can't dash). The date reads "Dec 6, 2026", and buys from before dates existed say "long ago". The Back caret on the shop pages goes to the games list.
+- Gilligin's buy spin happens behind the book, so it's mostly hidden. Confetti + the "-N" coins carry the feedback. Should the spin wait until the book closes, like the word game's reaction? (Ask Dean.)

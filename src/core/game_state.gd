@@ -25,7 +25,7 @@ var food_tier: int = 0  # index into design/economy/food.json tiers
 var tank_tier: int = 0  # index into design/economy/tanks.json tiers
 var last_seen_unix: int = 0
 var word: WordDaily = WordDaily.new()
-var coupons_bought: Array = []  # never removed, even on death
+var coupons_bought: Array = []  # {name, unix} per buy; never removed, even on death
 var compliments_seen: Array = []  # lines shown this pass through design/compliments.json
 
 
@@ -58,7 +58,11 @@ static func from_dict(d: Dictionary) -> GameState:
 		g.word = WordDaily.from_dict(w)
 	var c: Variant = d.get("coupons_bought", [])
 	if c is Array:
-		g.coupons_bought = c.duplicate(true)
+		for item: Variant in c:  # old saves stored plain names; now {name, unix}
+			if item is Dictionary:
+				g.coupons_bought.append({name = str(item.get("name", "")), unix = int(item.get("unix", 0))})
+			else:
+				g.coupons_bought.append({name = str(item), unix = 0})
 	var jk: Variant = d.get("junk", [])
 	if jk is Array:
 		g.junk = jk.duplicate(true)

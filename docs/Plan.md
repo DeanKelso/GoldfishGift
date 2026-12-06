@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — build SHOP + COUPONS (mockup D, fully planned below) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** Dean playtests SHOP + COUPONS (S / C, F3 → Shop/+1000 coins) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -129,27 +129,28 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [ ] (Dean) Playtest: F3 → Needs → Faint now, tap him, revive, feed
 - [x] (Claude) SHOP + coupons box mockups (3 variations) — [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg)
   - [x] (Dean) Picked **D**: shop in the book (Shop tab) with B's cards; coupons page in the book as ticket cards
-- [ ] **SHOP + COUPONS build (mockup D)**: [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg) · `docs/mockups/shop-coupons-mockup.html` · UI-Reference "Shop + coupons box". Shop and coupons live **inside the games book** at its current size (BookRig anchors 0.05–0.91 × 0.2–0.76, don't resize it); compact insides.
+- [~] **SHOP + COUPONS build (mockup D)** — built 2026-12-06, waiting on Dean's playtest: [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg) · `docs/mockups/shop-coupons-mockup.html` · UI-Reference "Shop + coupons box". Shop and coupons live **inside the games book** at its current size (BookRig anchors 0.05–0.91 × 0.2–0.76, don't resize it); compact insides.
   - [x] (Dean) Answers (2026-12-06):
     - **Coupons need a confirm** ("Buy *Dragon movie night* for 800?" Yes / No). **Tiers buy straight away** on tap.
     - Feedback on every buy: **confetti + Gilligin spin + coins fly *out* of the counter** to the card.
     - **No pip-tapping** for now (pips just show progress).
     - **My coupons shows the date** each was bought (so store `{name, unix}`; approved).
     - Maxed track (Dean didn't specify, so **Claude's call — review**): the card shows the top tier with "All done ✓" in place of the Buy button.
-  - [ ] (Claude) **Rules test-first** `src/economy/shop.gd` (plain static class, data built in tests, never the live JSON):
+  - [x] (Claude) **Rules test-first** `src/economy/shop.gd` (plain static class, data built in tests, never the live JSON):
     - `next_tier(tiers, at) -> Dictionary` (empty when maxed); `buy_food(g, tiers)` / `buy_tank(g, tiers)` → spends price via `Wallet.spend`, tier += 1, returns `{ok, reason}` (`"poor"`, `"maxed"`); never skips a tier, never goes negative
     - `coupon_price(base, times_bought, rise)` = round(base × (1 + rise)^n) (Compliment 300 → 375 → 469)
     - `buy_coupon(g, name, coupons_cfg)` → spends, appends to `g.coupons_bought`, returns `{ok, price, reason}`; `times_bought(g, name)`
     - Bought coupons are never removed (revive + wipe-tests already assume this). Store each buy as `{name, unix}` (Dean OK'd) so My coupons can show dates (old saves have none, so it's safe; migrate plain strings in `from_dict`)
     - Save round-trip test for tiers + bought list
-  - [ ] (Claude) After a tier buy: `main._reload_economy()` so needs/idle/junk/gold use the new multipliers at once (tank art change waits for M5)
-  - [ ] (Claude) **Shop page** `src/shop/ui/shop_page.tscn` (editable scene, shared Theme): plaque "Shop", then two `upgrade_card.tscn` instances (Food, Tank) stacked
+  - [x] (Claude) After a tier buy: `main._reload_economy()` so needs/idle/junk/gold use the new multipliers at once (tank art change waits for M5)
+  - [x] (Claude) **Shop page** `src/shop/ui/shop_page.tscn` (editable scene, shared Theme): plaque "Shop", then two `upgrade_card.tscn` instances (Food, Tank) stacked
     - `upgrade_card.tscn`: header (name + 6 pips), now-box → next-box (name + effect lines from the tier data: food "hunger ×, gold ×"; tank "coins ×" + unlocks/decor spots), big lime Buy · price (greyed when she can't afford it). Text editable in the Inspector; effect lines built from data
-  - [ ] (Claude) **Coupons page** `src/shop/ui/coupons_page.tscn`: plaque "Coupons", Buy / My coupons toggle, 2-column grid of `coupon_ticket.tscn` (dashed paper ticket: name, price, Buy; "×N" chip when bought before; far-off ones faded), scrolls past ~10. My coupons = everything ever bought, kept forever
-  - [ ] (Claude) **Book wiring**: book tab "Shop" opens the Shop page. SHOP nav button = `GamesBook.open_to("shop")`, COUPONS nav button = `open_to("coupons")` (`main._on_nav` currently only prints). Page turn like the games pages, Back/Close ribbons work. Hotkeys: S = shop, C = coupons (shown in the UI per Controls-Hotkeys). Esc closes
-  - [ ] (Claude) Layout regression test (like `test_book_layout.gd` / `test_word_page_fit.gd`): both cards fit the page, and ≥ 8 tickets fit before scrolling, at 3 screen sizes
-  - [ ] (Claude) F3 debug: "Shop/+1000 coins", "Shop/Reset tiers + coupons". Snap scenario `tools/scenarios/shop.gd` + devshots (shop page, coupons page, after a buy)
-  - [ ] (Claude) Coupon buy → note for the M4 Discord ping (hook point only, no network yet)
+  - [x] (Claude) **Coupons page** `src/shop/ui/coupons_page.tscn`: plaque "Coupons", Buy / My coupons toggle, 2-column grid of `coupon_ticket.tscn` (dashed paper ticket: name, price, Buy; "×N" chip when bought before; far-off ones faded), scrolls past ~10. My coupons = everything ever bought, kept forever
+  - [x] (Claude) **Book wiring**: book tab "Shop" opens the Shop page. SHOP nav button = `GamesBook.open_to("shop")`, COUPONS nav button = `open_to("coupons")` (`main._on_nav` currently only prints). Page turn like the games pages, Back/Close ribbons work. Hotkeys: S = shop, C = coupons (shown in the UI per Controls-Hotkeys). Esc closes
+  - [x] (Claude) Layout regression test (like `test_book_layout.gd` / `test_word_page_fit.gd`): both cards fit the page, and ≥ 8 tickets fit before scrolling, at 3 screen sizes
+  - [x] (Claude) F3 debug: "Shop/+1000 coins", "Shop/Reset tiers + coupons". Snap scenario `tools/scenarios/shop.gd` + devshots (shop page, coupons page, after a buy)
+  - [x] (Claude) Coupon buy → note for the M4 Discord ping (hook point only, no network yet)
+  - Claude's calls — review: shop page footer dropped to fit iPhone SE height (hotkeys are in the nav/tab tooltips); tickets have a solid border, not dashed; My coupons date reads "Dec 6, 2026", old buys say "long ago"; book tabs renamed PlayTab/FishTab/ShopTab (Play + Shop tabs clickable, Fish does nothing yet); Back caret on shop pages goes to the games list
   - [ ] (Dean) Playtest: buy food/tank tiers, buy coupons, check the prices rise 25%, check the text reads on the phone
 - [ ] (Claude) Ball (unlocks at small bowl): flick in, floats, Gilligin bonks it
 - [ ] (Dean) Playtest M3a

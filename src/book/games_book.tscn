@@ -61,7 +61,8 @@ offset_bottom = 8.0
 mouse_filter = 0
 theme_override_constants/separation = 6
 
-[node name="Play" type="Label" parent="BookRig/Spread/Tabs" unique_id=1595404927]
+[node name="PlayTab" type="Label" parent="BookRig/Spread/Tabs" unique_id=1595404927]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 mouse_filter = 0
@@ -69,7 +70,7 @@ theme_type_variation = &"BookTab"
 text = "Play"
 horizontal_alignment = 1
 
-[node name="Fish" type="Label" parent="BookRig/Spread/Tabs" unique_id=951026536]
+[node name="FishTab" type="Label" parent="BookRig/Spread/Tabs" unique_id=951026536]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 mouse_filter = 0
@@ -77,7 +78,9 @@ theme_type_variation = &"BookTab"
 text = "Fish"
 horizontal_alignment = 1
 
-[node name="Shop" type="Label" parent="BookRig/Spread/Tabs" unique_id=188152105]
+[node name="ShopTab" type="Label" parent="BookRig/Spread/Tabs" unique_id=188152105]
+unique_name_in_owner = true
+tooltip_text = "Shop (S)"
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 mouse_filter = 0

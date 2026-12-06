@@ -11,12 +11,18 @@ signal closed
 signal coins_changed
 ## Today's word just finished (win or lose); result from WordSession.submit().
 signal word_finished(result: Dictionary)
+## Something was bought in the shop: {track, price, from} for tiers, {coupon, price, from} for coupons.
+signal purchased(info: Dictionary)
 
 @export var contents_scene: PackedScene = preload("res://src/book/contents_page.tscn")
 @export var word_scene: PackedScene = preload("res://src/word/ui/word_page.tscn")
+@export var shop_scene: PackedScene = preload("res://src/shop/ui/shop_page.tscn")
+@export var coupons_scene: PackedScene = preload("res://src/shop/ui/coupons_page.tscn")
 
 var _contents: Control
 var _word: Control
+var _shop: ShopPage
+var _coupons: CouponsPage
 var _rest_top := 0.0     # where you placed BookRig in the editor
 var _rest_bottom := 0.0
 var _raise: Tween
@@ -31,6 +37,12 @@ func _ready() -> void:
 	hide()
 	_contents = contents_scene.instantiate()
 	_word = word_scene.instantiate()
+	_shop = shop_scene.instantiate()
+	_coupons = coupons_scene.instantiate()
+	_shop.purchased.connect(_on_purchased)
+	_coupons.purchased.connect(_on_purchased)
+	_tab(%PlayTab, func() -> void: _turn_to_page(_contents))
+	_tab(%ShopTab, func() -> void: _turn_to_page(_shop))
 	_contents.game_chosen.connect(_on_game_chosen)
 	_word.round_finished.connect(_on_word_finished)
 	_word.coins_spent.connect(coins_changed.emit)
@@ -49,9 +61,65 @@ func _ready() -> void:
 func setup(state: GameState, lists: WordLists) -> void:
 	_state = state
 	_lists = lists
+	_shop.setup(state)
+	_coupons.setup(state)
+
+
+## Opens the book straight to a page: "games", "shop" or "coupons" (SHOP / COUPONS buttons, S / C keys).
+func open_to(page: String) -> void:
+	if not visible:
+		open()
+	match page:
+		"shop":
+			_turn_to_page(_shop)
+		"coupons":
+			_coupons.show_mine(false)
+			_turn_to_page(_coupons)
+		_:
+			_turn_to_page(_contents)
+
+
+## Pages draw inside the page turner's SubViewport, so their points are page-local: map to the screen.
+func _on_purchased(info: Dictionary) -> void:
+	var out := info.duplicate()
+	out.from = %PageTurner.get_global_transform() * Vector2(info.from)
+	purchased.emit(out)
+
+
+## Re-reads coins/tiers on the shop pages (after a buy or coins changing).
+func refresh_shop() -> void:
+	_shop.refresh()
+	_coupons.refresh()
+
+
+## True while the word keyboard is up (letters go to the board, not hotkeys).
+func typing() -> bool:
+	return visible and %KeyboardTray.visible
+
+
+func _tab(tab: Control, action: Callable) -> void:
+	tab.gui_input.connect(func(e: InputEvent) -> void:
+		var m := e as InputEventMouseButton
+		if m and m.pressed and m.button_index == MOUSE_BUTTON_LEFT:
+			tab.accept_event()
+			action.call())
+
+
+## Turns to a non-game page (contents, shop, coupons); leaving a game drops the keyboard + book first.
+func _turn_to_page(page: Control) -> void:
+	if %PageTurner.current_page() == page:
+		return
+	_backspace.release()
+	if _tray_up:
+		_slide_tray(false)
+		_move_book(0.0)
+	if page != _contents:
+		refresh_shop()
+	%PageTurner.turn_to(page, page == _contents)
 
 
 func open() -> void:
+	refresh_shop()
 	%PageTurner.show_page(_contents)
 	_move_book(0.0, false)
 	if _tray_tw:
@@ -132,7 +200,7 @@ func today() -> String:
 ## After a page turn: the book rises and the keyboard slides in (game pages only).
 func _update_tray() -> void:
 	var on_game: bool = %PageTurner.current_page() == _word
-	%Back.visible = on_game
+	%Back.visible = not on_contents()
 	if on_game and not _tray_up:
 		_move_book(Tune.number("book/raise_px", 70.0, {min = 0.0, max = 400.0, unit = "px",
 			desc = "How far the book slides up to make room for the keyboard."}))
@@ -195,7 +263,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if visible and event.is_action_pressed("ui_cancel"):
-		if not on_contents() and _word.close_help():
+		if %PageTurner.current_page() == _coupons and _coupons.cancel():
+			pass
+		elif %PageTurner.current_page() == _word and _word.close_help():
 			pass
 		elif on_contents():
 			close()
@@ -205,6 +275,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _exit_tree() -> void:
-	for page in [_contents, _word]:
+	for page in [_contents, _word, _shop, _coupons]:
 		if is_instance_valid(page) and not page.is_inside_tree():
 			page.free()

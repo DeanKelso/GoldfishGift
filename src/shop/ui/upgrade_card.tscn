@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/shop/ui/upgrade_card.gd" id="1"]
+[ext_resource type="Theme" path="res://src/ui/theme.tres" id="2"]
+
+[node name="UpgradeCard" type="PanelContainer"]
+offset_right = 280.0
+offset_bottom = 120.0
+theme = ExtResource("2")
+theme_type_variation = &"ShopCard"
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShopName"
+theme_override_font_sizes/font_size = 15
+text = "Food"
+
+[node name="Pips" type="HBoxContainer" parent="VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Compare" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Now" type="PanelContainer" parent="VBox/Compare"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShopBox"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Compare/Now"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Tag" type="Label" parent="VBox/Compare/Now/VBox"]
+layout_mode = 2
+theme_type_variation = &"ShopSmall"
+theme_override_font_sizes/font_size = 10
+text = "now"
+
+[node name="NowName" type="Label" parent="VBox/Compare/Now/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShopName"
+text = "Basic Flakes"
+autowrap_mode = 3
+
+[node name="NowFx" type="Label" parent="VBox/Compare/Now/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShopSmall"
+text = "hunger ×1
+gold ×1"
+
+[node name="Arrow" type="Label" parent="VBox/Compare"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShopSmall"
+text = "▶"
+vertical_alignment = 1
+
+[node name="Next" type="PanelContainer" parent="VBox/Compare"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShopBoxNext"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Compare/Next"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Tag" type="Label" parent="VBox/Compare/Next/VBox"]
+layout_mode = 2
+theme_type_variation = &"ShopSmall"
+theme_override_font_sizes/font_size = 10
+text = "next"
+
+[node name="NextName" type="Label" parent="VBox/Compare/Next/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShopName"
+text = "Tasty Pellets"
+autowrap_mode = 3
+
+[node name="NextFx" type="Label" parent="VBox/Compare/Next/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShopSmall"
+text = "hunger ×1.1
+gold ×1.15"
+
+[node name="Buy" type="Button" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"LimeButton"
+theme_override_font_sizes/font_size = 15
+text = "Buy · 150"

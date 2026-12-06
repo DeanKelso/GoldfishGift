@@ -47,6 +47,10 @@ func _ready() -> void:
 		save_game())
 	%GamesBook.word_finished.connect(_on_word_finished)
 	%GamesBook.closed.connect(_on_book_closed)
+	%GamesBook.purchased.connect(_on_purchased)
+	%Shop.tooltip_text = "Shop (S)"
+	%Coupons.tooltip_text = "Coupons (C)"
+	%Play.tooltip_text = "Play (P)"
 	Tune.command("Save/Save now", save_game, KEY_NONE, "Writes the save file immediately.")
 	Tune.command("Save/Wipe save", _wipe, KEY_NONE, "Deletes the save and starts fresh (testing only).")
 	Tune.command("Needs/Skip 1 hour", func() -> void: _skip(3600.0), KEY_F4, "Runs hunger + dirt forward one hour.")
@@ -61,6 +65,8 @@ func _ready() -> void:
 	Tune.command("Junk/Spawn 5 junk", func() -> void: _add_junk(5.0), KEY_NONE, "Drops 5 random junk into the tank.")
 	Tune.command("Junk/Spawn a present", _spawn_present, KEY_NONE, "Puts a present in the tank (forgets the Christmas hat so it can be found again).")
 	Tune.command("Junk/Clear all junk", func() -> void: state.junk.clear(), KEY_NONE, "Removes all junk without paying.")
+	Tune.command("Shop/+1000 coins", func() -> void: _give(1000), KEY_NONE, "Adds 1000 coins (testing the shop).")
+	Tune.command("Shop/Reset tiers + coupons", _reset_shop, KEY_NONE, "Food + tank back to tier 1 and forgets every coupon bought. Coins stay.")
 	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
 
@@ -292,12 +298,78 @@ func _on_nav(id: String) -> void:
 	match id:
 		"Play", "ReadyBadge":
 			%GamesBook.open()
+		"Shop":
+			%GamesBook.open_to("shop")
+		"Coupons":
+			%GamesBook.open_to("coupons")
 		_:
-			print("nav: ", id)  # other screens come in M3
+			print("nav: ", id)  # other screens come later
 
 
+## Bought something in the book: coins fly out of the counter to the card, confetti, Gilligin spins.
+func _on_purchased(info: Dictionary) -> void:
+	if info.has("track"):
+		_reload_economy()  # new food/tank multipliers apply at once (tank art waits for M5)
+	else:
+		_coupon_bought(str(info.coupon), int(info.price))
+	_fly_coins_out(int(info.price), info.from - global_position)
+	%Confetti.burst()
+	$Tank.fish.react("spin")
+	save_game()
+	show_state()
+	%GamesBook.refresh_shop()
+
+
+## M4 hook: the Discord ping for a coupon buy goes here (no network yet).
+func _coupon_bought(coupon: String, price: int) -> void:
+	print("coupon bought: %s for %d" % [coupon, price])
+
+
+func _fly_coins_out(amount: int, to: Vector2) -> void:
+	var secs := Tune.whole("fx/coin_fly_ms", 700, {min = 0, max = 3000, unit = "ms", desc = "How long the +coins text takes to reach the counter."}) / 1000.0
+	var fly := Label.new()
+	fly.text = "-%d" % amount
+	fly.theme_type_variation = &"CoinFly"
+	fly.z_index = 10
+	add_child(fly)
+	fly.position = %Coins.global_position - global_position
+	var tw := create_tween()
+	tw.tween_property(fly, "position", to - fly.get_combined_minimum_size() / 2.0, secs).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(fly, "modulate:a", 0.0, secs).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
+	tw.tween_callback(fly.queue_free)
+
+
+func _give(coins: int) -> void:
+	Wallet.earn(state, coins)
+	save_game()
+	show_state()
+	%GamesBook.refresh_shop()
+
+
+func _reset_shop() -> void:
+	state.food_tier = 0
+	state.tank_tier = 0
+	state.coupons_bought.clear()
+	_reload_economy()
+	save_game()
+	show_state()
+	%GamesBook.refresh_shop()
+
+
+## P = PLAY, S = SHOP, C = COUPONS (not while typing a word).
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
-	if k and k.pressed and not k.echo and k.keycode == KEY_P and not %GamesBook.visible:
-		%GamesBook.open()  # P = PLAY
-		get_viewport().set_input_as_handled()
+	if not (k and k.pressed and not k.echo) or %GamesBook.typing():
+		return
+	match k.keycode:
+		KEY_P:
+			if %GamesBook.visible:
+				return
+			%GamesBook.open()
+		KEY_S:
+			%GamesBook.open_to("shop")
+		KEY_C:
+			%GamesBook.open_to("coupons")
+		_:
+			return
+	get_viewport().set_input_as_handled()
