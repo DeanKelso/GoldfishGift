@@ -171,3 +171,4 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 
 ## 2026-12-06 — Shop + coupons: D (book + B cards)
 - Dean: "I kinda like the shop in the book but with the design of B." Shop = the games book's Shop tab, with the Food and Tank cards stacked on one page (now → next, 6 pips, one big Buy). Coupons = a page in the same book, as ticket cards in a 2-column grid (Buy / My coupons). The COUPONS button opens the book to that page. Mockup D: https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg
+- Follow-up (Dean): the book stays at its current in-game size (BookRig anchors 0.05–0.91 × 0.2–0.76). The shop cards and coupon tickets shrink to fit inside it: both cards fit on the Shop page, and 10 tickets fit on the Coupons page before it scrolls.

@@ -59,6 +59,23 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 40px;display:grid;g
 .ribbons span{width:20px;height:26px;background:#8a3fa0;border:2px solid #4a1d58}
 .ribbons span+span{background:#b8433a;border-color:#6a1d18}
 .dpg .card{padding:6px;border-width:2px}.dpg .grid{height:auto}.dpg .tk{min-height:54px}
+/* D: the real game book size (BookRig anchors 0.05..0.91 x 0.2..0.76), compact insides */
+.rb{left:5%;right:9%;top:20%;bottom:24%;padding:5px 5px 5px 12px}
+.rb::before{left:3px;width:4px}
+.rb .tabs{top:-17px;left:16px}.rb .tabs span{font-size:9px;padding:0 6px}
+.rb .ribbons{right:-10px;top:20px}.rb .ribbons span{width:14px;height:18px}
+.rb .pg{padding:5px 6px;gap:4px}
+.rb .plaque{font-size:11px;padding:0 10px}
+.rb .card{padding:4px 5px;border-width:2px}
+.rb .card .hd{font-size:10px}.rb .pips i{width:9px;height:4px}
+.rb .cmp{gap:3px;margin:3px 0}.rb .cmp div{font-size:8px;padding:2px;line-height:1.25}.rb .cmp div b{font-size:9px}.rb .cmp small{font-size:7px}
+.rb .big{font-size:10px;padding:3px}
+.rb .seg span{font-size:8px;padding:0 6px}
+.rb .grid{gap:4px;height:auto}
+.rb .tk{min-height:38px;padding:3px 4px;border-width:1px}.rb .tk b{font-size:8px}
+.rb .tk .pr{font-size:8px}.rb .tk .btn{font-size:8px;padding:1px 5px}
+.rb .tk.bought::after{font-size:7px}
+.rb .sub{font-size:8px;margin:0}
 .sub{font-size:11px;color:var(--muted);margin-top:2px}
 /* B: counter sheet */
 .sheet{position:absolute;left:0;right:0;bottom:0;height:72%;background:var(--bark);border-top:4px solid var(--bark2);border-radius:14px 14px 0 0;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
@@ -143,9 +160,9 @@ function rowsOf(list,at,col,kind){return list.map((t,i)=>{const own=i<=at,next=i
  return `<div class="row${next?" next":""}${i>at+1?" lock":""}">${ico(col[i])}<div class="t"><b>${t[0]}</b><small>${fx}</small></div>${b}</div>`}).join("")}
 const card=(lbl,list,at,fx)=>{const n=list[at+1];return `<div class="card"><div class="hd"><span>${lbl}</span><span class="pips">${list.map((_,i)=>`<i class="${i<=at?"f":""}"></i>`).join("")}</span></div><div class="cmp"><div><small>now</small><b>${list[at][0]}</b>${fx(list[at])}</div><span>▶</span><div class="nx"><small>next</small><b>${n[0]}</b>${fx(n)}</div></div><button class="btn big${n[1]>COINS?" off":""}">Buy · ${n[1]}</button></div>`};
 const V={
-D:{name:"D · Book + B cards (Dean's pick)",pro:["Shop lives in the games book she already knows (Shop tab)","B's clear cards: now → next, 6 pips, one big Buy, for Food and Tank stacked on one page","Coupons page in the same book as B's ticket cards; COUPONS button opens the book straight to it"],con:["Two cards + header must fit the page: card art stays small","Later tiers only visible by peeking (tap a pip?)"],
- shop:()=>`${coins}<div class="book"><div class="tabs"><span>Play</span><span>Fish</span><span class="on">Shop</span></div><div class="ribbons"><span></span><span></span></div><div class="pg dpg"><div class="plaque">Shop</div>${card("Food",FOOD,FOOD_AT,t=>`hunger ×${t[2]}<br>gold ×${t[3]}`)}${card("Tank",TANK,TANK_AT,t=>`coins ×${t[2]}<br>${t[3]||"&nbsp;"}`)}</div></div>${nav("s")}`,
- cps:()=>`${coins}<div class="book"><div class="tabs"><span>Play</span><span>Fish</span><span class="on">Shop</span></div><div class="ribbons"><span></span><span></span></div><div class="pg dpg"><div class="plaque">Coupons</div><div class="seg"><span class="on">Buy</span><span>My coupons (1)</span></div><div class="grid">${CP.slice(0,8).map(c=>`<div class="tk${c[2]?" bought":""}${price(c[1],c[2])>COINS*3?" far":""}"><b>${c[0]}</b><div class="pr"><span>${price(c[1],c[2])}</span><button class="btn${price(c[1],c[2])>COINS?" off":""}">Buy</button></div></div>`).join("")}</div><div class="sub">…scrolls to 12</div></div></div>${nav("c")}`},
+D:{name:"D · Book + B cards (Dean's pick)",pro:["Shop lives in the games book she already knows (Shop tab)","B's clear cards: now → next, 6 pips, one big Buy, for Food and Tank stacked on one page","Coupons page in the same book as B's ticket cards; COUPONS button opens the book straight to it"],con:["Small text inside the real book size: check it reads on her phone","Later tiers only visible by peeking (tap a pip?)"],
+ shop:()=>`${coins}<div class="book rb"><div class="tabs"><span>Play</span><span>Fish</span><span class="on">Shop</span></div><div class="ribbons"><span></span><span></span></div><div class="pg dpg"><div class="plaque">Shop</div>${card("Food",FOOD,FOOD_AT,t=>`hunger ×${t[2]}<br>gold ×${t[3]}`)}${card("Tank",TANK,TANK_AT,t=>`coins ×${t[2]}<br>${t[3]||"&nbsp;"}`)}</div></div>${nav("s")}`,
+ cps:()=>`${coins}<div class="book rb"><div class="tabs"><span>Play</span><span>Fish</span><span class="on">Shop</span></div><div class="ribbons"><span></span><span></span></div><div class="pg dpg"><div class="plaque">Coupons</div><div class="seg"><span class="on">Buy</span><span>My coupons (1)</span></div><div class="grid">${CP.slice(0,10).map(c=>`<div class="tk${c[2]?" bought":""}${price(c[1],c[2])>COINS*3?" far":""}"><b>${c[0]}</b><div class="pr"><span>${price(c[1],c[2])}</span><button class="btn${price(c[1],c[2])>COINS?" off":""}">Buy</button></div></div>`).join("")}</div><div class="sub">…scrolls to 12</div></div></div>${nav("c")}`},
 A:{name:"A · Shop in the book",pro:["Same book she already knows from PLAY: one UI to learn, one to build","Uses the existing Shop tab on the book, so all tiers show at once","Coupons get their own ribbon page"],con:["Shop and games share one book, so it can feel samey","Small rows on a phone: less room for art per item"],
  shop:()=>`${coins}<div class="book"><div class="tabs"><span>Play</span><span>Fish</span><span class="on">Shop</span></div><div class="ribbons"><span></span><span></span></div><div class="pg"><div class="plaque">Shop</div><div class="seg"><span class="on">Food</span><span>Tank</span></div>${rowsOf(FOOD,FOOD_AT,FC,"f")}<div class="sub">Next tier lights up. Later tiers show their price, greyed out.</div></div></div>${nav("s")}`,
  cps:()=>`${coins}<div class="book"><div class="tabs"><span>Play</span><span>Fish</span><span class="on">Shop</span></div><div class="ribbons"><span></span><span></span></div><div class="pg"><div class="plaque">Coupons</div><div class="seg"><span class="on">Buy</span><span>Bought (1)</span></div>${CP.slice(0,8).map(c=>`<div class="row${c[1]>COINS*3?" lock":""}"><span class="ico" style="background:repeating-linear-gradient(90deg,#f4c542 0 4px,#e8b02a 4px 6px)"></span><div class="t"><b>${c[0]}</b>${c[2]?`<small>bought ×${c[2]} · +25% each time</small>`:""}</div><button class="btn${price(c[1],c[2])>COINS?" off":""}">${price(c[1],c[2])}</button></div>`).join("")}<div class="sub">…scrolls to 12. Bought tab = everything she ever bought, kept forever.</div></div></div>${nav("c")}`},
