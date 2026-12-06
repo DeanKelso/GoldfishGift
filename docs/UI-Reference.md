@@ -43,9 +43,9 @@ Tip: search each on **gameuidatabase.com** or **interfaceingame.com** (UI screen
 | Screen | Primary action | Hotkeys | Mockup variations | Chosen | Eval avg |
 |---|---|---|---|---|---|
 | Tank (main) | Feed / Clean | F C B W | A Cozy / B Cottage room / C Journal | leaning B | |
-| Food shop | Buy food | | A book tab / B counter / C ladder | | |
-| Tank upgrades | Upgrade | | (same as food shop) | | |
-| Coupons | Buy coupon | | A book page / B coupon box / C coupon book | | |
+| Food shop | Buy food | | A book tab / B counter / C ladder / D book + B cards | **D** (2026-12-06) | |
+| Tank upgrades | Upgrade | | (same as food shop) | **D** | |
+| Coupons | Buy coupon | | A book page / B coupon box / C coupon book / D book + tickets | **D** | |
 | Skins | Equip skin | | | | |
 | Games book → Word game | Guess | letters, Enter, Backspace, Esc back | A single page / B sideways spread / C book + keyboard tray | **C** (2026-12-05) | |
 
@@ -85,4 +85,4 @@ Mockup: `docs/mockups/shop-coupons-mockup.html` — https://claude.ai/artifact/A
 - **A — Shop in the book:** the games book's Shop tab; Food/Tank toggle, all 6 tiers as rows (next lit, later greyed with price). Coupons = a ribbon page of rows + "Bought" tab.
 - **B — Counter + coupon box:** a wooden sheet slides up; one card per track showing now → next with one big Buy + 6 progress pips. Coupons = a wooden box of perforated ticket cards (Cadence-style cards), "My coupons" tab.
 - **C — Ladder + coupon book:** Food and Tank ladders side by side. Coupons = a tear-off coupon book, one big coupon per swipe; bought ones become stamps in an album.
-- Decision & why — pending Dean.
+- **Chosen: D = A's place + B's design (Dean 2026-12-06).** Shop lives in the games book (Shop tab). The Shop page stacks a Food card and a Tank card (now → next, 6 pips, one big Buy). Coupons are a page in the same book, drawn as B's ticket cards in a 2-column grid with Buy / My coupons tabs. The COUPONS button opens the book straight to that page.

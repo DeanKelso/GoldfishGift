@@ -168,3 +168,6 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Claude's call — review:** the fainted look is belly-up near the surface, slightly pale, slow bob, with **X eyes**. The flip alone barely read, because the sprite looks almost the same upside down. Knobs: `faint/float_px, drift_speed, bob_*, flip_speed, pale, tap_radius`. Taps elsewhere in the water do nothing while he's fainted. Junk and bubbles still work. Enter = Revive, Esc = Not yet.
 - Card is its own sub-scene (`src/care/revive_card.tscn`): edit the text in the Inspector. The Revive button text is a template, and `%d` becomes the cost.
 - Ping to Dean on faint/revive comes with M4 alerts.
+
+## 2026-12-06 — Shop + coupons: D (book + B cards)
+- Dean: "I kinda like the shop in the book but with the design of B." Shop = the games book's Shop tab, with the Food and Tank cards stacked on one page (now → next, 6 pips, one big Buy). Coupons = a page in the same book, as ticket cards in a 2-column grid (Buy / My coupons). The COUPONS button opens the book to that page. Mockup D: https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg

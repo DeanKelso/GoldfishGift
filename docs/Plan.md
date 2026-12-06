@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean picks shop/coupons mockup · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — plan the shop build (D) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -128,7 +128,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] Tap him → revive card ("Revive for N coins") → he flips back, hungry, she feeds him
   - [ ] (Dean) Playtest: F3 → Needs → Faint now, tap him, revive, feed
 - [x] (Claude) SHOP + coupons box mockups (3 variations) — [live](https://claude.ai/artifact/AYEYYze1VpzYpoM9ZguyNg)
-  - [ ] (Dean) Pick a variation (or mix: e.g. shop from one, coupons from another)
+  - [x] (Dean) Picked **D**: shop in the book (Shop tab) with B's cards; coupons page in the book as ticket cards
 - [ ] (Claude) SHOP: food tiers (6) + tank upgrades (6, unlocks + multipliers)
 - [ ] (Claude) Coupons box: per-coupon prices, +25% per repeat, bought list kept forever
 - [ ] (Claude) Ball (unlocks at small bowl): flick in, floats, Gilligin bonks it
