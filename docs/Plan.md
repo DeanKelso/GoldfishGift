@@ -4,8 +4,8 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M2 — Dean playtests the finished word game in Godot (F3 → Debug → Reset today's Wordle to replay); then Dean's content + Android/iPhone checks
-**Next up:** iPhone test (Dean, tomorrow) · word board + keyboard tray
+**Now:** M3a — coin pacing sim (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
 | Mockup | What | Link |
@@ -13,7 +13,7 @@ Deadline: **ship Dec 23** (Dec 24 buffer).
 | v1 tank screen (3 layouts) | First layout options A/B/C | [file](mockups/tank-screen-mockup.html) · [live](https://claude.ai/artifact/59VZwcLHPGNtApnSDePWba) |
 | **v2 layout editor (current)** | Magikarp split + cottage room; Dean's saved layout | [file](mockups/tank-screen-v2.html) · [live](https://claude.ai/artifact/8iHhz6mjDYDWJtSkwcoiRQ) |
 | **Games book + word game (C chosen)** | Book menu, page turn, word page + keyboard tray | [file](mockups/word-book-mockup.html) · [live](https://claude.ai/artifact/EYezPMCShiHLPcfTyX7fnH) |
-| Shop / coupons (save-slot cards) | — | to do (M3) |
+| Shop / coupons box | — | to do (M3a) |
 
 ---
 
@@ -22,7 +22,7 @@ Deadline: **ship Dec 23** (Dec 24 buffer).
 - [x] (Claude) v1 + v2 mockups; (Dean) saved layout v2
 - [x] (Both) Word game rules decided
 
-## M1 — Prove it runs on iPhone (risk 1) · target Dec 8
+## M1 — Prove it runs on iPhone (risk 1)
 Mockup: v2 layout (greybox only, no art)
 - [x] (Claude) Godot 4.7 project skeleton, feature folders, `.gitignore` — done when: opens in editor, runs empty scene
 - [x] (Claude) `git init` + first commit + pre-commit hook running quick tests — done when: commit blocked on a failing test
@@ -49,7 +49,7 @@ Mockup: v2 layout (greybox only, no art)
 - [ ] (Dean) Test on an iPhone: Safari + Add to Home Screen, FPS, touch, audio, save after closing
 - [ ] (Both) Gate: iPhone OK → continue · not OK → rethink platform
 
-## M2 — Word game playable · target Dec 11
+## M2 — Word game playable
 Mockup: [games book v2, layout C](mockups/word-book-mockup.html) · Design: Design-Doc §5 Word game · All UI as editable scenes (studio UI-UX rule)
 Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [x] (Claude) Games book mockups A/B/C → (Dean) picked C; v2 book look + page turn; tile contrast up
@@ -88,26 +88,46 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
   - [x] F3 → Debug → "Reset today's Wordle" (keeps coins)
   - [x] (Dean) Playtest the fixes in Godot
 
-## M3 — Care loop + economy · target Dec 15
-- [ ] (Claude) Hunger + dirt meters decaying in real time (tunable), offline catch-up
-- [ ] (Claude) Food box on shelf: pick up, drag over water, shake to sprinkle
-- [ ] (Claude) Junk spawns in tank; tap to clean
-- [ ] (Claude) Ball as scene object (grab, drop in, physics)
-- [ ] (Claude) Idle coins (happiness × food × tank multipliers), offline earnings
-- [ ] (Claude) Food shop tiers (top = "the best food")
-- [ ] (Claude) Tank upgrades: bag → small bowl → big bowl → small tank → big tank → cottagecore tank
-- [ ] (Claude) Coupon shop (save-slot cards), first = 1000 coins, escalating prices — mockup first
-- [ ] (Claude) Death + revive (coin cost, coupons never lost)
-- [ ] (Both) Coin pacing sheet: days to each coupon (risk 2)
+## M3a — Care loop + economy core
+Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), then sprinkle feel, then the rest.
+- [ ] (Claude) **Coin pacing sim** (risk 2): `design/economy/*.json` (income, coupons, food, tanks) + `tools/pacing_sim` prints days-to-each-coupon for a "2 visits + daily word" player — done when: Dean reviews the table
+- [ ] (Dean) Review pacing table, adjust prices/rates
+- [ ] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, offline catch-up on sim clock
+- [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk
+- [ ] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin eats until full; leftovers → junk (knobs: sensitivity, flakes/shake, sink speed)
+- [ ] (Dean) Tune sprinkle feel on F3
+- [ ] (Claude) Junk: grime + rare silly items (+ rare unlock junk, e.g. present), spawn tied to dirt, tap to clean, pays once
+- [ ] (Claude) Idle coins + offline earnings (cap ~12 h) + "while you were away: +N"
+- [ ] (Claude) Care tips: feeding pays by hunger, junk pays once, ball tips daily-capped
+- [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)
+- [ ] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost)
+- [ ] (Claude) SHOP + coupons box mockups (2–4 variations) → (Dean) picks
+- [ ] (Claude) SHOP: food tiers (6) + tank upgrades (6, unlocks + multipliers)
+- [ ] (Claude) Coupons box: per-coupon prices, +25% per repeat, bought list kept forever
+- [ ] (Claude) Ball (unlocks at small bowl): flick in, floats, Gilligin bonks it
+- [ ] (Dean) Playtest M3a
 
-## M4 — Alerts + safety (risks 3 & 5) · target Dec 17
+## M3b — Cosmetics
+- [ ] (Claude) Decoration spots per tank tier + decorations in SHOP (~150–600): dragon/castle, plants + rocks, book nook, lights + bubbles
+- [ ] (Claude) Wardrobe: skins (gold, dragon-fin) + accessories (Christmas hat, crown) layered
+- [ ] (Claude) Unlocks: dragon-fin from a dragon special word, hat from present junk, crown when everything is maxed
+- [ ] (Dean) Playtest M3b
+
+## M3c — More games
+Each pays one big daily win + small repeat wins.
+- [ ] (Both) Andrix: Dean shares folder/site → decide port vs. embed
+- [ ] (Claude) Word search (themed words, reuses word lists)
+- [ ] (Claude) Peg Pop (original peg-board shooter)
+- [ ] (Dean) Playtest M3c
+
+## M4 — Alerts + safety (risks 3 & 5)
 - [ ] (Both) Decide webhook safety: Cloudflare Worker proxy vs. hidden injection
 - [ ] (Dean) Make private Discord server + webhook
 - [ ] (Claude) Alerts: purchase, near big purchase, level-up/big upgrade, died/revived, special word solved
 - [ ] (Claude) Daily save backup to Discord + hidden restore import
 - [ ] (Dean) Test alerts arrive on your phone
 
-## M5 — Art + polish · target Dec 21
+## M5 — Art + polish
 - [ ] (Both) Find free itch.io packs (cottagecore, aquarium, pixel UI)
 - [ ] (Claude) Asset manifest + swap placeholders for packs
 - [ ] (Claude) Gilligin gold skin + skins system (1 skin for launch)
@@ -115,15 +135,14 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 - [ ] (Claude) Juice: splashes, coin pops, sounds
 - [ ] (Claude) Home-screen icon + splash "Your goldfish is waiting"
 
-## M6 — Ship · Dec 22–23
+## M6 — Ship
 - [ ] (Dean) Full playtest on iPhone, 2 days of real play
 - [ ] (Claude) Fix list from playtest
 - [ ] (Dean) Schedule first 7 days of words
 - [ ] (Dean) Make the QR code gift card
-- [ ] (Both) Final deploy Dec 23 🎁
+- [ ] (Both) Final deploy 🎁
 
 ## Parking lot
-- Peg mini-game (Peggle-style, original) — after Christmas, or if ahead of schedule
 - Dean's custom pixel art update
 - More skins (dragon-fin skin!), tank decorations
 - Fish name/skin choices for her

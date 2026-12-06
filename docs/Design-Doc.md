@@ -27,16 +27,30 @@ Optional grind: physics-ball play, word mini-game rounds.
 | 6 | Two mini-games (word + peg) built in time | 4 | 2 | 8 | Build one first; second is first cut if behind | Untested |
 
 ## 5. Mechanics
-- **Needs:** Hunger + Dirt meters decay over real time (tunable rates). Happiness derived from them.
-- **Diegetic care (no care buttons):** feed = pick up the food box from the cottage shelf, drag over the water and shake (wiggle) to sprinkle; clean = tap junk items that spawn in the tank; ball = an object in the scene she grabs and drops in.
-- **Coins:** idle rate × happiness × food multiplier × tank multiplier; plus care-action and play bonuses; word game payouts (daily puzzle + paid extra rounds).
-- **Food shop:** tiers, top tier = "the best food." Better food → more happiness + coin multiplier.
-- **Tank upgrades:** plastic bag → small bowl → big bowl → small tank → big tank → cottagecore tank. Raises coin rate, visible progress.
-- **Physics ball:** tap/flick ball in tank, fish interacts → happiness + small coins.
-- **Death & revive:** neglect too long → dies (alert Dean). Revive costs coins (% of coins and/or growing flat price, maybe tank/food tier loss — tunable). **Bought coupons are never lost.**
-- **Coupon shop:** first coupon costs **1000 coins** (starting value); prices escalate per repeat purchase (tunable).
-  attention → 1 picture → $5 → drugas → 1 spicy picture → whatever you want → something I don't want to do.
-- **Skins:** Gilligin has multiple skins, starting with normal gold. (How she gets more — TBD.)
+- **Needs (decided 2026-12-05):** she checks in **~2× a day**. Hunger lasts ~12 h at basic food, dirt builds slower (~24 h). Happiness comes from hunger + dirt + ball play. Shown as 3 small pixel meters on the info card (food, sponge, heart) **plus** Gilligin's mood/motion and water murkiness.
+- **Diegetic care (no care buttons):** feed = pick up the food box from the cottage shelf, drag over the water, **wiggle side to side** — each direction change over water drops a pinch (knobs: sensitivity, flakes per shake, sink speed). Gilligin eats until full; **uneaten flakes sink and become junk**. Clean = tap junk: mostly grime (poop, algae, old flakes) + rare silly items (sock, boot, tiny dragon toy) that pay a bonus; spawn tied to dirt. Ball = an object she grabs and drops in.
+- **Coins — income mix (Dean):** **games ~60% · care ~30% · idle ~10%**. Target ≈ 330 coins/day from a normal day of play (word ≈ 200) → a cheap coupon every ~3–5 days, big ones need saving.
+  - **Games:** each game pays **one big win per day**, then a small payout for every later win.
+  - **Care:** pays only when needed — feeding pays by how hungry he was (full fish = 0), each junk pays once, ball bonks pay a tiny tip with a daily cap.
+  - **Idle:** rate × happiness × food × tank multipliers; **earns offline, capped at ~12 h**; "while you were away: +N" on open.
+- **Food shop:** **6 tiers, matching the tanks**; top tier = "the best food." Better food → hunger lasts longer, feeding pays more, more happiness.
+- **Tank upgrades (do all three: coins + unlocks + space for cosmetics):** starting ladder, all in a data file —
+  bag (feed + clean) ×1.0 → small bowl (**ball**) ×1.2 → big bowl (1 decor spot) ×1.4 → small tank (+2 decor spots) ×1.7 → big tank (2nd toy / skins) ×2.0 → cottagecore tank ×2.5. Bigger tank = dirt builds slower + idle pays more.
+- **Physics ball:** drag + flick it in; it floats and bobs; Gilligin swims over and nose-bonks it → happiness + tiny capped tips.
+- **Death & revive (soft):** after ~24 h at zero hunger he **faints** (belly-up). Revive ≈ 20% of her coins; **no tiers lost**; Dean is pinged. **Bought coupons are never lost.**
+- **Cosmetics (in for Christmas, Dean 2026-12-05):** placeholder art, swappable IDs.
+  - **Decorations:** **fixed spots per tank tier** (tap a spot → pick an item); bought with coins, **~150–600** each. Kinds: dragon ornament / castle · plants + rocks · book/reading-nook items (tiny sunken bookshelf, teacup) · lights + bubbles.
+  - **Skins (fish body) + accessories (worn on top of any skin)** — **all earned, none bought**; equipped in a **wardrobe** (no skins shop):
+    - Normal gold — default skin
+    - Dragon-fin — skin, earned by **solving a dragon special word** (Dean schedules it)
+    - Christmas hat — accessory, found in a **wrapped present that spawns as rare junk**; tap to open
+    - Crown ("royal") — accessory, earned when **everything is maxed** (top tank + top food)
+  - **Rare junk can hold unlocks** (presents etc.), so cleaning sometimes gives cosmetics.
+- **Shop entry:** **SHOP** button (left of PLAY) and the **coupons box** (right of PLAY). Mockups: Claude proposes 2–4 variations (no refs).
+- **Coupon shop:** each coupon has **its own base price**; each repeat buy raises that coupon's price **~25%** (tunable). Starting prices (Dean 2026-12-05, pacing sim to check; ~330 coins/day):
+  - Everyday (1–2 days): compliment 300 · attention 400 · snack of her choice 500 · back rub (10 min) 600 · something Dean makes for her 700 · dragon movie night 800
+  - Saving (4–30 days): 1 picture 1,300 · $5 1,700 · drugas 2,500 · 1 spicy picture 3,500 · whatever you want 7,000 · something I don't want to do 10,000
+- **Skins:** see Cosmetics above.
 - **Alerts to Dean (Discord):** any purchase; coins nearing a big purchase (so he can prepare); level-ups / big upgrades (tank tier, food tier); fish died / revived; daily save backup.
 - **Dragons (recurring theme):** she loves dragons — add *How to Train Your Dragon*-style nods **often**: dragon plush on the shelf, dragon tank ornament, dragon-fin fish skin, dragon-themed coupon art, "you can't ride a dragon" joke. Use our own original art (fan nods, not copied HTTYD assets).
 - **Word game (Wordle-style, built first):** one free daily puzzle, big payout scaled by fewer guesses. Hint button at top reveals one letter — one purchase per day (coins). Fail → Gilligin looks sad + a very small consolation payout. Answers: hand-picked common-word list + **special words** (inside jokes like "drugas", dragon/fish/book/dog words) — any length, bonus coins + celebration + ping Dean. Valid guesses: large public-domain word list (e.g. ENABLE); special words always valid. Exactly **one puzzle per day** (no extra rounds). Guesses = word length + 1 (5→6, 6→7; tunable). New day unlocks at **4:00 AM** her local time (tunable). **Dean can schedule the next days' words manually** (schedule file date → word, plus a `tools/` script to set & publish).
@@ -46,7 +60,7 @@ Optional grind: physics-ball play, word mini-game rounds.
   - **Special word celebration:** confetti in the book + Gilligin happy spin + a custom message per word (Dean writes them, e.g. "DRUGAS!! 🐉").
   - **Coins (starting values, tunable):** win = 120 + 40 per unused guess; loss = 10; hint costs 40; special word ×2.
 - **Rotating compliments (this project only):** lots of little compliments that rotate, shown in free-text spots around the game (e.g. under the countdown, on the contents page, in Gilligin's bubbles). One list in `design/compliments.json`, picked at random without repeats until the list runs out. Dean decides which spots get them and writes or approves the lines.
-- **Peg mini-game (Peggle-style):** aim & shoot a ball through a peg board for coins. Original version (our own art/board), fits the physics-ball theme. Added 2026-12-04 — with Christmas deadline, word game vs. peg game priority TBD.
+- **More games before Christmas (Dean 2026-12-05):** Peg Pop (original peg-board shooter), Word search (themed words from our lists), and **Andrix** — Dean's own web game made for her (port vs. embed TBD once Dean shares it). Each pays one big daily win + small repeat wins.
 
 ## 6. Controls & Hotkeys
 Touch-first (iPhone). Desktop hotkeys for Dean's testing: F1 tuning panel, R reset save, T time-skip, F3 FPS. Hidden on-phone admin gesture → tuning/restore.
@@ -67,16 +81,14 @@ Medium-detail pixel art, cottagecore with slight alt edge, bookish + animal touc
 Godot 4 (Compatibility renderer, single-threaded web export, PWA) → GitHub Pages. Save: local (user://) + daily/event backup to Dean's Discord as a file; hidden restore import. Alerts: Discord webhook. Tuning: data file + reusable `_Studio/05-Library/godot` tuning panel.
 
 ## 12. Milestones
-- **Wk 1 (Dec 4–10):** this doc, mockup, **iPhone test (risk 1)**, tank + feed/clean + coins + save + alerts.
-- **Wk 2 (Dec 11–17):** food shop, tank upgrades, coupons, death/revive, ball, word game.
-- **Wk 3 (Dec 18–23):** art packs, polish, tuning, playtest, buffer.
+- **Order:** M0 design → M1 iPhone proof → M2 word game → M3a care + economy → M3b cosmetics + skins → M3c more games → M4 alerts + safety → M5 art + polish → M6 ship. No milestone dates; only the Christmas ship deadline.
 - **Post-Christmas:** Dean's custom art, maybe decorations.
 
 ## 13. Out of Scope
-Multiple fish, fish growth stages, decorations (maybe later), extra mini-games, accounts, social, in-app real payments (Dean pays rewards manually).
+Multiple fish, fish growth stages, accounts, social, in-app real payments (Dean pays rewards manually).
 
 ## 14. Open Questions
 - Webhook safety: GitHub Pages on a free account needs a **public** repo, and bots scrape Discord webhook URLs from public code. Options: tiny free Cloudflare Worker proxy holding the secret, or build-time injection with only the export published. Decide before risk 3.
 - Coupon escalation curve; prices of coupons after the first.
-- How skins are unlocked (buy with coins? milestone rewards?) and which skins.
+
 - Dean's extra style ideas (coming later).

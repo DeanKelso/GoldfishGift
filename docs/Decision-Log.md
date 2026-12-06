@@ -73,3 +73,17 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Tool:** `sh tools/snap.sh <scenario>` + `tools/scenarios/` (home, book_turn, word_game) replaces the throwaway snap scripts; copied into the studio test kit.
 - **Claude's call — review:** hint ghost letters clear once the word is done.
 - **Reversed?** PRE_COMMIT_TESTS=true default from earlier today → false.
+
+## 2026-12-05 — M3 interview: care loop + economy rules
+- **Decision / change (Dean):** check-ins ~2×/day (hunger ~12 h, dirt ~24 h); income games 60% / care 30% / idle 10%; a coupon every ~3–5 days, big ones need saving; each coupon has its own price, +~25% per repeat buy; soft death (faints after ~24 h at zero hunger, revive ~20% of coins, no tiers lost); offline idle capped ~12 h; games = one big daily win + small repeat wins; care pays only when needed; more games before Christmas; upgrades give coins + unlocks + cosmetic space; tank ladder draft accepted (ball at small bowl); **full cosmetics + skins shop in for Christmas** (was out of scope); shops open from SHOP + coupons box; Claude proposes shop mockups (no refs); wiggle to sprinkle; uneaten flakes become junk; 6 food tiers; junk = grime + rare silly items; ball = flick, Gilligin bonks it; meters on info card + fish mood.
+- **Claude's call — review:** the starting numbers (12 h / 24 h / 20% / 25% / tank multipliers ×1.0–×2.5) are guesses for the pacing sim to check.
+- **Reversed?** "Decorations — maybe later" (Out of Scope) → in.
+
+## 2026-12-05 — Coupons + cosmetics
+- **Decision / change (Dean):** coupon prices accepted as a starting point; cheap everyday coupons added (compliment, attention made cheap, snack, back rub, something Dean makes, dragon movie night). Skins: normal gold, dragon-fin (solve a dragon special word); accessories over any skin: Christmas hat (from a present that spawns as rare junk), crown (everything maxed). All earned, none bought → wardrobe, no skins shop. Rare junk can hold unlocks. Decorations: fixed spots per tank, bought ~150–600; dragon/castle, plants + rocks, book nook, lights + bubbles. Milestone dates removed; only the Dec 23 ship deadline stays.
+- **Claude's call — review:** prices compliment 300, attention 400, snack 500, back rub 600, something Dean makes 700, dragon movie night 800.
+- **Reversed?** "skins shop" → wardrobe of earned skins; attention 1,000 → 400.
+
+## 2026-12-05 — More games + plan re-cut
+- **Decision / change (Dean):** Peg Pop, Word search and Andrix (his own web game) go in before Christmas. Coin pacing sim comes first in M3a. M3 re-cut into M3a / M3b / M3c in Plan.md.
+- **Reversed?** Peg game moved from the parking lot into M3c.
