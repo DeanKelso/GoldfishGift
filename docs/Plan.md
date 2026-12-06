@@ -112,8 +112,13 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Claude) **Gold poop** (replaces feed tips): after eating he poops gold nuggets that sink; tap = coins. Grime pays 0; rare items + gold poop pay. Count rare finds for the collection list
 - [ ] (Dean) Playtest gold poop: feed him (or F3 → Gold → Poop a full meal now), tap nuggets; tune care.json feed_pay_full / poop_delay_secs / nugget_value + `junk/gold_*`
 - [ ] (Claude) Ball tips daily-capped (with the ball)
-- [ ] (Claude) **Book rework**: one book root that owns every position (moving/raising the book moves everything), 2-page art with the left page hidden off screen made explicit; page content anchored to the right page — plan + structure mock first
-- [ ] (Claude) Food box + shelf items freely placeable by Dean in the editor (nothing snapping back)
+- [ ] **Book rework** — structure: [book-and-room-structure.md](mockups/book-and-room-structure.md)
+  - [x] (Claude) Structure plan: BookRig (only thing that moves) → Spread (2 pages, left hangs off screen) → RightPage holds all content
+  - [ ] (Dean) Book art: use the Book.png-style pixel spread as a texture (if you own it) or keep code-drawn?
+  - [ ] (Claude) Regression test first: children stay inside Spread / content inside RightPage after raise + at 3 screen sizes
+  - [ ] (Claude) Rebuild GamesBook to the structure; raise = BookRig only; knobs under `book/`
+  - [ ] (Dean) Playtest the book
+- [ ] (Claude) Room objects as real nodes Dean can drag in the editor: Window, Shelf (+Books), Plant, Figurine (now drawn in code); FoodBox home = wherever it's dropped
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)
 - [ ] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost)
 - [ ] (Claude) SHOP + coupons box mockups (2–4 variations) → (Dean) picks
