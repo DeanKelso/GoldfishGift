@@ -46,6 +46,18 @@ static func junk_config(g: GameState) -> Dictionary:
 		clean_per_junk = 100.0 / maxf(1.0, float(care.get("junk_per_dirt", 8.0)))}
 
 
+## Idle coin config (see Idle) for the fish's current food and tank tier.
+static func idle_config(g: GameState) -> Dictionary:
+	var care := read("care.json")
+	return {idle_per_hour = float(care.get("idle_per_hour", 2.0)),
+		food_mult = float(_tier(tiers("food.json"), g.food_tier).get("coin_mult", 1.0)),
+		tank_mult = float(_tier(tiers("tanks.json"), g.tank_tier).get("coin_mult", 1.0)),
+		offline_cap_secs = float(care.get("offline_cap_hours", 12.0)) * 3600.0,
+		bubble_value = int(care.get("bubble_value", 5)), max_bubbles = int(care.get("max_bubbles", 12)),
+		pile_chance = float(care.get("pile_chance", 0.15)), pile_bonus = float(care.get("pile_bonus", 0.5)),
+		pile_min = int(care.get("pile_min", 10))}
+
+
 static func _tier(list: Array[Dictionary], i: int) -> Dictionary:
 	return list[clampi(i, 0, list.size() - 1)] if not list.is_empty() else {}
 

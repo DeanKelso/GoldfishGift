@@ -117,3 +117,14 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Built:** junk in the tank. Dirt makes junk (8 items clean → fully dirty, plus rotted flakes); items lie on the sand, tap one to clean it: bubble pop, coins fly up from the spot, clean +12.5. Kinds in `design/economy/junk.json`: poop/algae/old flakes (common, 5 coins), sock/boot (3×), tiny dragon toy (5×), present (2×, holds the Christmas hat, spins Gilligin + confetti, never spawns again once found). Tank coin_mult scales junk pay.
 - **Claude's call — review:** max 12 junk in the tank (rest waits); weights 40/30/20/3/3/2/1.5; placeholder pixel art in code (`JunkArt`, ids match junk.json); junk art 4 px per pixel, tap radius 22 px, lies within 12 px of the sand top (deeper went under the bottom buttons); debug "Clean to 0" now also drops the junk that dirt would make; "Feed + clean" clears junk. The present can sit under the "Daily word ready" badge at the far left.
 - **Reversed?** shake 14 px / 3 flakes → 30 px / 2 flakes + warm-up.
+
+## 2026-12-05 — Junk spread + idle coin presentation
+- **Change (Dean):** junk shouldn't all sit on the bottom → spread through the water, bobbing gently (`junk/top_gap_px`, `junk/bob_px`, `junk/bob_speed`).
+- **Decision (Dean):** away coins = **coin bubbles only, drifting around** until popped (never lost); **coin piles = rare bonus**; live idle coins pop a small "+1".
+- **Claude's call — review:** ~5 coins per bubble, max 12 bubbles (bigger value if more); pile chance 15% per away payout, bonus = 50% of the payout (min 10). All in `care.json`.
+- **Reversed?** "while you were away" card idea → bubbles in the tank.
+
+## 2026-12-05 — Idle coins built
+- **Built:** `src/economy/idle.gd` (13 tests). Away coins → coin bubbles drifting through the water (tap to pop, coins fly up, saved until popped); rare bonus pile on the sand; live idle coins pop "+N" from Gilligin.
+- **Claude's call — review:** a fainted Gilligin earns no live idle coins; bubbles 14 px radius and wander 30 px (`idle/*` knobs); the pile is drawn 2× and kept out of the left 30% of the tank (badge); away coins are worked out with the 12 h cap by scaling happiness evenly over the time away.
+- **Reversed?** no

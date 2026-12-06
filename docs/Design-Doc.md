@@ -32,7 +32,7 @@ Optional grind: physics-ball play, word mini-game rounds.
 - **Coins — income mix (Dean):** **games ~60% · care ~30% · idle ~10%**. Target ≈ 330 coins/day from a normal day of play (word ≈ 200) → a cheap coupon every ~3–5 days, big ones need saving.
   - **Games:** each game pays **one big win per day**, then a small payout for every later win.
   - **Care:** pays only when needed — feeding pays by how hungry he was (full fish = 0), each junk pays once, ball bonks pay a tiny tip with a daily cap.
-  - **Idle:** rate × happiness × food × tank multipliers; **earns offline, capped at ~12 h**; "while you were away: +N" on open.
+  - **Idle:** rate × happiness × food × tank multipliers; **earns offline, capped at ~12 h**; away coins wait in the tank as **coin bubbles that drift around** until she taps to pop them (never lost); now and then a **coin pile** lies on the sand as a rare bonus. While she's playing, idle coins pop a small "+1" from Gilligin up to the counter (Dean, 2026-12-05).
 - **Food shop:** **6 tiers, matching the tanks**; top tier = "the best food." Better food → hunger lasts longer, feeding pays more, more happiness.
 - **Tank upgrades (do all three: coins + unlocks + space for cosmetics):** starting ladder, all in a data file —
   bag (feed + clean) ×1.0 → small bowl (**ball**) ×1.2 → big bowl (1 decor spot) ×1.4 → small tank (+2 decor spots) ×1.7 → big tank (2nd toy / skins) ×2.0 → cottagecore tank ×2.5. Bigger tank = dirt builds slower + idle pays more.

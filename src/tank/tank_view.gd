@@ -10,12 +10,21 @@ signal ate(flakes: int)
 signal rotted(flakes: int)
 ## She tapped junk item [param index] (of [member junk]).
 signal junk_tapped(index: int)
+## She popped coin bubble [param index] (of [member coin_bubbles]).
+signal bubble_popped(index: int)
+## She tapped the coin pile.
+signal pile_tapped
 
 const FLAKE := Color("#e05a3a")
+const COIN := Color("#f4c542")
+const COIN_DARK := Color("#b8860b")
 
 var fish: Fish
 var flakes := FlakeField.new()
 var hungry := true  # set by main from the hunger meter
+var coin_bubbles: Array = []  # main points this at GameState.coin_bubbles ({value, x, y})
+var coin_pile := 0  # coins in the bonus pile on the sand (0 = none)
+var coin_pile_x := 0.5
 var junk: Array = []  # main points this at GameState.junk ({kind, x, y}, 0..1 across the sand)
 var _bubbles: Array = []
 var _t := 0.0
@@ -63,9 +72,16 @@ func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		var p := (e as InputEventMouseButton).position
 		var hit := junk_at(p)
+		var bubble := bubble_at(p)
 		if hit >= 0:
 			pop_at(junk_pos(junk[hit]))
 			junk_tapped.emit(hit)
+		elif bubble >= 0:
+			pop_at(bubble_pos(coin_bubbles[bubble]))
+			bubble_popped.emit(bubble)
+		elif coin_pile > 0 and p.distance_to(pile_pos() + Vector2(0, -8.0 * _pile_scale())) <= 12.0 * _pile_scale():
+			pop_at(pile_pos())
+			pile_tapped.emit()
 		else:
 			fish.call_to(p)
 		accept_event()
@@ -80,6 +96,37 @@ func junk_pos(j: Dictionary) -> Vector2:
 	var bob := sin(_t * _tune("junk/bob_speed", 1.2, {min = 0.0, max = 10.0, desc = "How fast junk bobs in the water."}) + float(j.x) * 17.0) 			* _tune("junk/bob_px", 2.0, {min = 0.0, max = 20.0, unit = "px", desc = "How far junk bobs up and down."})
 	return Vector2(lerpf(w.position.x + margin, w.end.x - margin, float(j.x)),
 		lerpf(top, flake_floor(), float(j.y)) + bob)
+
+
+## Where a coin bubble is right now: wandering slowly around its spot in the water.
+func bubble_pos(b: Dictionary) -> Vector2:
+	var w := water_rect().grow(-_bubble_r() - 6.0)
+	var seed := float(b.x) * 13.0 + float(b.y) * 7.0
+	var sp := _tune("idle/drift_speed", 0.35, {min = 0.0, max = 5.0, desc = "How fast coin bubbles wander."})
+	var amp := _tune("idle/drift_px", 30.0, {min = 0.0, max = 200.0, unit = "px", desc = "How far coin bubbles wander from their spot."})
+	var home := w.position + w.size * Vector2(float(b.x), float(b.y))
+	var p := home + Vector2(sin(_t * sp + seed), cos(_t * sp * 0.7 + seed * 1.3)) * amp
+	return p.clamp(w.position, w.end)
+
+
+## Index of the coin bubble under [param p] (topmost first), or -1.
+func bubble_at(p: Vector2) -> int:
+	var r := _bubble_r() + _tune("idle/tap_slack_px", 8.0, {min = 0.0, max = 40.0, unit = "px", desc = "Extra room around a coin bubble that still pops it."})
+	for i in range(coin_bubbles.size() - 1, -1, -1):
+		if p.distance_to(bubble_pos(coin_bubbles[i])) <= r:
+			return i
+	return -1
+
+
+## Bottom centre of the bonus coin pile, on the sand.
+func pile_pos() -> Vector2:
+	var w := water_rect()
+	# kept out of the far-left corner, where the "Daily word ready" badge sits
+	return Vector2(lerpf(w.position.x + w.size.x * 0.3, w.end.x - 24.0, coin_pile_x), flake_floor() + 4.0)
+
+
+func _bubble_r() -> float:
+	return _tune("idle/bubble_px", 14.0, {min = 4.0, max = 40.0, unit = "px", desc = "Radius of a coin bubble."})
 
 
 ## Index of the junk under [param p] (topmost first), or -1.
@@ -149,6 +196,16 @@ func _draw() -> void:
 	var px := _junk_px()
 	for j: Dictionary in junk:
 		JunkArt.draw(self, str(j.kind), junk_pos(j), px)
+	if coin_pile > 0:
+		_draw_pile(pile_pos())
+	var br := _bubble_r()
+	for b: Dictionary in coin_bubbles:
+		var c := bubble_pos(b)
+		draw_circle(c, br, Color(1, 1, 1, 0.18))
+		draw_arc(c, br, 0.0, TAU, 24, Color(1, 1, 1, 0.75), 1.5)
+		draw_circle(c, br * 0.5, COIN_DARK)
+		draw_circle(c, br * 0.4, COIN)
+		draw_rect(Rect2(c + Vector2(-br * 0.55, -br * 0.6), Vector2(3, 3)), Color(1, 1, 1, 0.8))
 	for b in _bubbles:
 		draw_rect(Rect2(b, Vector2(3, 3)), Color(1, 1, 1, 0.6))
 	for i in flakes.count():
@@ -157,6 +214,20 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, size.x, 4), Color(1, 1, 1, 0.35))
 	if Engine.is_editor_hint():
 		_draw_preview_fish()
+
+
+func _draw_pile(bottom: Vector2) -> void:
+	var k := _pile_scale()
+	var rows := [[-8, -4, 0, 4, 8], [-6, -2, 2, 6], [-4, 0, 4], [-2, 2]]
+	for r in rows.size():
+		for dx: int in rows[r]:
+			var c := bottom + Vector2(dx, -3 - r * 4) * k
+			draw_rect(Rect2(c - Vector2(3, 2) * k, Vector2(6, 4) * k), COIN_DARK)
+			draw_rect(Rect2(c - Vector2(2, 2) * k, Vector2(4, 3) * k), COIN)
+
+
+func _pile_scale() -> float:
+	return _tune("idle/pile_scale", 2.0, {min = 0.5, max = 5.0, desc = "How big the bonus coin pile is drawn."})
 
 
 func _draw_preview_fish() -> void:

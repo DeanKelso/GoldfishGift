@@ -11,6 +11,10 @@ var hunger: float = 100.0  # fullness: 100 = just fed, 0 = starving
 var clean: float = 100.0  # 100 = spotless, 0 = fully dirty
 var junk_due: float = 0.0  # junk the dirt has earned that is not in the tank yet
 var junk: Array = []  # junk lying in the tank: {kind, x, y} with x/y 0..1 across the sand
+var coin_bubbles: Array = []  # away coins waiting to be popped: {value, x, y} (x/y 0..1 seeds)
+var coin_pile: int = 0  # rare bonus pile on the sand, 0 = none
+var coin_pile_x: float = 0.5
+var idle_bank: float = 0.0  # live idle coins not yet a whole coin
 var unlocks: Array = []  # cosmetics found (e.g. "xmas_hat" from a present); kept on death
 var starving_secs: float = 0.0  # time spent at zero hunger; fainting is checked against it
 var fainted: bool = false
@@ -25,7 +29,8 @@ var compliments_seen: Array = []  # lines shown this pass through design/complim
 func to_dict() -> Dictionary:
 	return {version = VERSION, coins = coins, fish_name = fish_name, skin = skin,
 		hunger = hunger, clean = clean, junk_due = junk_due, junk = junk.duplicate(true),
-		unlocks = unlocks.duplicate(), starving_secs = starving_secs,
+		unlocks = unlocks.duplicate(), coin_bubbles = coin_bubbles.duplicate(true), coin_pile = coin_pile,
+		coin_pile_x = coin_pile_x, idle_bank = idle_bank, starving_secs = starving_secs,
 		fainted = fainted, food_tier = food_tier, tank_tier = tank_tier, last_seen_unix = last_seen_unix,
 		word = word.to_dict(), coupons_bought = coupons_bought.duplicate(true),
 		compliments_seen = compliments_seen.duplicate()}
@@ -53,6 +58,12 @@ static func from_dict(d: Dictionary) -> GameState:
 	var jk: Variant = d.get("junk", [])
 	if jk is Array:
 		g.junk = jk.duplicate(true)
+	var cb: Variant = d.get("coin_bubbles", [])
+	if cb is Array:
+		g.coin_bubbles = cb.duplicate(true)
+	g.coin_pile = int(d.get("coin_pile", 0))
+	g.coin_pile_x = float(d.get("coin_pile_x", 0.5))
+	g.idle_bank = float(d.get("idle_bank", 0.0))
 	var un: Variant = d.get("unlocks", [])
 	if un is Array:
 		g.unlocks = un.duplicate()

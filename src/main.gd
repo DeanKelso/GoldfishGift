@@ -8,6 +8,7 @@ const COMPLIMENTS_PATH := "res://design/compliments.json"
 var state: GameState
 var needs_cfg: NeedsConfig  # rebuilt when tiers or F3 economy numbers change
 var care_data: Dictionary  # design/economy/care.json, same refresh
+var idle_cfg: Dictionary  # Idle coin config (care.json + food/tank tier), same refresh
 var junk_cfg: Dictionary  # Junk rules config (junk.json + care.json + tank tier), same refresh
 var _rng := RandomNumberGenerator.new()
 var _autosave_left := 0.0
@@ -19,7 +20,8 @@ func _ready() -> void:
 	state = GameState.from_dict(SaveStore.read(save_path))
 	_rng.randomize()
 	_reload_economy()
-	Needs.catch_up(state, int(Time.get_unix_time_from_system()), needs_cfg)  # offline time (idle coins later)
+	_come_back(int(Time.get_unix_time_from_system()) - state.last_seen_unix,
+		Needs.catch_up(state, int(Time.get_unix_time_from_system()), needs_cfg))
 	Tune.changed.connect(func(id: String) -> void:
 		if id.begins_with(EconomyData.TUNE_PREFIX):
 			_reload_economy())
@@ -30,6 +32,8 @@ func _ready() -> void:
 	%FoodBox.shaken.connect($Tank.drop_flakes)
 	$Tank.ate.connect(_on_ate)
 	$Tank.junk_tapped.connect(_on_junk_tapped)
+	$Tank.bubble_popped.connect(_on_bubble_popped)
+	$Tank.pile_tapped.connect(_on_pile_tapped)
 	$Tank.rotted.connect(func(n: int) -> void:
 		Needs.add_leftover_junk(state, n, _care("junk_per_leftover_flake", 0.25)))
 	%GamesBook.setup(state, WordLists.load_from("res://design/words"))
@@ -46,6 +50,8 @@ func _ready() -> void:
 	Tune.command("Needs/Clean to 0", func() -> void: _set_needs(state.hunger, 0.0), KEY_NONE, "Makes the tank fully dirty.")
 	Tune.command("Needs/Everything to 0 (sad)", func() -> void: _set_needs(0.0, 0.0), KEY_NONE, "Hunger and clean to 0, so happiness is 0.")
 	Tune.command("Needs/Faint now", _faint_now, KEY_NONE, "Gilligin faints right away (to test revive).")
+	Tune.command("Idle/Away 8 hours", func() -> void: _away(8.0 * 3600.0), KEY_NONE, "Pretends she was away 8 hours: meters fall and coin bubbles appear.")
+	Tune.command("Idle/Coin pile now", _pile_now, KEY_NONE, "Drops a bonus coin pile on the sand.")
 	Tune.command("Junk/Spawn 5 junk", func() -> void: _add_junk(5.0), KEY_NONE, "Drops 5 random junk into the tank.")
 	Tune.command("Junk/Spawn a present", _spawn_present, KEY_NONE, "Puts a present in the tank (forgets the Christmas hat so it can be found again).")
 	Tune.command("Junk/Clear all junk", func() -> void: state.junk.clear(), KEY_NONE, "Removes all junk without paying.")
@@ -62,10 +68,17 @@ func show_state() -> void:
 
 
 func _process(dt: float) -> void:
-	Needs.advance(state, dt, needs_cfg)
+	var happy_secs := Needs.advance(state, dt, needs_cfg)
+	if not state.fainted:
+		var paid := Idle.bank_live(state, Idle.coins_from(happy_secs, idle_cfg))
+		if paid > 0:
+			_fly_coins(paid, $Tank.global_position + $Tank.fish.motion.pos - global_position)
 	if state.junk_due >= 1.0:
 		Junk.spawn(state, _rng, junk_cfg)
 	$Tank.junk = state.junk
+	$Tank.coin_bubbles = state.coin_bubbles
+	$Tank.coin_pile = state.coin_pile
+	$Tank.coin_pile_x = state.coin_pile_x
 	$Tank.hungry = not state.fainted and state.hunger < _care("full_at", 97.0)
 	_autosave_left -= dt
 	if _autosave_left <= 0.0:
@@ -98,6 +111,7 @@ func _reload_economy() -> void:
 	needs_cfg = EconomyData.needs_config(state)
 	care_data = EconomyData.read("care.json")
 	junk_cfg = EconomyData.junk_config(state)
+	idle_cfg = EconomyData.idle_config(state)
 
 
 func _care(key: String, fallback: float) -> float:
@@ -136,6 +150,37 @@ func _refill() -> void:
 	state.starving_secs = 0.0
 	state.fainted = false
 	show_state()
+
+
+## Back after [param away_secs]: the coins earned meanwhile wait in the tank as bubbles.
+func _come_back(away_secs: float, happy_secs: float) -> void:
+	if away_secs <= 0.0 or state.last_seen_unix <= 0:
+		return
+	var coins := floori(Idle.offline_coins(happy_secs, away_secs, idle_cfg))
+	Idle.add_away(state, Idle.away_payout(coins, _rng, idle_cfg), _rng)
+
+
+func _away(secs: float) -> void:
+	var happy_secs := Needs.advance(state, secs, needs_cfg)
+	var coins := floori(Idle.offline_coins(happy_secs, secs, idle_cfg))
+	Idle.add_away(state, Idle.away_payout(coins, _rng, idle_cfg), _rng)
+	show_state()
+
+
+func _pile_now() -> void:
+	Idle.add_away(state, {bubbles = [], pile = int(idle_cfg.pile_min)}, _rng)
+
+
+func _on_bubble_popped(i: int) -> void:
+	var from: Vector2 = $Tank.global_position + $Tank.bubble_pos(state.coin_bubbles[i]) - global_position
+	_fly_coins(Idle.pop_bubble(state, i), from)
+	save_game()
+
+
+func _on_pile_tapped() -> void:
+	var from: Vector2 = $Tank.global_position + $Tank.pile_pos() - global_position
+	_fly_coins(Idle.collect_pile(state), from)
+	save_game()
 
 
 func _add_junk(n: float) -> void:

@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean playtests junk + new shake effort · next: idle coins + offline payout (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean playtests idle coin bubbles + junk + shake · next: care tips (Claude) · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -100,7 +100,13 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Claude) Junk: grime + rare silly items (+ rare unlock junk, e.g. present), spawn tied to dirt, tap to clean, pays once — `src/care/junk.gd`, `design/economy/junk.json`
 - [ ] (Dean) Playtest junk: F3 → Junk → Spawn 5 / Spawn a present, tap them; tune `junk/*` knobs + weights in junk.json
 - [x] (Claude) Fix: Wordle board shrank on win (Dean's note) — room for countdown + compliment always kept
-- [ ] (Claude) Idle coins + offline earnings (cap ~12 h) + "while you were away: +N"
+- [x] (Claude) Idle coins + offline earnings (cap ~12 h) — Design-Doc §5 (Dean 2026-12-05):
+  - [x] Rules test-first (`src/economy/idle.gd`): rate × happiness × food × tank; offline capped 12 h; away coins split into bubbles (~5 each, max 12); rare pile bonus (chance + size in `care.json`)
+  - [x] Coin bubbles drift through the water, tap to pop → coins fly up; saved until popped
+  - [x] Rare coin pile on the sand, tap to collect
+  - [x] Live idle: whole coins pop "+1" from Gilligin to the counter
+  - [x] F3 debug: "Away 8 hours" (makes bubbles), knobs under `idle/`
+- [ ] (Dean) Playtest idle: F3 → Idle → Away 8 hours / Coin pile now, pop bubbles; tune `idle/*` knobs + care.json bubble/pile numbers
 - [ ] (Claude) Care tips: feeding pays by hunger, junk pays once, ball tips daily-capped
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)
 - [ ] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost)
