@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b84qkcpmtxe2d" path="res://src/book/games_book.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/book/page_turner.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://src/word/ui/keyboard_tray.tscn" id="3"]
+[ext_resource type="Script" path="res://src/book/book_art.gd" id="4"]
 
 [node name="GamesBook" type="Control" unique_id=1088918614]
 layout_mode = 3
@@ -30,128 +31,96 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.55)
 
-[node name="Book" type="Control" parent="." unique_id=757761583]
+[node name="BookRig" type="Control" parent="." unique_id=757761583]
 z_index = 1
 layout_mode = 1
-anchor_left = 0.03
-anchor_top = 0.05
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.2
 anchor_right = 0.9
-anchor_bottom = 0.585
-offset_left = 11.3
-offset_top = 130.8
-offset_right = 11.299988
-offset_bottom = 130.79999
+anchor_bottom = 0.74
+mouse_filter = 2
 
-[node name="Tabs" type="HBoxContainer" parent="Book" unique_id=1807186361]
-layout_mode = 0
+[node name="Spread" type="Control" parent="BookRig"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Tabs" type="HBoxContainer" parent="BookRig/Spread" unique_id=1807186361]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
 offset_left = 22.0
 offset_top = -34.0
-offset_right = 322.0
+offset_right = 310.0
 offset_bottom = 8.0
 mouse_filter = 0
 theme_override_constants/separation = 6
 
-[node name="Play" type="Label" parent="Book/Tabs" unique_id=1595404927]
-custom_minimum_size = Vector2(92, 0)
+[node name="Play" type="Label" parent="BookRig/Spread/Tabs" unique_id=1595404927]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 mouse_filter = 0
 theme_type_variation = &"BookTab"
 text = "Play"
 horizontal_alignment = 1
 
-[node name="Fish" type="Label" parent="Book/Tabs" unique_id=951026536]
-custom_minimum_size = Vector2(92, 0)
+[node name="Fish" type="Label" parent="BookRig/Spread/Tabs" unique_id=951026536]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 mouse_filter = 0
 theme_type_variation = &"BookTab"
 text = "Fish"
 horizontal_alignment = 1
 
-[node name="Shop" type="Label" parent="Book/Tabs" unique_id=188152105]
-custom_minimum_size = Vector2(92, 0)
+[node name="Shop" type="Label" parent="BookRig/Spread/Tabs" unique_id=188152105]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 mouse_filter = 0
 theme_type_variation = &"BookTab"
 text = "Shop"
 horizontal_alignment = 1
 
-[node name="Bookmark" type="ColorRect" parent="Book" unique_id=270219673]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 303.63
-offset_top = -11.74
-offset_right = 317.63
-offset_bottom = 18.26
-grow_vertical = 0
-color = Color(0.769, 0.271, 0.184, 1)
-
-[node name="Ribbons" type="VBoxContainer" parent="Book" unique_id=1324933197]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -25.940002
-offset_top = 23.495
-offset_right = 34.059998
-offset_bottom = 63.495
-grow_horizontal = 0
-scale = Vector2(0.8, 0.8)
-theme_override_constants/separation = 6
-
-[node name="Close" type="Button" parent="Book/Ribbons" unique_id=1974629742]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(60, 34)
-layout_mode = 2
-tooltip_text = "Close the book (Esc on the games list)"
-theme_type_variation = &"RibbonPurple"
-text = "X"
-alignment = 2
-
-[node name="Cover" type="Panel" parent="Book" unique_id=1389022244]
+[node name="BookArt" type="Control" parent="BookRig/Spread"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"BookCover"
-
-[node name="Stack" type="Panel" parent="Book" unique_id=408506191]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = 8.0
-offset_right = -5.0
-offset_bottom = -13.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"BookStack"
-
-[node name="PageTurner" parent="Book" unique_id=2078814456 instance=ExtResource("2")]
-unique_name_in_owner = true
-layout_mode = 1
-offset_left = 16.0
-offset_top = 8.0
-offset_right = -9.0
-offset_bottom = -17.0
-
-[node name="Gutter" type="ColorRect" parent="Book" unique_id=236716813]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 6.0
-offset_right = 18.0
-offset_bottom = -14.0
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.29, 0.169, 0.098, 1)
+script = ExtResource("4")
 
-[node name="Back" type="Button" parent="Book" unique_id=2001400856]
+[node name="LeftPage" type="Control" parent="BookRig/Spread"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 6.0
+offset_right = -3.0
+offset_bottom = -18.0
+mouse_filter = 2
+
+[node name="RightPage" type="Control" parent="BookRig/Spread"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 6.0
+offset_right = -9.0
+offset_bottom = -18.0
+
+[node name="PageTurner" parent="BookRig/Spread/RightPage" unique_id=2078814456 instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Back" type="Button" parent="BookRig/Spread/RightPage" unique_id=2001400856]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
@@ -159,16 +128,52 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -46.0
-offset_top = -50.0
-offset_right = -18.0
-offset_bottom = -22.0
+offset_left = -37.0
+offset_top = -33.0
+offset_right = -9.0
+offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 tooltip_text = "Back to the games list (Esc)"
 focus_mode = 0
 theme_type_variation = &"PageCaret"
 text = "<"
+
+[node name="Ribbons" type="VBoxContainer" parent="BookRig/Spread" unique_id=1324933197]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_top = 30.0
+offset_right = 22.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="Close" type="Button" parent="BookRig/Spread/Ribbons" unique_id=1974629742]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 30)
+layout_mode = 2
+tooltip_text = "Close the book (Esc on the games list)"
+theme_type_variation = &"RibbonPurple"
+text = "X"
+alignment = 2
+
+[node name="Bookmark" type="ColorRect" parent="BookRig/Spread" unique_id=270219673]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9
+anchor_top = 1.0
+anchor_right = 0.9
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -12.0
+offset_right = 7.0
+offset_bottom = 16.0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.769, 0.271, 0.184, 1)
 
 [node name="KeyboardTray" parent="." unique_id=1371798582 instance=ExtResource("3")]
 unique_name_in_owner = true

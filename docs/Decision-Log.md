@@ -142,3 +142,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Built:** `GoldPoop` (9 tests) + junk changes (gold nuggets pay their value, aren't dirt, ignore the tank limit; zero-weight kinds never spawn; collectable finds counted in `found`). Grime pays 0; sock/boot/dragon toy marked `collect`.
 - **Claude's call — review:** poop comes 4 s after he stops eating, a nugget every 1.2 s, up to 5 coins each; nuggets sink at 120 px/s and are drawn 1.5× bigger; gold = feed_pay_full (30) × share of hunger filled × food tier. With food_per_flake at 1.0 a full meal is ~25 flakes → ~7–8 gold.
 - **Reversed?** no
+
+## 2026-12-05 — Book rebuilt
+- **Decision (Dean):** book art code-drawn for now (refs in docs/Ref are style only).
+- **Built:** GamesBook → `BookRig` (only node that moves; drag it to set the resting spot) → `Spread` (anchors −1..1 of the rig: the left page hangs off screen) → `BookArt` (pixel cover, pages, border, corner marks, spine notch; Inspector: art_px, cover_*), `LeftPage` (empty), `RightPage` (PageTurner + back caret), Tabs / Ribbons / Bookmark anchored to the Spread. 4 layout tests at 3 screen sizes.
+- **Claude's call — review:** rig rests at 0.06–0.9 × 0.2–0.74 of the screen (close to where you had it); tabs 80 px wide; close ribbon 34×30 hugging the right edge; the page scenes still draw their own parchment panel on top of the art (the curl needs a page image), so the art's page border mostly shows around the edges.
+- **Reversed?** Cover/Stack/Gutter panels → one BookArt.

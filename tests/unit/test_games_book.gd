@@ -52,7 +52,7 @@ func test_visible_page_slot_is_on_top_for_taps() -> void:
 
 
 func test_book_rises_when_the_word_page_opens() -> void:
-	var b: Control = book.get_node("Book")
+	var b: Control = book.get_node("BookRig")
 	var base := b.offset_top
 	book._on_game_chosen("Wordle")
 	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
@@ -61,7 +61,7 @@ func test_book_rises_when_the_word_page_opens() -> void:
 
 
 func test_book_settles_back_down_on_the_games_list() -> void:
-	var b: Control = book.get_node("Book")
+	var b: Control = book.get_node("BookRig")
 	var base := b.offset_top
 	book._on_game_chosen("Wordle")
 	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
@@ -72,7 +72,7 @@ func test_book_settles_back_down_on_the_games_list() -> void:
 
 
 func test_reopening_starts_at_the_resting_spot() -> void:
-	var b: Control = book.get_node("Book")
+	var b: Control = book.get_node("BookRig")
 	var base := b.offset_top
 	book._on_game_chosen("Wordle")
 	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
@@ -139,13 +139,13 @@ func test_book_closes_by_itself_after_the_word_is_finished() -> void:
 func test_book_waits_for_the_page_turn_before_rising() -> void:
 	_setup_word("drake")
 	book.open()
-	var rest: float = book.get_node("Book").offset_top
+	var rest: float = book.get_node("BookRig").offset_top
 	Engine.time_scale = 1.0  # real speed, so the turn is still going a few frames in
 	book._on_game_chosen("Wordle")
 	await wait_frames(6)
-	assert_eq(book.get_node("Book").offset_top, rest, "book stays put while the page turns")
+	assert_eq(book.get_node("BookRig").offset_top, rest, "book stays put while the page turns")
 	assert_false(book.get_node("%KeyboardTray").visible, "no keyboard during the turn")
 	await wait_for_signal(book.get_node("%PageTurner").turned, 3.0)
 	await wait_seconds(Tune.whole("book/raise_ms", 250) / 1000.0 + 0.1)
-	assert_lt(book.get_node("Book").offset_top, rest, "book rises after the turn")
+	assert_lt(book.get_node("BookRig").offset_top, rest, "book rises after the turn")
 	assert_true(book.get_node("%KeyboardTray").visible)

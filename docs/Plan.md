@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — book rework plan + editor placement (Claude) · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean playtests the new book · next: room objects as editor nodes (Claude) · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -114,9 +114,9 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [ ] (Claude) Ball tips daily-capped (with the ball)
 - [ ] **Book rework** — structure: [book-and-room-structure.md](mockups/book-and-room-structure.md)
   - [x] (Claude) Structure plan: BookRig (only thing that moves) → Spread (2 pages, left hangs off screen) → RightPage holds all content
-  - [ ] (Dean) Book art: use the Book.png-style pixel spread as a texture (if you own it) or keep code-drawn?
-  - [ ] (Claude) Regression test first: children stay inside Spread / content inside RightPage after raise + at 3 screen sizes
-  - [ ] (Claude) Rebuild GamesBook to the structure; raise = BookRig only; knobs under `book/`
+  - [x] (Dean) Book art: code-drawn for now (`src/book/book_art.gd`, refs are style only)
+  - [x] (Claude) Regression test first (`test_book_layout.gd`): parts move together on raise; right page on screen, left page off; ribbons/tabs on the edges at 3 screen sizes
+  - [x] (Claude) Rebuild GamesBook to the structure; raise = BookRig only
   - [ ] (Dean) Playtest the book
 - [ ] (Claude) Room objects as real nodes Dean can drag in the editor: Window, Shelf (+Books), Plant, Figurine (now drawn in code); FoodBox home = wherever it's dropped
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)

@@ -1,5 +1,8 @@
-## The games book that PLAY opens. Layout lives in games_book.tscn (drag things in the editor);
-## the pages are their own scenes. This script only opens/closes and turns pages.
+## The games book that PLAY opens. Layout lives in games_book.tscn (drag things in the editor):
+## BookRig is the ONLY node that moves (place it where the book should rest; it slides up for the
+## keyboard). Inside it, Spread is the whole open 2-page book (left page hangs off screen) and
+## every page part is anchored to it; page content lives in RightPage.
+## The pages are their own scenes. This script only opens/closes and turns pages.
 ## Keys: Esc = back to the games list, or close the book from there. Click off the book = close.
 class_name GamesBook
 extends Control
@@ -14,7 +17,7 @@ signal word_finished(result: Dictionary)
 
 var _contents: Control
 var _word: Control
-var _rest_top := 0.0     # where you placed the Book in the editor
+var _rest_top := 0.0     # where you placed BookRig in the editor
 var _rest_bottom := 0.0
 var _raise: Tween
 var _tray_tw: Tween
@@ -38,8 +41,8 @@ func _ready() -> void:
 	%Close.pressed.connect(close)
 	%PageTurner.show_page(_contents)
 	%Back.hide()
-	_rest_top = $Book.offset_top
-	_rest_bottom = $Book.offset_bottom
+	_rest_top = $BookRig.offset_top
+	_rest_bottom = $BookRig.offset_bottom
 
 
 ## Called once by main with the saved game and the word files.
@@ -112,13 +115,13 @@ func _move_book(up: float, animate := true) -> void:
 	var top := _rest_top - up
 	var bottom := _rest_bottom - up
 	if not animate:
-		$Book.offset_top = top
-		$Book.offset_bottom = bottom
+		$BookRig.offset_top = top
+		$BookRig.offset_bottom = bottom
 		return
 	var secs := Tune.whole("book/raise_ms", 250, {min = 0, max = 2000, unit = "ms", desc = "How long the book takes to slide up/down."}) / 1000.0
 	_raise = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_raise.tween_property($Book, "offset_top", top, secs)
-	_raise.tween_property($Book, "offset_bottom", bottom, secs)
+	_raise.tween_property($BookRig, "offset_top", top, secs)
+	_raise.tween_property($BookRig, "offset_bottom", bottom, secs)
 
 
 ## Today's puzzle day ("YYYY-MM-DD"); a new day starts at word/rollover_hour local time.
