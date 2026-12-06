@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — needs logic test-first (Claude) · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — food box + sprinkle feel (Claude) · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -92,7 +92,8 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), then sprinkle feel, then the rest.
 - [x] (Claude) **Coin pacing sim** (risk 2): `design/economy/*.json` (income, coupons, food, tanks) + `tools/pacing_sim` prints days-to-each-coupon for a "2 visits + daily word" player — report in [Pacing.md](Pacing.md); run `python tools/pacing_sim.py`
 - [x] (Dean) Review pacing table, adjust prices/rates (extra games shrunk; coupons kept)
-- [ ] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, offline catch-up on sim clock
+- [x] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, fainting, junk due, offline catch-up (`src/care/needs.gd`, live from `design/economy`; F4 skips 1 h, F3 → Debug → Feed + clean)
+- [ ] (Dean) F5, press F4 a few times: meters fall, mood goes okay → sad; Feed + clean resets
 - [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk
 - [ ] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin eats until full; leftovers → junk (knobs: sensitivity, flakes/shake, sink speed)
 - [ ] (Dean) Tune sprinkle feel on F3

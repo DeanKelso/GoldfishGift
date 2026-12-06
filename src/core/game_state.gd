@@ -7,8 +7,13 @@ const VERSION := 1
 var coins: int = 0
 var fish_name: String = "Gilligin"
 var skin: String = "gold"
-var hunger: float = 100.0
-var clean: float = 100.0
+var hunger: float = 100.0  # fullness: 100 = just fed, 0 = starving
+var clean: float = 100.0  # 100 = spotless, 0 = fully dirty
+var junk_due: float = 0.0  # junk the dirt has earned that is not in the tank yet
+var starving_secs: float = 0.0  # time spent at zero hunger; fainting is checked against it
+var fainted: bool = false
+var food_tier: int = 0  # index into design/economy/food.json tiers
+var tank_tier: int = 0  # index into design/economy/tanks.json tiers
 var last_seen_unix: int = 0
 var word: WordDaily = WordDaily.new()
 var coupons_bought: Array = []  # never removed, even on death
@@ -17,7 +22,8 @@ var compliments_seen: Array = []  # lines shown this pass through design/complim
 
 func to_dict() -> Dictionary:
 	return {version = VERSION, coins = coins, fish_name = fish_name, skin = skin,
-		hunger = hunger, clean = clean, last_seen_unix = last_seen_unix,
+		hunger = hunger, clean = clean, junk_due = junk_due, starving_secs = starving_secs,
+		fainted = fainted, food_tier = food_tier, tank_tier = tank_tier, last_seen_unix = last_seen_unix,
 		word = word.to_dict(), coupons_bought = coupons_bought.duplicate(true),
 		compliments_seen = compliments_seen.duplicate()}
 
@@ -29,6 +35,11 @@ static func from_dict(d: Dictionary) -> GameState:
 	g.skin = str(d.get("skin", g.skin))
 	g.hunger = float(d.get("hunger", 100.0))
 	g.clean = float(d.get("clean", 100.0))
+	g.junk_due = float(d.get("junk_due", 0.0))
+	g.starving_secs = float(d.get("starving_secs", 0.0))
+	g.fainted = bool(d.get("fainted", false))
+	g.food_tier = int(d.get("food_tier", 0))
+	g.tank_tier = int(d.get("tank_tier", 0))
 	g.last_seen_unix = int(d.get("last_seen_unix", 0))
 	var w: Variant = d.get("word", {})
 	if w is Dictionary:

@@ -98,3 +98,8 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 - **Decision (Dean):** smaller coupons every ~2 days is fine; prices unchanged. Extra games' daily wins shrunk (Dragon Sky 35, Word Search 30, Peg Pop 35; repeats 4–5) so all games ≈ +45% income (460/day), not double.
 - **Claude's call — review:** at top tiers care + idle overtake games (games 31% word-only at tier 6). Kept, since upgrades are meant to pay more.
 - **Reversed?** extra games 60–80 daily → 30–35.
+
+## 2026-12-05 — Needs logic
+- **Built:** hunger/dirt fall in straight lines, worked out exactly for any time jump (a frame or a night offline); happiness = 0.6 full + 0.4 clean; faint after 24 h at zero; junk due grows with dirt; catch-up on launch. Numbers read live from `design/economy` (F3 changes apply).
+- **Claude's call — review:** debug time skip is **F4** (T would fire while typing in the Wordle); "Feed + clean" debug command; offline happiness-seconds are worked out but not paid yet (idle coins piece); mood label shows "fainted".
+- **Reversed?** no

@@ -6,6 +6,7 @@ const SAVE_PATH := "user://save.json"
 const COMPLIMENTS_PATH := "res://design/compliments.json"
 
 var state: GameState
+var needs_cfg: NeedsConfig  # rebuilt when tiers or F3 economy numbers change
 var _autosave_left := 0.0
 var _reaction := ""  # Gilligin's word-game reaction, played when the book closes
 var _special := false
@@ -13,6 +14,11 @@ var _special := false
 
 func _ready() -> void:
 	state = GameState.from_dict(SaveStore.read(SAVE_PATH))
+	needs_cfg = EconomyData.needs_config(state)
+	Needs.catch_up(state, int(Time.get_unix_time_from_system()), needs_cfg)  # offline time (idle coins later)
+	Tune.changed.connect(func(id: String) -> void:
+		if id.begins_with(EconomyData.TUNE_PREFIX):
+			needs_cfg = EconomyData.needs_config(state))
 	for b: Button in [%Photo, %Menu, %ReadyBadge, %Shop, %Play, %Coupons]:
 		b.pressed.connect(_on_nav.bind(b.name))
 	Compliments.shared = Compliments.load_from(COMPLIMENTS_PATH, state)
@@ -25,6 +31,8 @@ func _ready() -> void:
 	%GamesBook.closed.connect(_on_book_closed)
 	Tune.command("Save/Save now", save_game, KEY_NONE, "Writes the save file immediately.")
 	Tune.command("Save/Wipe save", _wipe, KEY_NONE, "Deletes the save and starts fresh (testing only).")
+	Tune.command("Debug/Skip 1 hour", func() -> void: _skip(3600.0), KEY_F4, "Runs hunger + dirt forward one hour.")
+	Tune.command("Debug/Feed + clean", _refill, KEY_NONE, "Fills hunger, cleans the tank, wakes him if fainted.")
 	Tune.command("Debug/Reset today's Wordle", _reset_word, KEY_NONE, "Clears today's guesses so you can play it again. Coins stay.")
 
 
@@ -32,12 +40,13 @@ func show_state() -> void:
 	%Coins.text = str(state.coins)
 	%Hunger.value = state.hunger
 	%Clean.value = state.clean
-	var h := (state.hunger + state.clean) / 2.0
-	%Mood.text = "%s · %s" % [state.fish_name, "happy" if h > 70 else ("okay" if h > 35 else "sad")]
+	var h := Needs.happiness(state, needs_cfg) * 100.0
+	%Mood.text = "%s · %s" % [state.fish_name, "fainted" if state.fainted else ("happy" if h > 70 else ("okay" if h > 35 else "sad"))]
 	%ReadyBadge.visible = not state.word.is_done(WordTuning.today())
 
 
 func _process(dt: float) -> void:
+	Needs.advance(state, dt, needs_cfg)
 	_autosave_left -= dt
 	if _autosave_left <= 0.0:
 		_autosave_left = Tune.number("save/autosave_every", 10.0, {unit = "s", min = 1.0, desc = "How often the game autosaves."})
@@ -59,8 +68,22 @@ func save_game() -> void:
 
 func _wipe() -> void:
 	state = GameState.new()
+	needs_cfg = EconomyData.needs_config(state)
 	Compliments.shared = Compliments.load_from(COMPLIMENTS_PATH, state)
 	save_game()
+	show_state()
+
+
+func _skip(secs: float) -> void:
+	Needs.advance(state, secs, needs_cfg)
+	show_state()
+
+
+func _refill() -> void:
+	Needs.feed(state, 100.0)
+	state.clean = 100.0
+	state.junk_due = 0.0
+	state.fainted = false
 	show_state()
 
 
