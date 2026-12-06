@@ -1,0 +1,21 @@
+{
+  "repeat_rise": 0.25,
+  "coupons": {
+    "Compliment": 300,
+    "Attention": 400,
+    "Snack of your choice": 500,
+    "Back rub (10 min)": 600,
+    "Something Dean makes for you": 700,
+    "Dragon movie night": 800,
+    "1 picture": 1300,
+    "$5": 1700,
+    "Drugas": 2500,
+    "1 spicy picture": 3500,
+    "Whatever you want": 7000,
+    "Something I don't want to do": 10000
+  },
+  "_meta": {
+    "repeat_rise": { "desc": "Each repeat buy of the same coupon costs this much more (0.25 = +25%).", "min": 0, "soft_max": 1 },
+    "coupons": { "desc": "Base price of each coupon, in coins." }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_about": "Player types for tools/pacing_sim.py. visits = hours of the day she opens the app. games = which games she plays (names from design/economy/games.json). repeat_wins = later wins per game per day. ball_bonks = bonks per visit once the ball is unlocked.",
+  "players": {
+    "Word only, 2 visits": { "visits": [8, 20], "games": ["Daily Word"], "repeat_wins": 0, "ball_bonks": 5 },
+    "All games, 2 visits": { "visits": [8, 20], "games": ["Daily Word", "Dragon Sky", "Word Search", "Peg Pop"], "repeat_wins": 3, "ball_bonks": 5 },
+    "Busy, 1 visit": { "visits": [20], "games": ["Daily Word"], "repeat_wins": 0, "ball_bonks": 5 }
+  }
+}

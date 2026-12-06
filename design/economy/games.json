@@ -1,0 +1,9 @@
+{
+  "games": {
+    "Daily Word":  { "daily_win": 200, "repeat_win": 0 },
+    "Dragon Sky":  { "daily_win": 80,  "repeat_win": 10 },
+    "Word Search": { "daily_win": 60,  "repeat_win": 8 },
+    "Peg Pop":     { "daily_win": 80,  "repeat_win": 10 }
+  },
+  "_meta": { "games": { "desc": "daily_win: the big first win of the day. repeat_win: each later win that day. Daily Word's 200 is the average of word/win_base + spare-guess bonus (set on F3 under word/)." } }
+}

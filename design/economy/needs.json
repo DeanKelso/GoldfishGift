@@ -1,0 +1,14 @@
+{
+  "hunger_hours": 12,
+  "dirt_hours": 24,
+  "happy_weight_hunger": 0.6,
+  "happy_weight_clean": 0.4,
+  "starve_faint_hours": 24,
+  "_meta": {
+    "hunger_hours": { "desc": "Hours for a full fish to get fully hungry on basic food (food tiers multiply this).", "unit": "h", "min": 1, "soft_max": 48 },
+    "dirt_hours": { "desc": "Hours for a clean tank to get fully dirty in the bag (tanks multiply this).", "unit": "h", "min": 1, "soft_max": 96 },
+    "happy_weight_hunger": { "desc": "How much fullness counts toward happiness.", "min": 0, "max": 1 },
+    "happy_weight_clean": { "desc": "How much cleanliness counts toward happiness.", "min": 0, "max": 1 },
+    "starve_faint_hours": { "desc": "Hours at zero hunger before Gilligin faints.", "unit": "h", "min": 1, "soft_max": 72 }
+  }
+}

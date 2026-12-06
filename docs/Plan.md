@@ -90,7 +90,7 @@ Riskiest first: the page curl (shader + speed on phone), then the scenes.
 
 ## M3a — Care loop + economy core
 Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), then sprinkle feel, then the rest.
-- [ ] (Claude) **Coin pacing sim** (risk 2): `design/economy/*.json` (income, coupons, food, tanks) + `tools/pacing_sim` prints days-to-each-coupon for a "2 visits + daily word" player — done when: Dean reviews the table
+- [x] (Claude) **Coin pacing sim** (risk 2): `design/economy/*.json` (income, coupons, food, tanks) + `tools/pacing_sim` prints days-to-each-coupon for a "2 visits + daily word" player — report in [Pacing.md](Pacing.md); run `python tools/pacing_sim.py`
 - [ ] (Dean) Review pacing table, adjust prices/rates
 - [ ] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, offline catch-up on sim clock
 - [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk

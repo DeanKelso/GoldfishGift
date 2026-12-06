@@ -1,0 +1,20 @@
+{
+  "feed_pay_full": 30,
+  "junk_per_dirt": 8,
+  "junk_pay": 5,
+  "ball_tip": 2,
+  "ball_daily_cap": 20,
+  "idle_per_hour": 2.0,
+  "offline_cap_hours": 12,
+  "revive_coin_share": 0.2,
+  "_meta": {
+    "feed_pay_full": { "desc": "Coins for feeding a fully hungry fish to full (less if he was only a bit hungry; food tier multiplies).", "unit": "coins", "min": 0 },
+    "junk_per_dirt": { "desc": "Junk items that appear as the tank goes from clean to fully dirty.", "min": 0, "soft_max": 30 },
+    "junk_pay": { "desc": "Coins per junk item cleaned (tank tier multiplies).", "unit": "coins", "min": 0 },
+    "ball_tip": { "desc": "Coins per ball bonk.", "unit": "coins", "min": 0 },
+    "ball_daily_cap": { "desc": "Most coins from ball bonks per day.", "unit": "coins", "min": 0 },
+    "idle_per_hour": { "desc": "Idle coins per hour at full happiness, before food and tank multipliers.", "unit": "coins/h", "min": 0 },
+    "offline_cap_hours": { "desc": "Most hours of idle coins earned while the app is closed.", "unit": "h", "min": 0, "soft_max": 48 },
+    "revive_coin_share": { "desc": "Share of her coins a revive costs.", "min": 0, "max": 1 }
+  }
+}
