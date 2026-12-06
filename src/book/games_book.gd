@@ -41,8 +41,9 @@ func _ready() -> void:
 	_coupons = coupons_scene.instantiate()
 	_shop.purchased.connect(_on_purchased)
 	_coupons.purchased.connect(_on_purchased)
-	_tab(%PlayTab, func() -> void: _turn_to_page(_contents))
-	_tab(%ShopTab, func() -> void: _turn_to_page(_shop))
+	%ShopTab.pressed.connect(open_to.bind("shop"))
+	%GamesTab.pressed.connect(open_to.bind("games"))
+	%CouponsTab.pressed.connect(open_to.bind("coupons"))
 	_contents.game_chosen.connect(_on_game_chosen)
 	_word.round_finished.connect(_on_word_finished)
 	_word.coins_spent.connect(coins_changed.emit)
@@ -97,12 +98,11 @@ func typing() -> bool:
 	return visible and %KeyboardTray.visible
 
 
-func _tab(tab: Control, action: Callable) -> void:
-	tab.gui_input.connect(func(e: InputEvent) -> void:
-		var m := e as InputEventMouseButton
-		if m and m.pressed and m.button_index == MOUSE_BUTTON_LEFT:
-			tab.accept_event()
-			action.call())
+## Pulls up the bookmark of the page that's open (game pages count as Games).
+func _mark_tab(page: Control) -> void:
+	%ShopTab.active = page == _shop
+	%CouponsTab.active = page == _coupons
+	%GamesTab.active = page != _shop and page != _coupons
 
 
 ## Turns to a non-game page (contents, shop, coupons); leaving a game drops the keyboard + book first.
@@ -115,11 +115,13 @@ func _turn_to_page(page: Control) -> void:
 		_move_book(0.0)
 	if page != _contents:
 		refresh_shop()
+	_mark_tab(page)
 	%PageTurner.turn_to(page, page == _contents)
 
 
 func open() -> void:
 	refresh_shop()
+	_mark_tab(_contents)
 	%PageTurner.show_page(_contents)
 	_move_book(0.0, false)
 	if _tray_tw:

@@ -150,7 +150,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] (Claude) Layout regression test (like `test_book_layout.gd` / `test_word_page_fit.gd`): both cards fit the page, and ≥ 8 tickets fit before scrolling, at 3 screen sizes
   - [x] (Claude) F3 debug: "Shop/+1000 coins", "Shop/Reset tiers + coupons". Snap scenario `tools/scenarios/shop.gd` + devshots (shop page, coupons page, after a buy)
   - [x] (Claude) Coupon buy → note for the M4 Discord ping (hook point only, no network yet)
-  - Claude's calls — review: shop page footer dropped to fit iPhone SE height (hotkeys are in the nav/tab tooltips); tickets have a solid border, not dashed; My coupons date reads "Dec 6, 2026", old buys say "long ago"; book tabs renamed PlayTab/FishTab/ShopTab (Play + Shop tabs clickable, Fish does nothing yet); Back caret on shop pages goes to the games list
+  - Claude's calls — review: shop page footer dropped to fit iPhone SE height (hotkeys are in the nav/tab tooltips); tickets have a solid border, not dashed; My coupons date reads "Dec 6, 2026", old buys say "long ago"; book tabs are Shop / Games / Coupons ribbon bookmarks (Dean), open page pulled up; buy spin waits for the book to close; Back caret on shop pages goes to the games list
   - [ ] (Dean) Playtest: buy food/tank tiers, buy coupons, check the prices rise 25%, check the text reads on the phone
 - [ ] (Claude) Ball (unlocks at small bowl): flick in, floats, Gilligin bonks it
 - [ ] (Dean) Playtest M3a

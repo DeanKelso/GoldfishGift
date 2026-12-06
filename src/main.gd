@@ -306,7 +306,7 @@ func _on_nav(id: String) -> void:
 			print("nav: ", id)  # other screens come later
 
 
-## Bought something in the book: coins fly out of the counter to the card, confetti, Gilligin spins.
+## Bought something in the book: coins fly out of the counter to the card, confetti; Gilligin spins when the book closes.
 func _on_purchased(info: Dictionary) -> void:
 	if info.has("track"):
 		_reload_economy()  # new food/tank multipliers apply at once (tank art waits for M5)
@@ -314,7 +314,7 @@ func _on_purchased(info: Dictionary) -> void:
 		_coupon_bought(str(info.coupon), int(info.price))
 	_fly_coins_out(int(info.price), info.from - global_position)
 	%Confetti.burst()
-	$Tank.fish.react("spin")
+	_reaction = "spin"  # Gilligin spins once the book closes (Dean 2026-12-06)
 	save_game()
 	show_state()
 	%GamesBook.refresh_shop()

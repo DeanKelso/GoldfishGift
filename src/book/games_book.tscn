@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://src/book/page_turner.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://src/word/ui/keyboard_tray.tscn" id="3"]
 [ext_resource type="Script" uid="uid://crbkidhjpvn1b" path="res://src/book/book_art.gd" id="4"]
+[ext_resource type="Script" path="res://src/book/bookmark_tab.gd" id="5"]
 
 [node name="GamesBook" type="Control" unique_id=1088918614]
 layout_mode = 3
@@ -55,38 +56,38 @@ grow_vertical = 2
 layout_mode = 1
 anchors_preset = -1
 offset_left = 22.0
-offset_top = -34.0
-offset_right = 286.0
+offset_top = -46.0
+offset_right = 298.0
 offset_bottom = 8.0
-mouse_filter = 0
+mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="PlayTab" type="Label" parent="BookRig/Spread/Tabs" unique_id=1595404927]
+[node name="ShopTab" type="Control" parent="BookRig/Spread/Tabs" unique_id=188152105]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
-mouse_filter = 0
-theme_type_variation = &"BookTab"
-text = "Play"
-horizontal_alignment = 1
-
-[node name="FishTab" type="Label" parent="BookRig/Spread/Tabs" unique_id=951026536]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-mouse_filter = 0
-theme_type_variation = &"BookTab"
-text = "Fish"
-horizontal_alignment = 1
-
-[node name="ShopTab" type="Label" parent="BookRig/Spread/Tabs" unique_id=188152105]
-unique_name_in_owner = true
 tooltip_text = "Shop (S)"
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-mouse_filter = 0
-theme_type_variation = &"BookTab"
+script = ExtResource("5")
 text = "Shop"
-horizontal_alignment = 1
+ribbon_color = Color(0.769, 0.271, 0.184, 1)
+
+[node name="GamesTab" type="Control" parent="BookRig/Spread/Tabs" unique_id=1595404927]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+tooltip_text = "Games (P)"
+script = ExtResource("5")
+text = "Games"
+ribbon_color = Color(0.357, 0.561, 0.227, 1)
+
+[node name="CouponsTab" type="Control" parent="BookRig/Spread/Tabs" unique_id=951026536]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+tooltip_text = "Coupons (C)"
+script = ExtResource("5")
+text = "Coupons"
+ribbon_color = Color(0.247, 0.498, 0.71, 1)
 
 [node name="BookArt" type="Control" parent="BookRig/Spread" unique_id=1405885962]
 layout_mode = 1
