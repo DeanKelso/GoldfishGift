@@ -14,6 +14,8 @@ signal junk_tapped(index: int)
 signal bubble_popped(index: int)
 ## She tapped the coin pile.
 signal pile_tapped
+## She tapped Gilligin while he's fainted (main opens the revive card).
+signal fainted_fish_tapped
 
 const FLAKE := Color("#e05a3a")
 const COIN := Color("#f4c542")
@@ -22,6 +24,11 @@ const COIN_DARK := Color("#b8860b")
 var fish: Fish
 var flakes := FlakeField.new()
 var hungry := true  # set by main from the hunger meter
+var fainted := false:  # set by main; he floats belly-up and a tap on him asks to revive
+	set(v):
+		fainted = v
+		if fish:
+			fish.fainted = v
 var coin_bubbles: Array = []  # main points this at GameState.coin_bubbles ({value, x, y})
 var coin_pile := 0  # coins in the bonus pile on the sand (0 = none)
 var coin_pile_x := 0.5
@@ -82,6 +89,9 @@ func _gui_input(e: InputEvent) -> void:
 		elif coin_pile > 0 and p.distance_to(pile_pos() + Vector2(0, -8.0 * _pile_scale())) <= 12.0 * _pile_scale():
 			pop_at(pile_pos())
 			pile_tapped.emit()
+		elif fainted:
+			if p.distance_to(fish.position) <= _tune("faint/tap_radius", 32.0, {min = 8.0, max = 120.0, unit = "px", desc = "How close to fainted Gilligin a tap must be to open the revive card."}):
+				fainted_fish_tapped.emit()
 		else:
 			fish.call_to(p)
 		accept_event()

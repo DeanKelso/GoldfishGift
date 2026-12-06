@@ -162,3 +162,9 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 ## 2026-12-05 — Room decor became real nodes
 - Window, Shelf (with Books as its child), Plant and Figurine are now @tool nodes under `Main/Room`, sharing a `RoomObject` base (DragonPlush uses it too). RoomView only paints the wall and the desk edge. They sit exactly where they were painted before (screenshot `2026-12-05_room_objects_tank.png`). FoodBox already took its home from its position.
 - **Claude's call — review:** objects are anchored inside Room (like DragonPlush/FoodBox), not free pixel positions, so they stay put relative to the wall on wider phones. Dragging in the editor works either way. Plant and Figurine are direct children of Room, not of Shelf, so moving the shelf doesn't carry them: reparent them under Shelf if you want that.
+
+## 2026-12-06 — Death + revive
+- Dean: tapping fainted Gilligin opens a card ("Revive · N coins"). He wakes **hungry** (care.json `revive_wake_hunger` 25), so feeding him is the first thing she does. Cost = round(coins × `revive_coin_share` 0.2), so with 0 coins it's free. Tiers, coupons and unlocks are never touched (`src/care/revive.gd`, tests in test_revive.gd).
+- **Claude's call — review:** the fainted look is belly-up near the surface, slightly pale, slow bob, with **X eyes**. The flip alone barely read, because the sprite looks almost the same upside down. Knobs: `faint/float_px, drift_speed, bob_*, flip_speed, pale, tap_radius`. Taps elsewhere in the water do nothing while he's fainted. Junk and bubbles still work. Enter = Revive, Esc = Not yet.
+- Card is its own sub-scene (`src/care/revive_card.tscn`): edit the text in the Inspector. The Revive button text is a template, and `%d` becomes the cost.
+- Ping to Dean on faint/revive comes with M4 alerts.

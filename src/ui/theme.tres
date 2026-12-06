@@ -143,6 +143,25 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="help_card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.976, 0.941, 0.863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.549, 0.353, 0.208, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
 [sub_resource type="StyleBoxFlat" id="icon_btn"]
 content_margin_left = 8.0
 content_margin_top = 4.0
@@ -381,25 +400,6 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="help_card"]
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
-bg_color = Color(0.976, 0.941, 0.863, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.549, 0.353, 0.208, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_color = Color(0, 0, 0, 0.25)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
 [resource]
 default_font_size = 14
 BookCover/base_type = &"Panel"
@@ -433,11 +433,18 @@ Button/styles/focus = SubResource("none")
 Button/styles/hover = SubResource("paper")
 Button/styles/normal = SubResource("paper")
 Button/styles/pressed = SubResource("paper_pressed")
+CoinFly/base_type = &"Label"
+CoinFly/colors/font_color = Color(0.91, 0.702, 0.227, 1)
+CoinFly/colors/font_outline_color = Color(0.227, 0.129, 0.075, 1)
+CoinFly/constants/outline_size = 6
+CoinFly/font_sizes/font_size = 26
 CoinLabel/base_type = &"Label"
 CoinLabel/colors/font_color = Color(0.31, 0.639, 0, 1)
 CoinLabel/font_sizes/font_size = 20
 DarkPanel/base_type = &"PanelContainer"
 DarkPanel/styles/panel = SubResource("dark")
+HelpCard/base_type = &"PanelContainer"
+HelpCard/styles/panel = SubResource("help_card")
 HintButton/base_type = &"Button"
 HintButton/colors/font_color = Color(1, 1, 1, 1)
 HintButton/colors/font_disabled_color = Color(1, 1, 1, 0.6)
@@ -561,10 +568,3 @@ TrayCover/base_type = &"PanelContainer"
 TrayCover/styles/panel = SubResource("tray_cover")
 TrayInner/base_type = &"PanelContainer"
 TrayInner/styles/panel = SubResource("tray_inner")
-HelpCard/base_type = &"PanelContainer"
-HelpCard/styles/panel = SubResource("help_card")
-CoinFly/base_type = &"Label"
-CoinFly/colors/font_color = Color(0.91, 0.702, 0.227, 1)
-CoinFly/colors/font_outline_color = Color(0.227, 0.129, 0.075, 1)
-CoinFly/constants/outline_size = 6
-CoinFly/font_sizes/font_size = 26

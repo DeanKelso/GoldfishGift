@@ -39,6 +39,8 @@ func _ready() -> void:
 	$Tank.pile_tapped.connect(_on_pile_tapped)
 	$Tank.rotted.connect(func(n: int) -> void:
 		Needs.add_leftover_junk(state, n, _care("junk_per_leftover_flake", 0.25)))
+	$Tank.fainted_fish_tapped.connect(func() -> void: %ReviveCard.open(Revive.cost(state, _revive_cfg())))
+	%ReviveCard.revive_pressed.connect(_revive)
 	%GamesBook.setup(state, _word_lists)
 	%GamesBook.coins_changed.connect(func() -> void:
 		show_state()
@@ -87,6 +89,8 @@ func _process(dt: float) -> void:
 	$Tank.coin_pile = state.coin_pile
 	$Tank.coin_pile_x = state.coin_pile_x
 	$Tank.hungry = not state.fainted and state.hunger < _care("full_at", 97.0)
+	if $Tank.fainted != state.fainted:
+		$Tank.fainted = state.fainted
 	_autosave_left -= dt
 	if _autosave_left <= 0.0:
 		_autosave_left = Tune.number("save/autosave_every", 10.0, {unit = "s", min = 1.0, desc = "How often the game autosaves."})
@@ -149,6 +153,18 @@ func _set_needs(hunger: float, clean: float) -> void:
 func _faint_now() -> void:
 	state.fainted = true
 	_set_needs(0.0, state.clean)
+
+
+func _revive_cfg() -> Dictionary:
+	return {share = _care("revive_coin_share", 0.2), wake_hunger = _care("revive_wake_hunger", 25.0)}
+
+
+## She paid to wake him: he rolls back over, hungry, so feeding is her next move.
+func _revive() -> void:
+	Revive.revive(state, _revive_cfg())
+	$Tank.fainted = false
+	show_state()
+	save_game()
 
 
 func _refill() -> void:

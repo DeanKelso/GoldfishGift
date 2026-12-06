@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://copc1fwkqg2vl"]
 
 [ext_resource type="Script" uid="uid://c21o4hepsp4b" path="res://src/main.gd" id="1"]
-[ext_resource type="Theme" path="res://src/ui/theme.tres" id="2"]
+[ext_resource type="Theme" uid="uid://pqw7qiclmtkc" path="res://src/ui/theme.tres" id="2"]
 [ext_resource type="Script" uid="uid://fvqiu10t02lk" path="res://src/room/room_view.gd" id="3"]
 [ext_resource type="Script" uid="uid://c5nmk5kla8rnr" path="res://src/room/dragon_plush.gd" id="4"]
 [ext_resource type="Script" uid="uid://ccegm83pvg4vp" path="res://src/tank/tank_view.gd" id="5"]
-[ext_resource type="PackedScene" path="res://src/book/games_book.tscn" id="6"]
-[ext_resource type="Script" path="res://src/fx/confetti.gd" id="7"]
+[ext_resource type="PackedScene" uid="uid://dwrt1fo2b6v4j" path="res://src/book/games_book.tscn" id="6"]
+[ext_resource type="Script" uid="uid://b5hs80mshym2n" path="res://src/fx/confetti.gd" id="7"]
 [ext_resource type="PackedScene" path="res://src/care/food_box.tscn" id="8"]
-[ext_resource type="Script" path="res://src/room/room_window.gd" id="9"]
-[ext_resource type="Script" path="res://src/room/shelf.gd" id="10"]
-[ext_resource type="Script" path="res://src/room/books.gd" id="11"]
-[ext_resource type="Script" path="res://src/room/plant.gd" id="12"]
-[ext_resource type="Script" path="res://src/room/figurine.gd" id="13"]
+[ext_resource type="Script" uid="uid://cks1j46gniq12" path="res://src/room/room_window.gd" id="9"]
+[ext_resource type="Script" uid="uid://ry6j1b63icdq" path="res://src/room/shelf.gd" id="10"]
+[ext_resource type="Script" uid="uid://bnwtiil0pq1mt" path="res://src/room/books.gd" id="11"]
+[ext_resource type="Script" uid="uid://dik13akwbeivq" path="res://src/room/plant.gd" id="12"]
+[ext_resource type="Script" uid="uid://cw3d6edfns1jl" path="res://src/room/figurine.gd" id="13"]
+[ext_resource type="PackedScene" path="res://src/care/revive_card.tscn" id="14"]
 
 [node name="Main" type="Control" unique_id=648635625]
 layout_mode = 3
@@ -41,48 +42,63 @@ anchor_bottom = 0.33
 mouse_filter = 2
 script = ExtResource("3")
 
-[node name="Window" type="Control" parent="Room"]
+[node name="Window" type="Control" parent="Room" unique_id=540991827]
 layout_mode = 1
 anchor_left = 0.6
 anchor_top = 0.1
 anchor_right = 0.91
 anchor_bottom = 0.57
+offset_left = -186.00002
+offset_top = 32.147995
+offset_right = -186.0
+offset_bottom = 32.147995
 mouse_filter = 2
 script = ExtResource("9")
 
-[node name="Shelf" type="Control" parent="Room"]
+[node name="Shelf" type="Control" parent="Room" unique_id=328905669]
 layout_mode = 1
 anchor_left = 0.08
 anchor_top = 0.38
 anchor_right = 0.5
 anchor_bottom = 0.65
+offset_left = 169.8
+offset_top = 49.16239
+offset_right = 169.79999
+offset_bottom = 49.1624
 mouse_filter = 2
 script = ExtResource("10")
 
-[node name="Books" type="Control" parent="Room/Shelf"]
+[node name="Books" type="Control" parent="Room/Shelf" unique_id=524220824]
 layout_mode = 1
 anchor_left = 0.0476
-anchor_top = 0.0
 anchor_right = 0.3929
 anchor_bottom = 0.815
 mouse_filter = 2
 script = ExtResource("11")
 
-[node name="Plant" type="Control" parent="Room"]
+[node name="Plant" type="Control" parent="Room" unique_id=1908786429]
 layout_mode = 1
 anchor_left = 0.33
 anchor_top = 0.34
 anchor_right = 0.38
 anchor_bottom = 0.6
+offset_left = 186.29999
+offset_top = 48.303192
+offset_right = 186.3
+offset_bottom = 48.303192
 mouse_filter = 2
 script = ExtResource("12")
 
-[node name="Figurine" type="Control" parent="Room"]
+[node name="Figurine" type="Control" parent="Room" unique_id=491489656]
 layout_mode = 1
 anchor_left = 0.41
 anchor_top = 0.49
 anchor_right = 0.48
 anchor_bottom = 0.6
+offset_left = 177.1
+offset_top = 48.525192
+offset_right = 177.09999
+offset_bottom = 48.525192
 mouse_filter = 2
 script = ExtResource("13")
 
@@ -92,18 +108,26 @@ anchor_left = 0.075
 anchor_top = 0.66
 anchor_right = 0.235
 anchor_bottom = 0.94
+offset_left = -27.250002
+offset_top = -11.823227
+offset_right = -27.25
+offset_bottom = -11.823227
 mouse_filter = 2
 script = ExtResource("4")
 
-[node name="FoodBox" parent="Room" instance=ExtResource("8")]
+[node name="FoodBox" parent="Room" unique_id=1538593647 instance=ExtResource("8")]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.26
 anchor_top = 0.47
 anchor_right = 0.32
 anchor_bottom = 0.6
-offset_right = 0.0
-offset_bottom = 0.0
+offset_left = 167.6
+offset_top = 49.095596
+offset_right = 168.20001
+offset_bottom = 49.095596
+pivot_offset = Vector2(12, 18.103806)
 
 [node name="Tank" type="Control" parent="." unique_id=67239106]
 clip_contents = true
@@ -120,11 +144,12 @@ anchor_left = 0.095
 anchor_top = 0.025
 anchor_right = 0.92
 anchor_bottom = 0.105
+offset_top = -10.215
+offset_bottom = 3.1650162
 theme_type_variation = &"PaperPanel"
 
 [node name="VBox" type="VBoxContainer" parent="InfoCard" unique_id=1745855211]
 layout_mode = 2
-alignment = 1
 
 [node name="Top" type="HBoxContainer" parent="InfoCard/VBox" unique_id=94183023]
 layout_mode = 2
@@ -160,6 +185,8 @@ anchor_left = 0.1
 anchor_top = 0.115
 anchor_right = 0.505
 anchor_bottom = 0.16
+offset_top = 1.3299942
+offset_bottom = 7.3502655
 theme_type_variation = &"DarkPanel"
 
 [node name="Grid" type="GridContainer" parent="Meters" unique_id=1561890572]
@@ -204,6 +231,10 @@ anchor_left = 0.56
 anchor_top = 0.115
 anchor_right = 0.73
 anchor_bottom = 0.157
+offset_left = 8.600006
+offset_top = -1.0600052
+offset_right = 8.600006
+offset_bottom = -1.0600739
 theme_override_font_sizes/font_size = 12
 text = "Photo"
 
@@ -215,6 +246,10 @@ anchor_left = 0.75
 anchor_top = 0.115
 anchor_right = 0.91
 anchor_bottom = 0.157
+offset_left = 2.5
+offset_top = -1.0600052
+offset_right = 2.5
+offset_bottom = -1.0600128
 theme_override_font_sizes/font_size = 13
 text = "MENU"
 
@@ -265,7 +300,11 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="Confetti" type="CPUParticles2D" parent="."]
+[node name="ReviveCard" parent="." instance=ExtResource("14")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Confetti" type="CPUParticles2D" parent="." unique_id=392059354]
 unique_name_in_owner = true
 z_index = 5
 position = Vector2(195, -10)

@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean playtests death + revive · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -121,7 +121,12 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Claude) Room objects as real nodes Dean can drag in the editor: Window, Shelf (+Books), Plant, Figurine (now drawn in code); FoodBox home = wherever it's dropped
   - [ ] (Dean) Drag/resize them in main.tscn (Room > Window, Shelf > Books, Plant, Figurine, DragonPlush, FoodBox)
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)
-- [ ] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost)
+- [x] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost) — Dean 2026-12-06:
+  - [x] Faint rule (already in `needs.gd`)
+  - [x] Revive rules test-first (`src/care/revive.gd`): cost = round(coins × revive_coin_share), 0 coins = free; wakes with hunger revive_wake_hunger (25); tiers/coupons/unlocks untouched
+  - [x] Fainted look: belly-up near the surface, X eyes, pale, slow bob (knobs `faint/*`)
+  - [x] Tap him → revive card ("Revive for N coins") → he flips back, hungry, she feeds him
+  - [ ] (Dean) Playtest: F3 → Needs → Faint now, tap him, revive, feed
 - [ ] (Claude) SHOP + coupons box mockups (2–4 variations) → (Dean) picks
 - [ ] (Claude) SHOP: food tiers (6) + tank upgrades (6, unlocks + multipliers)
 - [ ] (Claude) Coupons box: per-coupon prices, +25% per repeat, bought list kept forever

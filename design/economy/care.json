@@ -13,6 +13,7 @@
   "idle_per_hour": 2.0,
   "offline_cap_hours": 12,
   "revive_coin_share": 0.2,
+  "revive_wake_hunger": 25,
   "bubble_value": 5,
   "max_bubbles": 12,
   "pile_chance": 0.15,
@@ -37,6 +38,7 @@
     "ball_daily_cap": { "desc": "Most coins from ball bonks per day.", "unit": "coins", "min": 0 },
     "idle_per_hour": { "desc": "Idle coins per hour at full happiness, before food and tank multipliers.", "unit": "coins/h", "min": 0 },
     "offline_cap_hours": { "desc": "Most hours of idle coins earned while the app is closed.", "unit": "h", "min": 0, "soft_max": 48 },
-    "revive_coin_share": { "desc": "Share of her coins a revive costs.", "min": 0, "max": 1 }
+    "revive_coin_share": { "desc": "Share of her coins a revive costs.", "min": 0, "max": 1 },
+    "revive_wake_hunger": { "desc": "Hunger he wakes up with after a revive (low, so she feeds him).", "min": 0, "max": 100 }
   }
 }
