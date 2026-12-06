@@ -151,7 +151,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] (Claude) Coupon buy → note for the M4 Discord ping (hook point only, no network yet)
   - Claude's calls — review: shop page footer dropped to fit iPhone SE height (hotkeys are in the nav/tab tooltips); tickets have a solid border, not dashed; My coupons date reads "Dec 6, 2026", old buys say "long ago"; book tabs are Shop / Games / Coupons ribbon bookmarks (Dean), open page pulled up; buy spin waits for the book to close; Back caret on shop pages goes to the games list
   - [ ] (Dean) Playtest: buy food/tank tiers, buy coupons, check the prices rise 25%, check the text reads on the phone
-- [~] **Ball** (unlocks at Small Bowl) — built 2026-12-06, waiting on Dean's playtest — Dean 2026-12-06 · Design-Doc §5 Physics ball
+- [x] **Ball** (unlocks at Small Bowl) — built 2026-12-06, Dean OK'd (added F3 Ball/Play to 0) — Dean 2026-12-06 · Design-Doc §5 Physics ball
   - Decided: ball is **always in the tank** once the Small Bowl is bought (drops in with a splash at the buy). **Gilligin chases it on his own** now and then and nose-bonks it; **swiping the ball flicks it** (tap elsewhere still calls him). Physics **between buoyant and full bounce**: floats up to the surface and bobs, but bonks/flicks knock it underwater, off the glass and sand (floatiness = a knob). Happiness gets a new **play** part (heart meter). Tips: care.json `ball_tip` 2 per bonk, `ball_daily_cap` 20/day, resets at the 4 AM day.
   - [x] (Claude) **Play rules test-first** (`needs.gd` + needs.json): `play` 0..100 in the save, +`play_per_bonk` (8) per bonk, fades to 0 over `play_fade_hours` (8) incl. offline catch-up; happiness = hunger + clean + play weighted (`happy_weight_play` 0.3), play only counts once the ball is unlocked (bag tank isn't punished)
   - [x] (Claude) **Ball tips test-first** (`src/care/ball_tips.gd`): bonk pays `ball_tip` × tank coin_mult until `ball_daily_cap` that day; new day (4 AM) resets; saved
@@ -162,7 +162,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] (Claude) Heart meter: a third bar "Play" on the info card next to Hunger/Clean (hidden until unlocked; proper pixel meters come with the meters task)
   - [x] (Claude) F3: "Ball/Unlock (small bowl)", "Ball/Kick it", "Ball/Reset today's tips"; snap scenario `ball` + devshots
   - Claude's calls — review: ball's water line is 26 px below the tank top (`ball/surface_y`) because the tank clips its top edge; he bonks it from just under that line (`ball/bonk_reach` 24); a plain tap on the ball pokes it up; the ball drops in once the book closes after buying the Small Bowl; play starts full (100) so unlocking never drops his mood
-  - [ ] (Dean) Playtest + tune `ball/*` knobs and play numbers: F3 → Ball → Unlock (small bowl), swipe the ball, watch him bonk it
+  - [x] (Dean) Playtest + tune `ball/*` knobs and play numbers: F3 → Ball → Unlock (small bowl), swipe the ball, watch him bonk it
 - [ ] (Dean) Playtest M3a
 
 ## M3b — Cosmetics
