@@ -158,3 +158,7 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 ## 2026-12-05 — Wordle win text lowered + smaller
 - Dean: "lower it and make the text slightly smaller". The countdown + compliment now sit at the bottom of the page (After pushed down with size flags), at 12 px, with the empty CaretSpace gone. Tiles are about 45 px both while playing and after a win.
 - Fix along the way: the board's room for the after-text is now always a fixed reserve (countdown + 2 compliment lines). It no longer measures the wrapping label, which reported a huge height and shrank the tiles to 10 px on win. Screenshots: `2026-12-05_word_after_lowered_*.png`.
+
+## 2026-12-05 — Room decor became real nodes
+- Window, Shelf (with Books as its child), Plant and Figurine are now @tool nodes under `Main/Room`, sharing a `RoomObject` base (DragonPlush uses it too). RoomView only paints the wall and the desk edge. They sit exactly where they were painted before (screenshot `2026-12-05_room_objects_tank.png`). FoodBox already took its home from its position.
+- **Claude's call — review:** objects are anchored inside Room (like DragonPlush/FoodBox), not free pixel positions, so they stay put relative to the wall on wider phones. Dragging in the editor works either way. Plant and Figurine are direct children of Room, not of Shelf, so moving the shelf doesn't carry them: reparent them under Shelf if you want that.

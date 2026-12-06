@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** M3a — Dean playtests the new book · next: room objects as editor nodes (Claude) · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** M3a — Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -118,7 +118,8 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
   - [x] (Claude) Regression test first (`test_book_layout.gd`): parts move together on raise; right page on screen, left page off; ribbons/tabs on the edges at 3 screen sizes
   - [x] (Claude) Rebuild GamesBook to the structure; raise = BookRig only
   - [ ] (Dean) Playtest the book
-- [ ] (Claude) Room objects as real nodes Dean can drag in the editor: Window, Shelf (+Books), Plant, Figurine (now drawn in code); FoodBox home = wherever it's dropped
+- [x] (Claude) Room objects as real nodes Dean can drag in the editor: Window, Shelf (+Books), Plant, Figurine (now drawn in code); FoodBox home = wherever it's dropped
+  - [ ] (Dean) Drag/resize them in main.tscn (Room > Window, Shelf > Books, Plant, Figurine, DragonPlush, FoodBox)
 - [ ] (Claude) Games payout rule: one big daily win + small repeat wins (shared helper for all games)
 - [ ] (Claude) Death (faint after ~24 h at zero hunger) + revive (~20% coins, nothing lost)
 - [ ] (Claude) SHOP + coupons box mockups (2–4 variations) → (Dean) picks

@@ -1,18 +1,9 @@
 @tool
 ## Dragon plush placeholder (a nod to her favourite dragons). Move/resize it in the editor.
 class_name DragonPlush
-extends Control
+extends RoomObject
 
 const BODY := Color("#1d1d26")
-
-
-func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	resized.connect(queue_redraw)
-
-
-func _r(x: float, y: float, w: float, h: float, c: Color) -> void:
-	draw_rect(Rect2(size * Vector2(x, y), size * Vector2(w, h)), c)
 
 
 func _draw() -> void:

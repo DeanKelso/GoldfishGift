@@ -41,6 +41,7 @@ Room (Control)
 ├─ Plant, Figurine, DragonPlush (@tool Controls)
 └─ FoodBox     (already a node; home = wherever Dean drops it)
 ```
-- Each object: plain `position/size` (layout_mode free, no anchors), so dragging in the 2D view just works
+- Each object is anchored inside Room (built 2026-12-05: anchors match the old painted spots), so it
+  keeps its place if the screen is wider (stretch aspect = expand). Dragging in the 2D view just works
   and the game uses exactly that spot. Art stays swappable (each node can later hold a sprite).
 - Room itself stays anchored to the screen; objects inside keep their relative spots.
