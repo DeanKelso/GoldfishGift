@@ -60,7 +60,7 @@ Optional grind: physics-ball play, word mini-game rounds.
   - **Special word celebration:** confetti in the book + Gilligin happy spin + a custom message per word (Dean writes them, e.g. "DRUGAS!! 🐉").
   - **Coins (starting values, tunable):** win = 120 + 40 per unused guess; loss = 10; hint costs 40; special word ×2.
 - **Rotating compliments (this project only):** lots of little compliments that rotate, shown in free-text spots around the game (e.g. under the countdown, on the contents page, in Gilligin's bubbles). One list in `design/compliments.json`, picked at random without repeats until the list runs out. Dean decides which spots get them and writes or approves the lines.
-- **More games before Christmas (Dean 2026-12-05):** Peg Pop (original peg-board shooter), Word search (themed words from our lists), and **Andrix** — Dean's own web game made for her (port vs. embed TBD once Dean shares it). Each pays one big daily win + small repeat wins.
+- **More games before Christmas (Dean 2026-12-05):** Peg Pop (original peg-board shooter), Word search (themed words from our lists), and a **dragon sky game** — original area-capture (Andrix's genre, our own name/art/rules): a little dragon flies lines across a cloudy sky to claim it, storm clouds are enemies; **local** top-10 highscores (no backend). Each pays one big daily win + small repeat wins.
 
 ## 6. Controls & Hotkeys
 Touch-first (iPhone). Desktop hotkeys for Dean's testing: F1 tuning panel, R reset save, T time-skip, F3 FPS. Hidden on-phone admin gesture → tuning/restore.

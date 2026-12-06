@@ -115,7 +115,7 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 
 ## M3c — More games
 Each pays one big daily win + small repeat wins.
-- [ ] (Both) Andrix: Dean shares folder/site → decide port vs. embed
+- [ ] (Claude) **Dragon sky game** (original area-capture: a little dragon flies lines across a cloudy sky to claim it, storm clouds as enemies) + **local** top-10 highscores — rules/feel interview first
 - [ ] (Claude) Word search (themed words, reuses word lists)
 - [ ] (Claude) Peg Pop (original peg-board shooter)
 - [ ] (Dean) Playtest M3c

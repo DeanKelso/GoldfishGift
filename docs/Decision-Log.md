@@ -87,3 +87,8 @@ Newest at top. Especially log reversals ("we changed our mind") — these are th
 ## 2026-12-05 — More games + plan re-cut
 - **Decision / change (Dean):** Peg Pop, Word search and Andrix (his own web game) go in before Christmas. Coin pacing sim comes first in M3a. M3 re-cut into M3a / M3b / M3c in Plan.md.
 - **Reversed?** Peg game moved from the parking lot into M3c.
+
+## 2026-12-05 — Andrix slot → original area-capture game
+- **Decision / change (Dean):** Andrix itself is a port of Sprakelsoft's 2013 game (decompiled code + original art), so it is not brought in. Instead: our own original area-capture game with its own name, art and rules, plus top-10 highscores on Dean's Cloudflare Worker.
+- **Reversed?** "Andrix in the games book" → original game in the same genre.
+- **Follow-up (Dean):** theme = a dragon claiming the sky (storm clouds as enemies); highscores local only, no backend.
