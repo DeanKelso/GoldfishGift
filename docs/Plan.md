@@ -4,7 +4,7 @@ Living checklist. Small pieces (≈ 15–60 min, one clear result). `[x]` done &
 Design: [Design-Doc.md](Design-Doc.md) · UI: [UI-Reference.md](UI-Reference.md) · Decisions: [Decision-Log.md](Decision-Log.md)
 Deadline: **ship Dec 23** (Dec 24 buffer).
 
-**Now:** Dean playtests the Ball + SHOP + COUPONS (S / C, F3 → Shop/+1000 coins) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
+**Now:** Meters + mood + murk (waiting on Dean's meter refs) · Dean playtests SHOP + COUPONS (S / C, F3 → Shop/+1000 coins) · Dean playtests the new book · Dean drags room objects where he wants them · Dean playtests idle + junk · Dean's open M2 items (compliments, special words, phone save test)
 **Next up:** iPhone test (Dean) · needs logic + sprinkle feel
 
 ## Mockups
@@ -94,7 +94,14 @@ Design: Design-Doc §5 (interview 2026-12-05). Riskiest first: pacing (risk 2), 
 - [x] (Dean) Review pacing table, adjust prices/rates (extra games shrunk; coupons kept)
 - [x] (Claude) Needs logic test-first: hunger (~12 h), dirt (~24 h), happiness, fainting, junk due, offline catch-up (`src/care/needs.gd`, live from `design/economy`; F4 skips 1 h, F3 → Debug → Feed + clean)
 - [ ] (Dean) F5, press F4 a few times: meters fall, mood goes okay → sad; Feed + clean resets
-- [ ] (Claude) Meters on the info card (food, sponge, heart) + Gilligin mood + water murk
+- [ ] **NEXT: Meters + mood + murk** (finishes M3a) — UI-Reference "Meters + mood + murk"
+  - [ ] (Dean) Send meter references (pixel meters / HUD styles you like)
+  - [x] (Dean) Murk ref: `docs/Ref/murky-water.png`, dirty water = **darker, more green, some browns** (2026-12-06)
+  - [ ] (Claude) 2–4 mockup variations: info-card meters (food, sponge, heart icons; Play bar becomes the heart) + clean → dirty water strip at 0/50/100% dirt → Dean picks
+  - [ ] (Claude) Murk test-first: water colour from `clean` (palette tokens for clean / murky green / brown, curve + strength knobs `murk/*` on F3), drawn in tank_view
+  - [ ] (Claude) Mood in motion: sad = slower, droopier swim; happy = perkier (knobs `mood/*`), from Needs.happiness
+  - [ ] (Claude) Meters as editable scenes (`src/ui/meter.tscn`), shared Theme, swappable icon art
+  - [ ] (Dean) Playtest: F3 → Needs → Clean to 0 / Everything to 0 / Ball → Play to 0
 - [x] (Claude) Food box: pick up from shelf, drag over water, wiggle to sprinkle; Gilligin chases + eats until full; leftovers rot → junk (`src/care/`, knobs under `food/` on F3, `care.json` food_per_flake / full_at / junk_per_leftover_flake)
 - [ ] (Dean) Tune sprinkle feel on F3
 - [x] (Claude) Junk: grime + rare silly items (+ rare unlock junk, e.g. present), spawn tied to dirt, tap to clean, pays once — `src/care/junk.gd`, `design/economy/junk.json`

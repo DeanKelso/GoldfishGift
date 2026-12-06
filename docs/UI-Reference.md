@@ -86,3 +86,7 @@ Mockup: `docs/mockups/shop-coupons-mockup.html` — https://claude.ai/artifact/A
 - **B — Counter + coupon box:** a wooden sheet slides up; one card per track showing now → next with one big Buy + 6 progress pips. Coupons = a wooden box of perforated ticket cards (Cadence-style cards), "My coupons" tab.
 - **C — Ladder + coupon book:** Food and Tank ladders side by side. Coupons = a tear-off coupon book, one big coupon per swipe; bought ones become stamps in an album.
 - **Chosen: D = A's place + B's design (Dean 2026-12-06).** Shop lives in the games book (Shop tab). The Shop page stacks a Food card and a Tank card (now → next, 6 pips, one big Buy). Coupons are a page in the same book, drawn as B's ticket cards in a 2-column grid with Buy / My coupons tabs. The COUPONS button opens the book straight to that page.
+
+### Meters + mood + murk (2026-12-06)
+- **Murky water ref (Dean):** `docs/Ref/murky-water.png`. As the tank gets dirty the water turns **darker and greener, with some browns** mixed in (deep teal-green, dark edges, debris floating). Clean = today's bright aqua.
+- Meter refs: coming from Dean (food, sponge, heart pixel meters on the info card).
